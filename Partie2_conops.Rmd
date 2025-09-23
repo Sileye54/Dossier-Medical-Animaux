@@ -1,0 +1,23 @@
+5.0 LE CONCEPT DU SYSTÈME PROPOSÉ..............16
+5.1 Contexte, objectifs et portée du système proposé16
+5.2 Politiques opérationnelles et contraintes..............16
+5.3 Description du système proposé.........16
+5.4 Les modes d’opération du système proposé........20
+5.5 Les classes d’utilisateurs et les autres personnels impliqués......20
+5.5.1. La structure organisationnelle...20
+5.5.2. Le profil de chaque classe d’utilisateurs....21
+5.5.3. Les interactions entre les utilisateurs.........21
+5.5.4. Autre personnel impliqué...........21
+5.6 L’environnement de support...............21
+6.0 LES SCÉNARIOS D’OPÉRATION.......22
+7.0 LE SOMMAIRE DES IMPACTS...........30
+7.1 Les impacts opérationnels...................30
+7.2 Les impacts organisationnels..............30
+7.3 Les impacts durant le développement.31
+8.0 L’ANALYSE DU SYSTÈME PROPOSÉ...............31
+8.1 Le sommaire des améliorations..........31
+8.2 Les inconvénients et limites................32
+8.3 Les alternatives et compromis considérés............32
+p. 49.0 NOTES..........32
+10.0 ANNEXES...32
+11.0 GLOSSAIRE........32

@@ -1,0 +1,26 @@
+HISTORIQUE DES VERSIONS...2
+PRÉFACE...3
+TABLES DES MATIÈRES...4
+LISTES DES FIGURES........6
+1.0 INTRODUCTION..7
+1.1 Identification du système.....7
+1.2 Objectifs du document7
+1.3 Vue d’ensemble du système.7
+2.0 RÉFÉRENCES.......9
+3.0 LA SITUATION OU LE SYSTÈME ACTUEL..10
+3.1 Contexte, objectifs et portée du système actuel....10
+3.2 Politiques opérationnelles et contraintes.10
+3.3 Description du système actuel ou de la situation courante.....10
+3.4 Les modes d’opération du système ou de la situation actuelle........12
+3.5 Les classes d’utilisateurs et les autres personnels impliqués..12
+3.5.1. La structure organisationnelle.......12
+3.5.2. Le profil de chaque classe d’utilisateurs12
+3.5.3 Les interactions entre les utilisateurs.......12
+3.5.4 Autre personnel impliqué....13
+3.6 L’environnement de support.......13
+4.0 LA JUSTIFICATION ET LA NATURE DES CHANGEMENTS......13
+4.1 Justifications des changements...13
+4.2 Description des changements......14
+4.3 L’ordre de priorité dans les changements........15
+4.4 Les changements considérés mais non inclus..15
+4.5 Hypothèses et contraintes..15
