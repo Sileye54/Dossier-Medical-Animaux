@@ -1,0 +1,73 @@
+# HISTORIQUE DES VERSIONS
+<!-- Remplir avec la liste des versions du document, dates et auteurs -->
+
+# PRÉFACE
+<!-- Rédiger ici la préface du document -->
+
+# TABLE DES MATIÈRES
+<!-- Cette section sera générée automatiquement si vous utilisez un outil comme bookdown ou Markdown avec table-of-contents -->
+
+# LISTE DES FIGURES
+<!-- Insérer la liste des figures utilisées dans le document -->
+
+# 1.0 INTRODUCTION
+
+## 1.1 Identification du système
+<!-- Décrire le système ici -->
+
+## 1.2 Objectifs du document
+<!-- Indiquer les objectifs de ce document -->
+
+## 1.3 Vue d’ensemble du système
+<!-- Donner un aperçu général du système -->
+
+# 2.0 RÉFÉRENCES
+<!-- Lister toutes les références utilisées -->
+
+# 3.0 LA SITUATION OU LE SYSTÈME ACTUEL
+
+## 3.1 Contexte, objectifs et portée du système actuel
+<!-- Décrire le contexte et la portée du système actuel -->
+
+## 3.2 Politiques opérationnelles et contraintes
+<!-- Décrire les politiques et contraintes -->
+
+## 3.3 Description du système actuel ou de la situation courante
+<!-- Donner les détails du système actuel -->
+
+## 3.4 Les modes d’opération du système ou de la situation actuelle
+<!-- Expliquer comment le système fonctionne actuellement -->
+
+## 3.5 Les classes d’utilisateurs et les autres personnels impliqués
+
+### 3.5.1 La structure organisationnelle
+<!-- Décrire la structure organisationnelle -->
+
+### 3.5.2 Le profil de chaque classe d’utilisateurs
+<!-- Décrire le profil de chaque type d’utilisateur -->
+
+### 3.5.3 Les interactions entre les utilisateurs
+<!-- Expliquer comment les utilisateurs interagissent -->
+
+### 3.5.4 Autre personnel impliqué
+<!-- Décrire tout autre personnel impliqué -->
+
+## 3.6 L’environnement de support
+<!-- Décrire l’environnement technique, outils et support -->
+
+# 4.0 LA JUSTIFICATION ET LA NATURE DES CHANGEMENTS
+
+## 4.1 Justifications des changements
+<!-- Expliquer pourquoi les changements sont nécessaires -->
+
+## 4.2 Description des changements
+<!-- Décrire les changements envisagés -->
+
+## 4.3 L’ordre de priorité dans les changements
+<!-- Indiquer l’ordre de priorité -->
+
+## 4.4 Les changements considérés mais non inclus
+<!-- Liste des changements étudiés mais non retenus -->
+
+## 4.5 Hypothèses et contraintes
+<!-- Décrire les hypothèses et contraintes liées aux changements -->

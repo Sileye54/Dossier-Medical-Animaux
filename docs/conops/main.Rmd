@@ -1,0 +1,37 @@
+---
+title: "Concept of Operations (CONOPS)"
+author:
+- name: Sileye Lamine Guisse
+  affiliation: '1'
+  email: jk091936@ens.uqam.ca
+- name: Serigne Saliou Gningue
+  affiliation: '1'
+  email: membre2@institution.edu
+lang: "fr-FR"
+output:
+  papaja::apa6_pdf:
+    toc: true
+  papaja::apa6_word:
+    toc: true
+    title: true
+  beamer_presentation: default
+affiliation:
+- id: 1
+  institution: UQAM
+biblio-style: apalike
+link-citations: true
+numbersections: true
+toc-depth: 3
+table-of-contents: true
+documentclass: apa7
+classoption: stu
+shorttitle: CONOPS
+header-includes: "\\course{CODEXXX -- Titre du cours} \\professor{Nom enseignant}
+  \\duedate{2025-05-19}"
+---
+
+```{r child = "Partie1_conops.Rmd"}
+```
+
+```{r child = "Partie2_conops.Rmd"}
+```
