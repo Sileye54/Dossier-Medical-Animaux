@@ -2,8 +2,19 @@
 <!-- Remplir avec la liste des versions du document, dates et auteurs -->
 
 # PRÉFACE
-<!-- Rédiger ici la préface du document -->
+Le présent document constitue le Concept of Operations (CONOPS) du projet de développement d’une application de gestion des dossiers médicaux vétérinaires.
 
+Il a été rédigé dans le cadre d’un projet académique visant à modéliser et analyser le fonctionnement d’un système informatique destiné à améliorer la gestion des dossiers médicaux des animaux. 
+Le document décrit la situation actuelle, identifie les besoins opérationnels et présente les changements envisagés pour moderniser et optimiser la gestion des informations médicales.
+Le CONOPS s’adresse principalement aux parties prenantes du projet :
+
+- Les vétérinaires qui utiliseront le système au quotidien.
+
+- Les assistants et secrétaires qui interviendront dans la création et la gestion des dossiers.
+
+- Les responsables pédagogiques et encadrants académiques qui supervisent la réalisation du projet.
+
+Ce document servira de référence initiale pour guider les étapes suivantes de conception, de développement et de mise en œuvre du système.
 # TABLE DES MATIÈRES
 <!-- Cette section sera générée automatiquement si vous utilisez un outil comme bookdown ou Markdown avec table-of-contents -->
 
@@ -13,13 +24,34 @@
 # 1.0 INTRODUCTION
 
 ## 1.1 Identification du système
-<!-- Décrire le système ici -->
+Le système proposé est une application de gestion des dossiers médicaux vétérinaires.
+Il permettra aux vétérinaires de créer, consulter et mettre à jour les dossiers médicaux des animaux domestiques. Chaque dossier regroupera les informations administratives de l’animal et de son propriétaire, ainsi que l’historique complet des consultations, diagnostics, traitements et prescriptions.
 
+L’application vise à remplacer les méthodes traditionnelles basées sur le papier ou sur des fichiers dispersés, en centralisant et en sécurisant l’accès aux données médicales des animaux.
 ## 1.2 Objectifs du document
-<!-- Indiquer les objectifs de ce document -->
+L’objectif de ce document est de présenter la vision opérationnelle du système de gestion des dossiers médicaux vétérinaires.
+Il a pour buts de :
+
+- Décrire le contexte et la portée du système.
+
+- Identifier les utilisateurs cibles et leurs besoins opérationnels.
+
+- Fournir une vue d’ensemble du fonctionnement du système.
+
+- Servir de base de référence pour les phases ultérieures de conception, développement et validation du projet.
 
 ## 1.3 Vue d’ensemble du système
-<!-- Donner un aperçu général du système -->
+Le système de gestion des dossiers médicaux vétérinaires est une application informatique qui assurera :
+
+- Création de dossier médical : enregistrement d’un nouvel animal et de son propriétaire, avec génération automatique de son dossier médical.
+
+- Consultation d’un dossier médical : recherche d’un animal par identifiant, nom ou propriétaire afin d’accéder à son historique médical complet.
+
+- Mise à jour du dossier : ajout de nouvelles consultations, observations, diagnostics, prescriptions et traitements.
+
+- Gestion centralisée : un seul espace sécurisé pour stocker toutes les informations médicales, facilitant la prise de décision lors des soins.
+
+L’application sera conçue pour être simple, intuitive et fiable afin de soutenir efficacement les vétérinaires dans leurs tâches quotidiennes.
 
 # 2.0 RÉFÉRENCES
 <!-- Lister toutes les références utilisées -->
