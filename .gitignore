@@ -6,3 +6,7 @@
 env/
 venv/
 ENV/
+*.tex
+main.pdf
+*.docx
+*.toc
