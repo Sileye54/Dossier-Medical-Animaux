@@ -17,7 +17,6 @@ output:
   beamer_presentation: default
 biblio-style: apalike
 link-citations: true
-numbersections: true
 toc-depth: 3
 table-of-contents: true
 documentclass: apa7
