@@ -1,0 +1,33 @@
+# 6.0 LES SCÉNARIOS D’OPÉRATION
+<!-- Décrire les scénarios d’opération ou cas d’utilisation -->
+
+# 7.0 LE SOMMAIRE DES IMPACTS
+
+## 7.1 Les impacts opérationnels
+<!-- Décrire les impacts sur le fonctionnement quotidien -->
+
+## 7.2 Les impacts organisationnels
+<!-- Décrire les impacts sur la structure et les rôles dans l’organisation -->
+
+## 7.3 Les impacts durant le développement
+<!-- Décrire les impacts sur les ressources et l’organisation pendant le développement -->
+
+# 8.0 L’ANALYSE DU SYSTÈME PROPOSÉ
+
+## 8.1 Le sommaire des améliorations
+<!-- Lister les améliorations prévues par le système proposé -->
+
+## 8.2 Les inconvénients et limites
+<!-- Identifier les limites et inconvénients du système proposé -->
+
+## 8.3 Les alternatives et compromis considérés
+<!-- Décrire les alternatives envisagées et les compromis choisis -->
+
+# 9.0 NOTES
+<!-- Insérer des notes additionnelles -->
+
+# 10.0 ANNEXES
+<!-- Ajouter les annexes et documents complémentaires -->
+
+# 11.0 GLOSSAIRE
+<!-- Définir les termes techniques et acronymes utilisés dans le document -->
