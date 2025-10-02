@@ -31,6 +31,7 @@ Les changements apportés par le système VET-APP sont :
 - Gestion de stock des médicaments.
 - Notifications SMS/e-mail automatisées.
 - Portail web propriétaire (accès direct des clients aux dossiers de leurs animaux).
+
 Ces points sont jugés utiles mais seront considérés dans une phase ultérieure.
 
 ## 4.5 Hypothèses et contraintes
