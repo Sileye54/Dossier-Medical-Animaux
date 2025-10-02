@@ -15,7 +15,6 @@ Les changements apportés par le système VET-APP sont :
 - Passage d’une gestion manuelle à une gestion numérique centralisée.
 - Mise en place d’une base de données unique regroupant patients, propriétaires, consultations, prescriptions et documents associés.
 - Ajout de fonctionnalités de recherche simple (par nom de patient, propriétaire ou ID), avec possibilité d’extension future vers une recherche multi-critères.
-
 - Export des dossiers en format CSV (facilement réutilisable), et en option format PDF si le temps le permet.
 - Introduction d’une interface utilisateur web intuitive pour faciliter la saisie et la consultation.
 
