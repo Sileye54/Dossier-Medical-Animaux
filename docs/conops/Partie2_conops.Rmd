@@ -36,6 +36,15 @@ Ces points sont jugés utiles mais seront considérés dans une phase ultérieur
 
 ## 4.5 Hypothèses et contraintes
 <!-- Décrire les hypothèses et contraintes liées aux changements -->
+Hypothèses :
+- Taille cible : petite à moyenne clinique vétérinaire (jusqu’à 10 utilisateurs).
+- Environnement d’utilisation : poste local/serveur interne avec possibilité de mode hors-ligne.
+- Données : moins de 10 000 patients et 100 000 consultations stockées.
+
+Contraintes :
+- Budget limité (technologie open-source privilégiée).
+- Sécurité et confidentialité des données médicales (accès par rôles, chiffrement).
+- Simplicité d’utilisation pour adoption rapide par le personnel.
 
 # 5.0 LE CONCEPT DU SYSTÈME PROPOSÉ
 
