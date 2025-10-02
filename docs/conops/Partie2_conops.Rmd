@@ -22,6 +22,9 @@ Les changements apportés par le système VET-APP sont :
 
 ## 4.3 L’ordre de priorité dans les changements
 <!-- Indiquer l’ordre de priorité -->
+- Essentiels : création et consultation de dossiers patients, enregistrement des consultations et prescriptions, gestion des allergies et vaccins.
+- Souhaitables : recherche simple, exports, pièces jointes.
+- Optionnels : intégration future avec un module de facturation, inventaire des médicaments et prise de rendez-vous en ligne.
 
 ## 4.4 Les changements considérés mais non inclus
 <!-- Liste des changements étudiés mais non retenus -->
