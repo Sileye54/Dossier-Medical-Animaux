@@ -50,6 +50,15 @@ Contraintes :
 
 ## 5.1 Contexte, objectifs et portée du système proposé
 <!-- Décrire le contexte, les objectifs et la portée du système proposé -->
+Contexte : VET-APP est une application destinée aux cliniques et cabinets vétérinaires pour la gestion centralisée des dossiers des patients (animaux) et de leurs propriétaires. Elle vise à remplacer les dossiers papier et fichiers épars (Excel) par un système unifié, fiable et traçable.
+
+Objectifs : 
+(i) Améliorer la continuité des soins par une vue complète du dossier; 
+(ii) Réduire les erreurs de prescription et d’omission d’antécédents; 
+(iii) Accélérer la consultation et la saisie des actes cliniques; 
+(iv) Assurer la confidentialité et la sécurité des données médicales.
+
+Portée : création et mise à jour des patients, gestion des propriétaires, enregistrement des consultations, diagnostics, prescriptions, allergies et vaccinations, pièces jointes (PDF/JPEG), recherche et export. Hors portée initiale : facturation, inventaire des médicaments, prise de rendezvous en ligne (pouvant être ajoutés ultérieurement).
 
 ## 5.2 Politiques opérationnelles et contraintes
 <!-- Décrire les politiques et contraintes applicables au système proposé -->
