@@ -2,6 +2,12 @@
 
 ## 4.1 Justifications des changements
 <!-- Expliquer pourquoi les changements sont nécessaires -->
+Le système actuel de gestion des dossiers vétérinaires repose principalement sur des méthodes manuelles (papier, fichiers Excel épars). Cela entraîne :
+- des difficultés de recherche d’information,
+- un risque d’erreurs médicales (perte ou oubli d’antécédents, prescriptions mal suivies),
+- une perte de temps considérable lors des consultations.
+
+Le besoin est donc de centraliser et sécuriser les données médicales des patients pour améliorer la qualité des soins et l’efficacité du travail du vétérinaire.
 
 ## 4.2 Description des changements
 <!-- Décrire les changements envisagés -->
