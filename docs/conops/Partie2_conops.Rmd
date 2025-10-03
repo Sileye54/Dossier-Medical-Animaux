@@ -70,6 +70,16 @@ Disponibilité : heures d’ouverture de la clinique; fonctionnement local possi
 
 ## 5.3 Description du système proposé
 <!-- Donner une description détaillée du système proposé -->
+Environnement : poste/serveur local + navigateur web. Composants : Front-End (UI Web), Back-End (API REST), Base de données (SQLite en local; MySQL pour multi-postes). Interfaces : formulaires web intuitifs; endpoints REST pour intégrations futures.
+
+Fonctions principales :
+  - Créer/mettre à jour un patient (nom, espèce, race, date de naissance, poids, sexe, stérilisation, allergies).
+  - Associer un propriétaire (coordonnées, consentements, préférences de contact).
+  - Enregistrer une consultation (motif, anamnèse, examen, diagnostic, plan de traitement).
+  - Émettre une prescription (médicament, posologie, durée, renouvellements, consignes).
+  - Visualiser l’historique (consultations, vaccins, allergies, prescriptions, opérations).
+  - Rechercher/filtrer (par nom, espèce, propriétaire, diagnostic, médicament, date).
+  - Exporter le dossier (PDF/CSV) et joindre des documents (PDF/JPEG).
 
 ## 5.4 Les modes d’opération du système proposé
 <!-- Expliquer comment le système proposé fonctionnera -->
