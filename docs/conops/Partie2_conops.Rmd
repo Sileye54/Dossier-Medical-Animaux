@@ -97,6 +97,9 @@ Cabinet vétérinaire comprenant au minimum : un vétérinaire responsable, un(e
 
 ### 5.5.2 Le profil de chaque classe d’utilisateurs
 <!-- Décrire le profil de chaque type d’utilisateur du système proposé -->
+- Vétérinaire (VET) : réalise les consultations, valide diagnostics et prescriptions, signe les documents.
+- Assistant vétérinaire (ASSIST) : prépare les dossiers, saisit et met à jour sous supervision, gère les rappels.
+- Administrateur (ADMIN) : gère les utilisateurs, les paramètres et les sauvegardes.
 
 ### 5.5.3 Les interactions entre les utilisateurs
 <!-- Expliquer comment les utilisateurs interagiront dans le système proposé -->
