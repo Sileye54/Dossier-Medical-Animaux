@@ -93,6 +93,7 @@ Performance & volumétrie : latence cible < 1 s pour ouverture d’un dossier; j
 
 ### 5.5.1 La structure organisationnelle
 <!-- Décrire la structure organisationnelle prévue pour le système proposé -->
+Cabinet vétérinaire comprenant au minimum : un vétérinaire responsable, un(e) assistant(e) vétérinaire; éventuellement un rôle d’administrateur technique (interne ou externe).
 
 ### 5.5.2 Le profil de chaque classe d’utilisateurs
 <!-- Décrire le profil de chaque type d’utilisateur du système proposé -->
