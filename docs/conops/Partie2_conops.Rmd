@@ -85,6 +85,9 @@ Performance & volumétrie : latence cible < 1 s pour ouverture d’un dossier; j
 
 ## 5.4 Les modes d’opération du système proposé
 <!-- Expliquer comment le système proposé fonctionnera -->
+- Mode normal : toutes les fonctionnalités actives.
+- Mode dégradé (hors-ligne) : consultation et saisie locales; synchronisation ultérieure.
+- Mode maintenance : sauvegardes, mises à jour, optimisation et migration de schéma.
 
 ## 5.5 Les classes d’utilisateurs et les autres personnels impliqués
 
