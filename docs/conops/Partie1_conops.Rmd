@@ -8,9 +8,6 @@ Il a été rédigé dans le cadre d’un projet académique visant à modéliser
 
 Ce document servira de référence initiale pour guider les étapes suivantes de conception, de développement et de mise en œuvre du système.
 
-# TABLE DES MATIÈRES
-<!-- Cette section sera générée automatiquement si vous utilisez un outil comme bookdown ou Markdown avec table-of-contents -->
-
 # 1.0 INTRODUCTION
 
 ## 1.1 Identification du système
@@ -24,6 +21,7 @@ Le système de gestion des dossiers médicaux vétérinaires sera conçu comme u
 
 # 2.0 RÉFÉRENCES
 - IEEE Std 1362-1998 – IEEE Guide for Information Technology – System Definition – Concept of Operations (ConOps) Document.
+
 # 3.0 LA SITUATION OU LE SYSTÈME ACTUEL
 
 ## 3.1 Contexte, objectifs et portée du système actuel

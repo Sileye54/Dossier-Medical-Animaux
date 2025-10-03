@@ -1,7 +1,6 @@
 # 4.0 LA JUSTIFICATION ET LA NATURE DES CHANGEMENTS
 
 ## 4.1 Justifications des changements
-<!-- Expliquer pourquoi les changements sont nécessaires -->
 Le système actuel de gestion des dossiers vétérinaires repose principalement sur des méthodes manuelles (papier, fichiers Excel épars). Cela entraîne :
 - des difficultés de recherche d’information,
 - un risque d’erreurs médicales (perte ou oubli d’antécédents, prescriptions mal suivies),
@@ -10,8 +9,7 @@ Le système actuel de gestion des dossiers vétérinaires repose principalement 
 Le besoin est donc de centraliser et sécuriser les données médicales des patients pour améliorer la qualité des soins et l’efficacité du travail du vétérinaire.
 
 ## 4.2 Description des changements
-<!-- Décrire les changements envisagés -->
-Les changements apportés par le système VET-APP sont :
+Les changements apportés par le système sont :
 - Passage d’une gestion manuelle à une gestion numérique centralisée.
 - Mise en place d’une base de données unique regroupant patients, propriétaires, consultations, prescriptions et documents associés.
 - Ajout de fonctionnalités de recherche simple (par nom de patient, propriétaire ou ID), avec possibilité d’extension future vers une recherche multi-critères.
@@ -20,13 +18,11 @@ Les changements apportés par le système VET-APP sont :
 
 
 ## 4.3 L’ordre de priorité dans les changements
-<!-- Indiquer l’ordre de priorité -->
-- Essentiels : création et consultation de dossiers patients, enregistrement des consultations et prescriptions, gestion des allergies et vaccins.
+- Essentiels : création et consultation de dossiers patients, enregistrement des consultations et prescriptions.
 - Souhaitables : recherche simple, exports, pièces jointes.
 - Optionnels : intégration future avec un module de facturation, inventaire des médicaments et prise de rendez-vous en ligne.
 
 ## 4.4 Les changements considérés mais non inclus
-<!-- Liste des changements étudiés mais non retenus -->
 - Gestion financière et facturation.
 - Gestion de stock des médicaments.
 - Notifications SMS/e-mail automatisées.
@@ -35,7 +31,6 @@ Les changements apportés par le système VET-APP sont :
 Ces points sont jugés utiles mais seront considérés dans une phase ultérieure.
 
 ## 4.5 Hypothèses et contraintes
-<!-- Décrire les hypothèses et contraintes liées aux changements -->
 Hypothèses :
 - Taille cible : petite à moyenne clinique vétérinaire (jusqu’à 10 utilisateurs).
 - Environnement d’utilisation : poste local/serveur interne avec possibilité de mode hors-ligne.
@@ -49,8 +44,7 @@ Contraintes :
 # 5.0 LE CONCEPT DU SYSTÈME PROPOSÉ
 
 ## 5.1 Contexte, objectifs et portée du système proposé
-<!-- Décrire le contexte, les objectifs et la portée du système proposé -->
-Contexte : VET-APP est une application destinée aux cliniques et cabinets vétérinaires pour la gestion centralisée des dossiers des patients (animaux) et de leurs propriétaires. Elle vise à remplacer les dossiers papier et fichiers épars (Excel) par un système unifié, fiable et traçable.
+Contexte : Application destinée aux cliniques et cabinets vétérinaires pour la gestion centralisée des dossiers des patients (animaux) et de leurs propriétaires. Elle vise à remplacer les dossiers papier et fichiers épars (Excel) par un système unifié, fiable et traçable.
 
 Objectifs : 
 (i) Améliorer la continuité des soins par une vue complète du dossier; 
@@ -61,15 +55,13 @@ Objectifs :
 Portée : création et mise à jour des patients, gestion des propriétaires, enregistrement des consultations, diagnostics, prescriptions, allergies et vaccinations, pièces jointes (PDF/JPEG), recherche et export. Hors portée initiale : facturation, inventaire des médicaments, prise de rendezvous en ligne (pouvant être ajoutés ultérieurement).
 
 ## 5.2 Politiques opérationnelles et contraintes
-<!-- Décrire les politiques et contraintes applicables au système proposé -->
-Disponibilité : heures d’ouverture de la clinique; fonctionnement local possible hors-ligne.
+- Disponibilité : heures d’ouverture de la clinique; fonctionnement local possible hors-ligne.
 - Concurrence d’usage : 1 à 10 utilisateurs simultanés.
 - Contraintes : budget limité; infrastructure légère (poste/serveur local).
 - Confidentialité : données médicales sensibles; contrôle d’accès par rôles; chiffrement en transit.
 - Sauvegardes : quotidiennes avec rotation minimale de 30 jours.
 
 ## 5.3 Description du système proposé
-<!-- Donner une description détaillée du système proposé -->
 Environnement : poste/serveur local + navigateur web. Composants : Front-End (UI Web), Back-End (API REST), Base de données (SQLite en local; MySQL pour multi-postes). Interfaces : formulaires web intuitifs; endpoints REST pour intégrations futures.
 
 Fonctions principales :
@@ -84,7 +76,6 @@ Fonctions principales :
 Performance & volumétrie : latence cible < 1 s pour ouverture d’un dossier; jusqu’à 10 000 patients et 100 000 consultations en déploiement local.
 
 ## 5.4 Les modes d’opération du système proposé
-<!-- Expliquer comment le système proposé fonctionnera -->
 - Mode normal : toutes les fonctionnalités actives.
 - Mode dégradé (hors-ligne) : consultation et saisie locales; synchronisation ultérieure.
 - Mode maintenance : sauvegardes, mises à jour, optimisation et migration de schéma.
@@ -92,23 +83,16 @@ Performance & volumétrie : latence cible < 1 s pour ouverture d’un dossier; j
 ## 5.5 Les classes d’utilisateurs et les autres personnels impliqués
 
 ### 5.5.1 La structure organisationnelle
-<!-- Décrire la structure organisationnelle prévue pour le système proposé -->
 Cabinet vétérinaire comprenant au minimum : un vétérinaire responsable, un(e) assistant(e) vétérinaire; éventuellement un rôle d’administrateur technique (interne ou externe).
 
 ### 5.5.2 Le profil de chaque classe d’utilisateurs
-<!-- Décrire le profil de chaque type d’utilisateur du système proposé -->
 - Vétérinaire (VET) : réalise les consultations, valide diagnostics et prescriptions, signe les documents.
-- Assistant vétérinaire (ASSIST) : prépare les dossiers, saisit et met à jour sous supervision, gère les rappels.
-- Administrateur (ADMIN) : gère les utilisateurs, les paramètres et les sauvegardes.
 
 ### 5.5.3 Les interactions entre les utilisateurs
-<!-- Expliquer comment les utilisateurs interagiront dans le système proposé -->
 Le vétérinaire et l’assistant collaborent sur le même dossier : l’assistant prépare/complète les informations; le vétérinaire valide et finalise les diagnostics et prescriptions. L’administrateur assure les accès, la configuration (espèces/races) et la continuité de service (sauvegardes).
 
 ### 5.5.4 Autre personnel impliqué
-<!-- Décrire tout autre personnel impliqué dans le système proposé -->
 Selon la taille de la clinique : propriétaire de l’animal (partie prenante externe), technicien informatique (prestataire), éventuellement stagiaire en soutien administratif.
 
 ## 5.6 L’environnement de support
-<!-- Décrire l’environnement technique, outils et support pour le système proposé -->
 Déploiement local (binaire + base SQLite) ou serveur MySQL pour usage multi-postes. Documentation fournie (guide utilisateur, procédure de sauvegarde/restauration). Support : script de backup, plan de restauration testé mensuellement.
