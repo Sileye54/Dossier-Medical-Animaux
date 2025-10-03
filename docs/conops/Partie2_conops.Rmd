@@ -107,6 +107,7 @@ Le vétérinaire et l’assistant collaborent sur le même dossier : l’assista
 
 ### 5.5.4 Autre personnel impliqué
 <!-- Décrire tout autre personnel impliqué dans le système proposé -->
+Selon la taille de la clinique : propriétaire de l’animal (partie prenante externe), technicien informatique (prestataire), éventuellement stagiaire en soutien administratif.
 
 ## 5.6 L’environnement de support
 <!-- Décrire l’environnement technique, outils et support pour le système proposé -->
