@@ -111,3 +111,4 @@ Selon la taille de la clinique : propriétaire de l’animal (partie prenante ex
 
 ## 5.6 L’environnement de support
 <!-- Décrire l’environnement technique, outils et support pour le système proposé -->
+Déploiement local (binaire + base SQLite) ou serveur MySQL pour usage multi-postes. Documentation fournie (guide utilisateur, procédure de sauvegarde/restauration). Support : script de backup, plan de restauration testé mensuellement.
