@@ -81,6 +81,8 @@ Fonctions principales :
   - Rechercher/filtrer (par nom, espèce, propriétaire, diagnostic, médicament, date).
   - Exporter le dossier (PDF/CSV) et joindre des documents (PDF/JPEG).
 
+Performance & volumétrie : latence cible < 1 s pour ouverture d’un dossier; jusqu’à 10 000 patients et 100 000 consultations en déploiement local.
+
 ## 5.4 Les modes d’opération du système proposé
 <!-- Expliquer comment le système proposé fonctionnera -->
 
