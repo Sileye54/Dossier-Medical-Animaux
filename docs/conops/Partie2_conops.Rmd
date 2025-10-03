@@ -62,6 +62,11 @@ Portée : création et mise à jour des patients, gestion des propriétaires, en
 
 ## 5.2 Politiques opérationnelles et contraintes
 <!-- Décrire les politiques et contraintes applicables au système proposé -->
+Disponibilité : heures d’ouverture de la clinique; fonctionnement local possible hors-ligne.
+- Concurrence d’usage : 1 à 10 utilisateurs simultanés.
+- Contraintes : budget limité; infrastructure légère (poste/serveur local).
+- Confidentialité : données médicales sensibles; contrôle d’accès par rôles; chiffrement en transit.
+- Sauvegardes : quotidiennes avec rotation minimale de 30 jours.
 
 ## 5.3 Description du système proposé
 <!-- Donner une description détaillée du système proposé -->
