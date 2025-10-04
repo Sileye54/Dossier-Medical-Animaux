@@ -1,5 +1,30 @@
 # 6.0 LES SCÉNARIOS D’OPÉRATION
-<!-- Décrire les scénarios d’opération ou cas d’utilisation -->
+
+Cette section décrit les principaux scénarios d’utilisation de l’application web dans son contexte opérationnel. L’objectif est d’illustrer la manière dont les différents acteurs — principalement les vétérinaires et le personnel administratif — interagiront avec le système proposé pour accomplir leurs tâches quotidiennes.
+
+## 6.1 Création d’un nouveau dossier animal
+Lorsqu’un nouvel animal est admis dans la clinique, le vétérinaire ou un membre autorisé du personnel initie la création d’un dossier médical via l’interface de l’application. L’utilisateur saisit les informations pertinentes, incluant le nom de l’animal, son espèce, son âge, son sexe et les coordonnées de son propriétaire. Un identifiant unique est automatiquement généré par le système afin d’assurer la traçabilité et l’unicité de chaque dossier. Le dossier est ensuite enregistré dans la base de données centrale et devient immédiatement accessible pour consultation ou mise à jour.
+
+## 6.2 Consultation d’un dossier médical
+Avant, pendant ou après une consultation, le vétérinaire accède à la fonction de recherche pour localiser un dossier médical en utilisant divers critères (identifiant, nom de l’animal, propriétaire, etc.). Une fois ouvert, le dossier présente l’ensemble des informations de base ainsi que l’historique complet des consultations, prescriptions et observations cliniques. Cette fonctionnalité vise à fournir une vue d’ensemble exhaustive de l’état de santé de l’animal, facilitant ainsi la prise de décision médicale.
+
+## 6.3 Mise à jour d’un dossier médical
+À la suite d’une consultation ou en cas de modification des informations administratives, l’utilisateur est en mesure de mettre à jour le dossier médical. Cela inclut la modification des données de base, l’ajout de nouvelles consultations, la saisie de prescriptions ou encore l’ajout de résultats d’examens. Chaque modification est horodatée et enregistrée, assurant ainsi la traçabilité et l’intégrité des informations médicales.
+
+## 6.4 Ajout d’une consultation
+Lorsqu’une nouvelle consultation est effectuée, le vétérinaire ouvre le dossier correspondant et saisit les détails cliniques pertinents : date de la visite, diagnostic établi, observations, traitements proposés et recommandations. Ces informations s’ajoutent automatiquement à l’historique médical de l’animal, garantissant un suivi longitudinal rigoureux.
+
+## 6.5 Ajout d’une prescription
+Dans le cadre d’un traitement, le vétérinaire peut ajouter une prescription directement dans le dossier médical. Les informations saisies comprennent le nom du médicament, le dosage, la durée du traitement et les instructions d’administration. Chaque prescription est archivée et accessible pour référence ultérieure, contribuant ainsi à la continuité et à la sécurité des soins.
+
+## 6.6 Téléchargement d’un dossier médical
+Le système offre la possibilité de générer un dossier médical complet au format PDF. Cette fonctionnalité est particulièrement utile lors du transfert d’informations vers une autre clinique, pour la remise d’un rapport au propriétaire ou pour l’archivage administratif. Le document généré inclut les données d’identification, l’historique des consultations, les prescriptions et toutes autres informations pertinentes.
+
+## 6.7 Recherche et filtrage des dossiers
+Afin de faciliter la gestion administrative et clinique, l’application permet d’effectuer des recherches avancées sur l’ensemble des dossiers médicaux. L’utilisateur peut filtrer les résultats selon divers critères (espèce, âge, propriétaire, date de dernière consultation, etc.), optimisant ainsi l’efficacité opérationnelle et le temps de traitement.
+
+## 6.8 Affichage global des dossiers
+Pour une gestion d’ensemble, le système propose une vue consolidée de tous les dossiers enregistrés. Cette fonctionnalité est particulièrement utile pour la planification des rendez-vous, la gestion des suivis médicaux et l’analyse statistique des données de la clinique.
 
 # 7.0 LE SOMMAIRE DES IMPACTS
 
