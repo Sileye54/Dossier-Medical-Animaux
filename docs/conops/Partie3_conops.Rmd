@@ -111,7 +111,9 @@ coûts et facilité d’utilisation.
 
 
 # 9.0 NOTES
-<!-- Insérer des notes additionnelles -->
+- L’intégration future de fonctionnalités avancées (rappels automatisés de vaccination, portails propriétaires, interconnexion avec des laboratoires) est envisagée pour 
+  accroître les capacités du système.
+- Le respect des réglementations en matière de confidentialité et de protection des données (ex. : RGPD) demeure une priorité tout au long du cycle de vie du projet.
 
 # 10.0 ANNEXES
 <!-- Ajouter les annexes et documents complémentaires -->
