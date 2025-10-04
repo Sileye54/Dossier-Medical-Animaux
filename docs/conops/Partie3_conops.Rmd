@@ -58,6 +58,7 @@ pour la planification des rendez-vous, la gestion des suivis médicaux et l’an
 # 7.0 LE SOMMAIRE DES IMPACTS
 
 ## 7.1 Impacts opérationnels
+
 La mise en œuvre de l’application entraînera une transformation significative des opérations quotidiennes au sein de la clinique vétérinaire. 
 L’automatisation de la création, de la consultation et de la mise à jour des dossiers permettra de réduire considérablement les délais de traitement 
 et de minimiser les erreurs liées aux processus manuels. L’accès rapide à des informations médicales complètes et structurées contribuera à améliorer 
@@ -65,26 +66,49 @@ la qualité des soins, la précision des diagnostics et la réactivité lors des
 les échanges d’informations avec les propriétaires et les établissements partenaires.
 
 ## 7.2 Impacts organisationnels
+
 L’introduction du système entraînera une réorganisation des responsabilités au sein de la clinique. Le personnel administratif verra ses tâches 
 répétitives (classement, recherche de dossiers, archivage) considérablement réduites, lui permettant de se concentrer sur des activités à plus forte valeur ajoutée. 
 Les vétérinaires bénéficieront d’une autonomie accrue dans la gestion des dossiers médicaux, réduisant leur dépendance envers les procédures papier. 
 Par ailleurs, la centralisation des données favorisera la collaboration interprofessionnelle, permettant à plusieurs praticiens d’accéder simultanément aux informations pertinentes.
 
 ## 7.3 Impacts durant le développement
+
 La phase de développement nécessitera une mobilisation de ressources techniques (analystes, développeurs, testeurs) ainsi qu’une collaboration étroite avec l
 es utilisateurs finaux pour garantir l’adéquation du système aux besoins réels. Des périodes de formation seront indispensables pour assurer une adoption fluide et efficace du nouvel outil. 
 Enfin, la migration des données préexistantes, l’adaptation des procédures internes et la mise en place de mesures de sécurité conformes aux normes de protection des données représenteront des étapes critiques de cette phase.
 
 # 8.0 L’ANALYSE DU SYSTÈME PROPOSÉ
 
-## 8.1 Le sommaire des améliorations
-<!-- Lister les améliorations prévues par le système proposé -->
+## 8.1 Sommaire des améliorations
 
-## 8.2 Les inconvénients et limites
-<!-- Identifier les limites et inconvénients du système proposé -->
+Le système proposé présente des améliorations substantielles par rapport aux méthodes traditionnelles :
+- Centralisation et unification des données médicales animales dans une base sécurisée.
+- Réduction des risques d’erreurs humaines et de perte d’informations.
+- Accès rapide et en temps réel aux informations critiques, améliorant ainsi la prise de décision médicale.
+- Traçabilité et suivi historique détaillé pour chaque patient.
+- Génération automatisée de rapports pour l’archivage et la communication inter-cliniques.
+- Optimisation des processus administratifs et cliniques, contribuant à une meilleure efficacité globale.
 
-## 8.3 Les alternatives et compromis considérés
-<!-- Décrire les alternatives envisagées et les compromis choisis -->
+## 8.2 Inconvénients et limites
+
+Malgré ses nombreux avantages, le système comporte certaines contraintes :
+- Nécessité d’une formation initiale pour les utilisateurs non familiers avec les outils numériques.
+- Dépendance à une connexion Internet fiable pour accéder aux données.
+- Coûts liés à l’hébergement, à la maintenance et aux mises à jour régulières.
+- Risques potentiels liés à la cybersécurité et à la confidentialité des données sensibles.
+- Fonctionnalités limitées dans la version initiale, certaines options avancées pouvant nécessiter des développements ultérieurs.
+
+## 8.3 Alternatives et compromis considérés
+
+Plusieurs options ont été envisagées durant la phase de conception :
+- **Gestion papier traditionnelle** : solution simple et peu coûteuse, mais inefficace, lente et sujette aux erreurs.
+- **Utilisation d’outils génériques de gestion documentaire** : mise en place rapide, mais inadéquate pour répondre aux besoins spécifiques de la médecine vétérinaire.
+- **Solutions logicielles complexes sur mesure** : exhaustives mais coûteuses et longues à développer.
+
+Le compromis retenu consiste en une application web personnalisée, évolutive et centrée sur les fonctionnalités essentielles, offrant un équilibre optimal entre efficacité,
+coûts et facilité d’utilisation.
+
 
 # 9.0 NOTES
 <!-- Insérer des notes additionnelles -->
