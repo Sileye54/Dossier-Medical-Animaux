@@ -1,34 +1,56 @@
 ---
-title: "Concept of Operations (CONOPS)"
-author:
-- name: Sileye Lamine Guisse
-  email: guisse.sileye_lamine@courrier.uqam.ca
-- name: Serigne Saliou Gningue
-  email: gningue.serigne_saliou@courrier.uqam.ca
-- name: Akinan Sou
-  email: sou.akinan@courrier.uqam.ca
-lang: "fr-FR"
+title: "INM5151 - Projet d'analyse et de modélisation"
+author: "Sileye Lamine Guisse, Serigne Saliou Gningue et Akinan Sou"
+date: "10 Octobre 2025"
+subtitle: "Présentation du CONOPS - Dossier médical pour animaux"
 output:
-  papaja::apa6_pdf:
-    toc: true
-  papaja::apa6_word:
-    toc: true
-    title: true
-  beamer_presentation: default
+  beamer_presentation:
+    theme: Szeged	
+    slide_level: 3
+    toc: yes
+    fonttheme: structurebold
+    fig_caption: yes
+    keep_tex: yes
+  powerpoint_presentation:
+    slide_level: 3
+    toc: yes
+layout: center
+format:
+  beamer:
+    outertheme: infolines
 biblio-style: apalike
-link-citations: true
-toc-depth: 3
-table-of-contents: true
-documentclass: apa7
-classoption: stu
-shorttitle: CONOPS
-header-includes: "\\course{Projet d’analyse et de modélisation
-INM5151, gr. 50} \\professor{Johnny Tsheke Shele}
-  \\duedate{2025-05-19}"
----
+link-citations: yes
+<!-- csl: "apa.csl -->"
+fig_caption: yes
+graphics: yes
+toc-depth: 2
+institute: UQAM
+lang: "fr-FR"
+class: "text-white"
+header-includes:
+- \usepackage{subfig}
+- \usepackage{moresize}
+- \usepackage{graphicx}
+- \usepackage{grffile}
+- \useoutertheme{infolines}
+- \usepackage{color}
+- \usepackage{multicol}
+- \usepackage{sidecap}
+- \usepackage{tikz}
+- \usetikzlibrary{arrows}
+- \usepackage{tcolorbox}
+- \usepackage{ragged2e}
+- \usepackage{multicol}
+- \setlength{\columnsep}{35pt}
+- \usepackage[utf8]{inputenc}
+- "\\AtBeginDocument{\\title[CONOPS]{INM5151 - Projet d'analyse et de modélisation} \\institute[UQAM]{\\bf Université du
+  Québec à Montréal\\\\} \\date[10/10/2025]{\\textsc{{Groupe 5}}}}"
 
+
+---
 ```{r child = "Partie1_conops.Rmd"}
 ```
-
 ```{r child = "Partie2_conops.Rmd"}
+```
+```{r child = "Partie3_conops.Rmd"}
 ```
