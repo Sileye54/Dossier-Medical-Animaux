@@ -91,6 +91,8 @@ Cabinet vétérinaire comprenant au minimum : un vétérinaire responsable, un(e
 ### 5.5.3 Les interactions entre les utilisateurs
 Le vétérinaire et l’assistant collaborent sur le même dossier : l’assistant prépare/complète les informations; le vétérinaire valide et finalise les diagnostics et prescriptions. L’administrateur assure les accès, la configuration (espèces/races) et la continuité de service (sauvegardes).
 
+
+
 ### 5.5.4 Autre personnel impliqué
 Selon la taille de la clinique : propriétaire de l’animal (partie prenante externe), technicien informatique (prestataire), éventuellement stagiaire en soutien administratif.
 

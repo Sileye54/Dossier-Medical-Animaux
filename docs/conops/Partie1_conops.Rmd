@@ -1,6 +1,3 @@
-# HISTORIQUE DES VERSIONS
-<!-- Remplir avec la liste des versions du document, dates et auteurs -->
-
 # PRÉFACE
 Le présent document constitue le Concept of Operations (CONOPS) du projet de développement d’une application de gestion des dossiers médicaux vétérinaires.
 
