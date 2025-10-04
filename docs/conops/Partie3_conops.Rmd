@@ -58,13 +58,22 @@ pour la planification des rendez-vous, la gestion des suivis médicaux et l’an
 # 7.0 LE SOMMAIRE DES IMPACTS
 
 ## 7.1 Impacts opérationnels
-La mise en œuvre de l’application entraînera une transformation significative des opérations quotidiennes au sein de la clinique vétérinaire. L’automatisation de la création, de la consultation et de la mise à jour des dossiers permettra de réduire considérablement les délais de traitement et de minimiser les erreurs liées aux processus manuels. L’accès rapide à des informations médicales complètes et structurées contribuera à améliorer la qualité des soins, la précision des diagnostics et la réactivité lors des urgences. De plus, la fonction de génération de rapports en PDF facilitera les échanges d’informations avec les propriétaires et les établissements partenaires.
+La mise en œuvre de l’application entraînera une transformation significative des opérations quotidiennes au sein de la clinique vétérinaire. 
+L’automatisation de la création, de la consultation et de la mise à jour des dossiers permettra de réduire considérablement les délais de traitement 
+et de minimiser les erreurs liées aux processus manuels. L’accès rapide à des informations médicales complètes et structurées contribuera à améliorer 
+la qualité des soins, la précision des diagnostics et la réactivité lors des urgences. De plus, la fonction de génération de rapports en PDF facilitera 
+les échanges d’informations avec les propriétaires et les établissements partenaires.
 
 ## 7.2 Impacts organisationnels
-L’introduction du système entraînera une réorganisation des responsabilités au sein de la clinique. Le personnel administratif verra ses tâches répétitives (classement, recherche de dossiers, archivage) considérablement réduites, lui permettant de se concentrer sur des activités à plus forte valeur ajoutée. Les vétérinaires bénéficieront d’une autonomie accrue dans la gestion des dossiers médicaux, réduisant leur dépendance envers les procédures papier. Par ailleurs, la centralisation des données favorisera la collaboration interprofessionnelle, permettant à plusieurs praticiens d’accéder simultanément aux informations pertinentes.
+L’introduction du système entraînera une réorganisation des responsabilités au sein de la clinique. Le personnel administratif verra ses tâches 
+répétitives (classement, recherche de dossiers, archivage) considérablement réduites, lui permettant de se concentrer sur des activités à plus forte valeur ajoutée. 
+Les vétérinaires bénéficieront d’une autonomie accrue dans la gestion des dossiers médicaux, réduisant leur dépendance envers les procédures papier. 
+Par ailleurs, la centralisation des données favorisera la collaboration interprofessionnelle, permettant à plusieurs praticiens d’accéder simultanément aux informations pertinentes.
 
 ## 7.3 Impacts durant le développement
-La phase de développement nécessitera une mobilisation de ressources techniques (analystes, développeurs, testeurs) ainsi qu’une collaboration étroite avec les utilisateurs finaux pour garantir l’adéquation du système aux besoins réels. Des périodes de formation seront indispensables pour assurer une adoption fluide et efficace du nouvel outil. Enfin, la migration des données préexistantes, l’adaptation des procédures internes et la mise en place de mesures de sécurité conformes aux normes de protection des données représenteront des étapes critiques de cette phase.
+La phase de développement nécessitera une mobilisation de ressources techniques (analystes, développeurs, testeurs) ainsi qu’une collaboration étroite avec l
+es utilisateurs finaux pour garantir l’adéquation du système aux besoins réels. Des périodes de formation seront indispensables pour assurer une adoption fluide et efficace du nouvel outil. 
+Enfin, la migration des données préexistantes, l’adaptation des procédures internes et la mise en place de mesures de sécurité conformes aux normes de protection des données représenteront des étapes critiques de cette phase.
 
 # 8.0 L’ANALYSE DU SYSTÈME PROPOSÉ
 
