@@ -116,7 +116,9 @@ coûts et facilité d’utilisation.
 - Le respect des réglementations en matière de confidentialité et de protection des données (ex. : RGPD) demeure une priorité tout au long du cycle de vie du projet.
 
 # 10.0 ANNEXES
-<!-- Ajouter les annexes et documents complémentaires -->
+- Diagrammes de cas d’utilisation détaillés.
+- Maquettes des interfaces utilisateur.
+- Spécifications fonctionnelles et non fonctionnelles complètes.
 
 # 11.0 GLOSSAIRE
 <!-- Définir les termes techniques et acronymes utilisés dans le document -->
