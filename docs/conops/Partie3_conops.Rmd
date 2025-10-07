@@ -83,6 +83,7 @@ Enfin, la migration des données préexistantes, l’adaptation des procédures 
 ## 8.1 Sommaire des améliorations
 
 Le système proposé présente des améliorations substantielles par rapport aux méthodes traditionnelles :
+
 - Centralisation et unification des données médicales animales dans une base sécurisée.
 - Réduction des risques d’erreurs humaines et de perte d’informations.
 - Accès rapide et en temps réel aux informations critiques, améliorant ainsi la prise de décision médicale.
@@ -93,6 +94,7 @@ Le système proposé présente des améliorations substantielles par rapport aux
 ## 8.2 Inconvénients et limites
 
 Malgré ses nombreux avantages, le système comporte certaines contraintes :
+
 - Nécessité d’une formation initiale pour les utilisateurs non familiers avec les outils numériques.
 - Dépendance à une connexion Internet fiable pour accéder aux données.
 - Coûts liés à l’hébergement, à la maintenance et aux mises à jour régulières.
@@ -118,9 +120,9 @@ coûts et facilité d’utilisation.
 
 # 10.0 ANNEXES
 
-- Diagrammes de cas d’utilisation détaillés.
-- Maquettes des interfaces utilisateur.
-- Spécifications fonctionnelles et non fonctionnelles complètes.
+```{r, echo=FALSE, out.height='90%'}
+knitr::include_graphics("usecase.png")
+```
 
 # 11.0 GLOSSAIRE
 
@@ -129,4 +131,6 @@ coûts et facilité d’utilisation.
 - **PDF (Portable Document Format)** : Format de fichier universel utilisé pour la diffusion et l’archivage de documents.
 - **Interface utilisateur (UI)** : Ensemble des éléments graphiques et fonctionnels permettant l’interaction entre l’utilisateur et le système.
 - **RGPD (Règlement Général sur la Protection des Données)** : Réglementation européenne encadrant la collecte, le traitement et la conservation des données personnelles.
+
+
 

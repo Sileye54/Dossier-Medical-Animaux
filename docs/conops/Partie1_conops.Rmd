@@ -1,52 +1,88 @@
-# PRÉFACE
-Le présent document constitue le Concept of Operations (CONOPS) du projet de développement d’une application de gestion des dossiers médicaux vétérinaires.
+# PRÉFACE  
+Le présent document expose le **Concept of Operations (CONOPS)** relatif au projet de développement d’une application dédiée à la gestion des dossiers médicaux vétérinaires.  
 
-Il a été rédigé dans le cadre d’un projet académique visant à modéliser et analyser le fonctionnement d’un système informatique destiné à améliorer la gestion des dossiers médicaux des animaux. Le document décrit la situation actuelle, identifie les besoins opérationnels et présente les changements envisagés pour moderniser et optimiser la gestion des informations médicales.
+Rédigé dans le cadre d’un projet académique, il vise à modéliser et analyser le fonctionnement d’un système informatique conçu pour améliorer la gestion et le suivi des données médicales des animaux. Il présente l’état actuel des pratiques, identifie les besoins opérationnels et décrit les changements nécessaires pour moderniser et optimiser la gestion de l’information médicale.  
 
-Ce document servira de référence initiale pour guider les étapes suivantes de conception, de développement et de mise en œuvre du système.
+Ce document constitue ainsi une référence initiale pour orienter les phases ultérieures de conception, de développement et de déploiement du système.  
 
-# 1.0 INTRODUCTION
+# 1.0 INTRODUCTION  
 
-## 1.1 Identification du système
-Le système proposé est une application de gestion des dossiers médicaux vétérinaires. Il a pour vocation de centraliser et de structurer les informations médicales relatives aux animaux suivis par un cabinet vétérinaire. Chaque dossier regroupera des données sur l’animal et son propriétaire, ainsi que l’historique des consultations, diagnostics, traitements et prescriptions. L’application vise à remplacer les méthodes traditionnelles basées sur le papier ou sur des fichiers informatiques dispersés, en offrant un outil numérique fiable, sécurisé et accessible.
+## 1.1 Identification du système  
+Le système proposé prend la forme d’une **application de gestion centralisée des dossiers médicaux vétérinaires**. Son objectif est de structurer et d’organiser les données relatives aux animaux et à leurs propriétaires, tout en intégrant l’historique des consultations, diagnostics, traitements et prescriptions.  
+
+Il s’agit de remplacer les méthodes actuelles — essentiellement basées sur le papier ou sur des fichiers dispersés — par une solution numérique fiable, sécurisée et facilement accessible aux professionnels.  
 
 ## 1.2 Objectifs du document
-Ce document a pour objectif de définir le concept opérationnel du système envisagé. Il présente la finalité du projet, ses caractéristiques générales et le cadre dans lequel il sera déployé. Il vise à fournir une compréhension commune aux différentes parties prenantes, notamment les vétérinaires, les assistants et les responsables de la mise en œuvre technique. En servant de référence, il doit permettre d’orienter les choix de conception, de développement et de validation.
 
-## 1.3 Vue d’ensemble du système
-Le système de gestion des dossiers médicaux vétérinaires sera conçu comme une application simple et intuitive, adaptée aux besoins quotidiens du cabinet. Il permettra la création d’un nouveau dossier lors de l’enregistrement d’un animal et de son propriétaire, la consultation rapide de l’historique médical grâce à un moteur de recherche intégré et la mise à jour régulière des informations après chaque visite ou traitement. Les données seront stockées dans une base de données centralisée, garantissant leur intégrité et leur sécurité. L’interface sera pensée pour faciliter le travail des vétérinaires et de leurs assistants, tout en réduisant les risques d’erreurs et en accélérant l’accès aux informations pertinentes.
+Ce document a pour but de définir le **concept opérationnel** du système envisagé. Il présente :
 
-# 2.0 RÉFÉRENCES
-- IEEE Std 1362-1998 – IEEE Guide for Information Technology – System Definition – Concept of Operations (ConOps) Document.
+- la finalité du projet,
+- les caractéristiques générales du système,
+- le cadre de son déploiement.
 
-# 3.0 LA SITUATION OU LE SYSTÈME ACTUEL
+Il fournit une compréhension commune aux parties prenantes (vétérinaires, assistants, responsables techniques) et sert de base pour orienter les choix de conception, de développement et de validation.  
 
-## 3.1 Contexte, objectifs et portée du système actuel
-La gestion des dossiers médicaux au sein d’un cabinet vétérinaire repose actuellement sur des méthodes essentiellement manuelles. Les informations relatives aux animaux et à leurs propriétaires sont conservées soit sur papier, soit à l’aide d’outils bureautiques simples tels que Word ou Excel. L’objectif du système actuel est de maintenir un suivi médical minimal afin de documenter les consultations et les traitements, mais sa portée reste limitée. En effet, il ne permet ni une recherche efficace ni une centralisation structurée des données, ce qui entraîne des pertes de temps et des risques d’erreurs lors de la consultation des dossiers.
+## 1.3 Vue d’ensemble du système  
+L’application sera conçue comme un **outil simple, intuitif et adapté au quotidien des cabinets vétérinaires**. Elle permettra :
 
-## 3.2 Politiques opérationnelles et contraintes
-Les politiques opérationnelles reposent principalement sur la conservation des dossiers médicaux dans un cadre confidentiel, chaque vétérinaire étant responsable de l’archivage et de la mise à jour des informations. Les dossiers sont conservés sur la durée de vie de l’animal afin de fournir un historique complet en cas de besoin. Toutefois, ce fonctionnement s’accompagne de plusieurs contraintes importantes : les informations sont parfois dispersées, difficiles à retrouver et vulnérables à la perte matérielle ou informatique. De plus, l’absence de format standardisé entraîne une hétérogénéité dans la façon dont les données sont consignées.
+- la création d’un dossier lors de l’enregistrement d’un animal et de son propriétaire,  
+- la consultation rapide de l’historique médical via un moteur de recherche intégré,  
+- la mise à jour régulière des informations après chaque visite ou traitement.  
 
-## 3.3 Description du système actuel ou de la situation courante
-Le système actuel repose principalement sur des dossiers papier stockés dans des classeurs physiques et sur des fichiers bureautiques isolés enregistrés localement sur les ordinateurs du cabinet. Chaque fois qu’un animal est présenté, un dossier est ouvert et alimenté par les observations du vétérinaire ou de ses assistants. Lors d’une nouvelle consultation, il faut retrouver ce dossier, y ajouter de nouvelles informations et s’assurer que l’ensemble reste cohérent. En pratique, cette approche entraîne une gestion lente et peu sécurisée, avec un risque constant de perte, d’oubli ou de duplication d’informations.
+Toutes les données seront stockées dans une base centralisée, assurant **sécurité, intégrité et accessibilité**. L’interface utilisateur sera pensée pour faciliter le travail du personnel vétérinaire, réduire les erreurs et accélérer l’accès aux informations pertinentes.  
 
-## 3.4 Les modes d’opération du système ou de la situation actuelle
-Dans le fonctionnement actuel, un dossier est créé lors de la première visite d’un animal. L’assistant ou le vétérinaire note les informations de base telles que le nom de l’animal, son espèce, son âge et les coordonnées du propriétaire. Lors des visites suivantes, le vétérinaire complète manuellement les informations médicales avec les observations, les traitements et les prescriptions. Pour consulter l’historique d’un patient, il est nécessaire de rechercher le dossier correspondant, ce qui peut être long et fastidieux lorsque le volume de documents est important.
+# 2.0 RÉFÉRENCES  
+- *IEEE Std 1362-1998 – IEEE Guide for Information Technology – System Definition – Concept of Operations (ConOps) Document.*  
 
-## 3.5 Les classes d’utilisateurs et les autres personnels impliqués
+# 3.0 LA SITUATION ACTUELLE  
 
-### 3.5.1 La structure organisationnelle
-Le cabinet vétérinaire est généralement organisé autour d’un ou de plusieurs vétérinaires responsables des soins médicaux, assistés par un personnel administratif ou technique chargé d’accueillir les propriétaires, de gérer les rendez-vous et de préparer les dossiers.
+## 3.1 Contexte, objectifs et portée du système actuel  
+Actuellement, la gestion des dossiers repose sur des méthodes **manuelles** : documents papier ou fichiers bureautiques simples (Word, Excel).  
+Le but est de conserver un suivi médical minimal, mais ces pratiques restent limitées :
 
-### 3.5.2 Le profil de chaque classe d’utilisateurs
+- pas de recherche rapide,  
+- absence de centralisation,  
+- pertes de temps et risque accru d’erreurs.  
 
-Le vétérinaire est le principal utilisateur du système, car il crée, consulte et met à jour les dossiers médicaux. L’assistant ou le secrétaire contribue à la saisie des informations de base, notamment l’identité de l’animal et du propriétaire, et facilite la préparation des dossiers pour la consultation. Le propriétaire de l’animal n’a pas accès direct au système actuel mais dépend des informations fournies par le vétérinaire ou l’assistant.
+## 3.2 Politiques opérationnelles et contraintes  
+Les politiques en vigueur visent à garantir la **confidentialité** et la **traçabilité** des informations médicales.  
+Cependant, plusieurs contraintes persistent :
 
-### 3.5.3 Les interactions entre les utilisateurs
-L’assistant enregistre les données administratives et prépare les dossiers. Le vétérinaire ajoute les observations et les traitements lors de la consultation. Le propriétaire reçoit ensuite un retour verbal ou écrit. Les échanges entre utilisateurs se font donc principalement dans un cadre hiérarchisé et centré sur la relation médecin-patient-propriétaire.
+- données dispersées et difficilement accessibles,  
+- vulnérabilité face aux pertes matérielles ou informatiques,  
+- absence de format standardisé entraînant une hétérogénéité des dossiers.  
 
-### 3.5.4 Autre personnel impliqué
-Dans la situation actuelle, aucun autre personnel n’est directement impliqué dans la gestion des dossiers médicaux. Le vétérinaire est l’unique acteur responsable de la création, de la mise à jour et de la consultation des dossiers.
+## 3.3 Description du système actuel  
+Le système repose sur :
 
-## 3.6 L’environnement de support
-L’environnement technique est limité à des outils bureautiques classiques et à des classeurs physiques. Les ordinateurs utilisés dans le cabinet n’ont pas de logiciel spécialisé pour la gestion des dossiers médicaux. Les sauvegardes, lorsqu’elles existent, se font de manière manuelle sur des supports locaux tels que des disques durs externes ou des clés USB. Le système actuel offre donc très peu d’automatisation et dépend fortement de l’organisation individuelle du vétérinaire et de son équipe.
+- des **dossiers papier** conservés dans des classeurs,  
+- des **fichiers isolés** stockés localement sur les ordinateurs du cabinet.  
+
+Lors d’une consultation, il faut retrouver le dossier correspondant, ajouter manuellement les nouvelles informations et s’assurer de leur cohérence. Cette méthode est **lente, peu sécurisée** et sujette aux pertes ou duplications de données.  
+
+## 3.4 Modes d’opération actuels  
+Lors de la première visite, un dossier est créé avec les informations de base (animal + propriétaire). À chaque nouvelle consultation, le vétérinaire complète le dossier papier ou numérique.  
+Pour accéder à l’historique, il faut retrouver manuellement le dossier, ce qui devient **chronophage** dès que le volume de documents augmente.  
+
+## 3.5 Classes d’utilisateurs et personnels impliqués {.allowframebreaks}
+
+### 3.5.1 Structure organisationnelle  
+Le cabinet est généralement composé de vétérinaires responsables des soins et d’un personnel administratif chargé de l’accueil, de la gestion des rendez-vous et de la préparation des dossiers.  
+
+### 3.5.2 Profils des utilisateurs  
+- **Vétérinaire** : principal utilisateur, en charge de la création, consultation et mise à jour des dossiers.  
+- **Assistant/secrétaire** : saisit les données administratives et prépare les dossiers.  
+- **Propriétaire** : pas d’accès direct, dépend des informations fournies par le cabinet.  
+
+### 3.5.3 Interactions entre utilisateurs  
+- L’assistant enregistre les informations de base.  
+- Le vétérinaire ajoute les observations médicales et prescriptions.  
+- Le propriétaire reçoit un retour verbal ou écrit.  
+
+### 3.5.4 Autres personnels impliqués  
+Aucun autre acteur n’intervient dans la gestion des dossiers.  
+
+## 3.6 Environnement de support  
+Les moyens techniques actuels se limitent à des **outils bureautiques** et au **classement papier**.  
+Les sauvegardes (si elles existent) sont manuelles et locales (disques externes, clés USB).  
+Le système actuel est donc **peu automatisé** et fortement dépendant de l’organisation du vétérinaire et de son équipe.  

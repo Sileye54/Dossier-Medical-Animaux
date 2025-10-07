@@ -2,18 +2,20 @@
 title: "INM5151 - Projet d'analyse et de modélisation"
 author: "Sileye Lamine Guisse, Serigne Saliou Gningue et Akinan Sou"
 date: "10 Octobre 2025"
-subtitle: "Présentation du CONOPS - Dossier médical pour animaux"
+subtitle: "Présentation du CONOPS - Dossier médical pour animaux (DOSMEDAN)"
 output:
   beamer_presentation:
     theme: Szeged	
-    slide_level: 3
+    slide_level: 2
     toc: yes
     fonttheme: structurebold
     fig_caption: yes
     keep_tex: yes
   powerpoint_presentation:
-    slide_level: 3
+    slide_level: 2
     toc: yes
+  papaja::apa6_pdf:
+      toc: yes
 layout: center
 format:
   beamer:
@@ -28,6 +30,7 @@ institute: UQAM
 lang: "fr-FR"
 class: "text-white"
 header-includes:
+- \setbeamertemplate{footline}[frame number]
 - \usepackage{subfig}
 - \usepackage{moresize}
 - \usepackage{graphicx}
@@ -38,15 +41,14 @@ header-includes:
 - \usepackage{sidecap}
 - \usepackage{tikz}
 - \usetikzlibrary{arrows}
+- \usepackage{longtable}
 - \usepackage{tcolorbox}
 - \usepackage{ragged2e}
 - \usepackage{multicol}
 - \setlength{\columnsep}{35pt}
 - \usepackage[utf8]{inputenc}
-- "\\AtBeginDocument{\\title[CONOPS]{INM5151 - Projet d'analyse et de modélisation} \\institute[UQAM]{\\bf Université du
-  Québec à Montréal\\\\} \\date[10/10/2025]{\\textsc{{Groupe 5}}}}"
-
-
+- "\\AtBeginDocument{\\author[Groupe 05]{Sileye Lamine Guisse, Serigne Saliou Gningue et Akinan Sou}\\title{INM5151 - Projet d'analyse et de modélisation} \\institute[UQAM]{\\bf Université du
+  Québec à Montréal\\\\} \\date[10/10/2025]{\\textsc{{Groupe 05}}}}"
 ---
 ```{r child = "Partie1_conops.Rmd"}
 ```
