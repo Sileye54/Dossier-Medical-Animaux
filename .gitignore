@@ -6,8 +6,3 @@
 env/
 venv/
 ENV/
-*.tex
-*.docx
-*.toc
-*.png
-a.md
