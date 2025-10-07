@@ -4,56 +4,297 @@ Cette section décrit les principaux scénarios d’utilisation de l’applicati
 L’objectif est d’illustrer la manière dont les différents acteurs — principalement les vétérinaires et le personnel 
 administratif — interagiront avec le système proposé pour accomplir leurs tâches quotidiennes.
 
-## 6.1 Création d’un nouveau dossier animal
+## 6.1 Création d’un nouveau dossier animal {.allowframebreaks}
 
-Lorsqu’un nouvel animal est admis dans la clinique, le vétérinaire ou un membre autorisé du personnel initie la 
-création d’un dossier médical via l’interface de l’application. L’utilisateur saisit les informations pertinentes, 
-incluant le nom de l’animal, son espèce, son âge, son sexe et les coordonnées de son propriétaire. 
-Un identifiant unique est automatiquement généré par le système afin d’assurer la traçabilité et l’unicité de chaque dossier. 
-Le dossier est ensuite enregistré dans la base de données centrale et devient immédiatement accessible pour consultation ou mise à jour.
+**Nom du cas d’utilisation** : Création d’un nouveau dossier animal  
+**Acteurs principaux** : Vétérinaire, Personnel autorisé  
+**Acteurs secondaires** : Système de gestion des dossiers médicaux vétérinaires  
+**Préconditions** :  
 
-## 6.2 Consultation d’un dossier médical
+- L’utilisateur est authentifié dans l’application.  
+- L’animal est admis à la clinique.  
+**Déclencheur** : Admission d’un nouvel animal nécessitant l’ouverture d’un dossier médical.  
+**Description** :  
+Le vétérinaire ou le personnel saisit les informations relatives à l’animal et à son propriétaire, puis valide la création. Le système génère un identifiant unique et enregistre le dossier dans la base de données centrale.  
+**Scénario principal** :  
+1. L’utilisateur sélectionne l’option *Créer un nouveau dossier*.  
+2. Le système affiche un formulaire de saisie.  
+3. L’utilisateur renseigne les informations : nom, espèce, âge, sexe, coordonnées du propriétaire.  
+4. L’utilisateur valide la saisie.  
+5. Le système génère automatiquement un identifiant unique.  
+6. Le système enregistre le dossier dans la base de données.  
+7. Le système confirme la création et affiche le dossier nouvellement créé.  
+**Scénarios alternatifs** :  
 
-Avant, pendant ou après une consultation, le vétérinaire accède à la fonction de recherche pour localiser un dossier 
-médical en utilisant divers critères (identifiant, nom de l’animal, propriétaire, etc.). Une fois ouvert, le dossier présente l’ensemble 
-des informations de base ainsi que l’historique complet des consultations, prescriptions et observations cliniques. Cette fonctionnalité 
-vise à fournir une vue d’ensemble exhaustive de l’état de santé de l’animal, facilitant ainsi la prise de décision médicale.
+- *3a.* L’utilisateur saisit des informations incomplètes → Le système affiche un message d’erreur et demande la correction.  
+- *5a.* Le système rencontre une erreur lors de la génération de l’identifiant → Message d’erreur et proposition de réessayer.  
+**Postconditions** :  
 
-## 6.3 Mise à jour d’un dossier médical
+- Un dossier médical unique et traçable est créé.  
+- Le dossier est immédiatement disponible pour consultation ou mise à jour.  
+**Règles métier** :  
 
-À la suite d’une consultation ou en cas de modification des informations administratives, l’utilisateur est en mesure de mettre à jour 
-le dossier médical. Cela inclut la modification des données de base, l’ajout de nouvelles consultations, la saisie de prescriptions ou 
-encore l’ajout de résultats d’examens. Chaque modification est horodatée et enregistrée, assurant ainsi la traçabilité et l’intégrité des 
-informations médicales.
+- Chaque animal doit avoir un identifiant unique.  
+- Les données minimales obligatoires sont : nom, espèce, propriétaire.  
+**Fréquence d’utilisation** : Quotidienne (à chaque nouvelle admission d’un animal).
 
-## 6.4 Ajout d’une consultation
+## 6.2 Consultation d’un dossier médical {.allowframebreaks}
 
-Lorsqu’une nouvelle consultation est effectuée, le vétérinaire ouvre le dossier correspondant et saisit les détails cliniques 
-pertinents : date de la visite, diagnostic établi, observations, traitements proposés et recommandations. Ces informations s’ajoutent 
-automatiquement à l’historique médical de l’animal, garantissant un suivi longitudinal rigoureux.
+**Nom du cas d’utilisation** : Consultation d’un dossier médical  
+**Acteurs principaux** : Vétérinaire  
+**Acteurs secondaires** : Personnel autorisé, Système de gestion des dossiers  
+**Préconditions** :  
 
-## 6.5 Ajout d’une prescription
+- L’utilisateur est authentifié dans l’application.  
+- Le dossier médical existe dans la base de données.  
+**Déclencheur** : Le vétérinaire souhaite accéder à un dossier médical pour examiner l’état de santé d’un animal.  
+**Description** :  
+Le vétérinaire effectue une recherche en saisissant un critère (identifiant ou nom de l’animal). Le système retrouve le dossier correspondant et l’affiche avec les informations de base et l’historique médical complet.  
+**Scénario principal** :  
 
-Dans le cadre d’un traitement, le vétérinaire peut ajouter une prescription directement dans le dossier médical. Les informations 
-saisies comprennent le nom du médicament, le dosage, la durée du traitement et les instructions d’administration. Chaque prescription 
-est archivée et accessible pour référence ultérieure, contribuant ainsi à la continuité et à la sécurité des soins.
+1. L’utilisateur sélectionne l’option *Rechercher un dossier*.  
+2. Le système propose un champ de recherche multi-critères.  
+3. L’utilisateur saisit un critère (ID ou nom).  
+4. Le système retrouve le ou les dossiers correspondants.  
+5. L’utilisateur sélectionne le dossier souhaité.  
+6. Le système affiche les informations de base et l’historique complet (consultations, prescriptions, examens, observations cliniques).  
+**Scénarios alternatifs** :  
 
-## 6.6 Téléchargement d’un dossier médical
+- *3a.* Aucun critère saisi → Le système affiche un message demandant de préciser la recherche.  
+- *4a.* Aucun dossier ne correspond → Le système informe l’utilisateur qu’aucun dossier n’a été trouvé.  
+- *5a.* Plusieurs résultats trouvés → Le système affiche une liste et l’utilisateur choisit le bon dossier.  
+**Postconditions** :  
 
-Le système offre la possibilité de générer un dossier médical complet au format PDF. Cette fonctionnalité est particulièrement utile 
-lors du transfert d’informations vers une autre clinique, pour la remise d’un rapport au propriétaire ou pour l’archivage administratif. 
-Le document généré inclut les données d’identification, l’historique des consultations, les prescriptions et toutes autres informations pertinentes.
+- Le vétérinaire accède à l’ensemble des informations médicales de l’animal.  
+- Les données affichées sont à jour et prêtes à être consultées ou mises à jour.  
+**Règles métier** :  
 
-## 6.7 Recherche et filtrage des dossiers
+- L’accès aux dossiers est limité aux utilisateurs autorisés.  
+- Les données affichées sont en lecture seule (sauf si l’utilisateur accède ensuite à la mise à jour).  
+**Fréquence d’utilisation** : Très fréquente (avant chaque consultation, souvent plusieurs fois par jour).
 
-Afin de faciliter la gestion administrative et clinique, l’application permet d’effectuer des recherches avancées sur l’ensemble des dossiers médicaux. 
-L’utilisateur peut filtrer les résultats selon divers critères (espèce, âge, propriétaire, date de dernière consultation, etc.), optimisant ainsi 
-l’efficacité opérationnelle et le temps de traitement.
+## 6.3 Mise à jour d’un dossier médical {.allowframebreaks}
 
-## 6.8 Affichage global des dossiers
+**Nom du cas d’utilisation** : Mise à jour d’un dossier médical  
+**Acteurs principaux** : Vétérinaire  
+**Acteurs secondaires** : Personnel autorisé, Système de gestion des dossiers  
+**Préconditions** :  
 
-Pour une gestion d’ensemble, le système propose une vue consolidée de tous les dossiers enregistrés. Cette fonctionnalité est particulièrement utile 
-pour la planification des rendez-vous, la gestion des suivis médicaux et l’analyse statistique des données de la clinique.
+- L’utilisateur est authentifié.  
+- Un dossier médical existant est ouvert et consultable.  
+**Déclencheur** : À la suite d’une consultation ou d’un changement administratif, l’utilisateur décide de mettre à jour le dossier médical.  
+**Description** :  
+Le vétérinaire ou le personnel autorisé accède au dossier et met à jour les informations nécessaires (consultations, prescriptions, examens ou données administratives). Le système enregistre les modifications de manière horodatée pour garantir la traçabilité.  
+**Scénario principal** :  
+
+1. L’utilisateur sélectionne un dossier existant.  
+2. Il choisit l’option *Mettre à jour*.  
+3. Le système affiche les champs modifiables (informations de base, consultations, prescriptions, examens).  
+4. L’utilisateur saisit ou modifie les informations nécessaires.  
+5. L’utilisateur valide les modifications.  
+6. Le système enregistre la mise à jour avec horodatage et identifiant de l’utilisateur.  
+7. Le dossier est mis à jour et prêt à être consulté de nouveau.  
+**Scénarios alternatifs** :  
+
+- *1a.* Aucun dossier sélectionné → Le système affiche un message demandant de choisir un dossier.  
+- *4a.* Les données saisies sont incomplètes ou invalides → Le système affiche un message d’erreur et demande une correction.  
+- *5a.* L’utilisateur annule la mise à jour → Le système n’enregistre aucune modification.  
+**Postconditions** :  
+
+- Le dossier contient les nouvelles informations ajoutées ou modifiées.  
+- Chaque modification est horodatée et associée à l’utilisateur qui l’a réalisée.  
+- La traçabilité et l’intégrité des données sont garanties.  
+**Règles métier** :  
+
+- Seuls les utilisateurs autorisés peuvent modifier un dossier médical.  
+- Toute modification doit être horodatée et enregistrée avec l’ID utilisateur.  
+- Les données sensibles doivent être protégées (confidentialité médicale).  
+**Fréquence d’utilisation** : Fréquente (à chaque consultation ou modification administrative).
+
+## 6.4 Ajout d’une consultation {.allowframebreaks}
+
+**Nom du cas d’utilisation** : Ajout d’une consultation  
+**Acteurs principaux** : Vétérinaire  
+**Acteurs secondaires** : Assistant vétérinaire, Système de gestion des dossiers  
+**Préconditions** :  
+
+- L’utilisateur est authentifié.  
+- Le dossier médical de l’animal est ouvert et accessible.  
+**Déclencheur** : Une nouvelle consultation vétérinaire est effectuée.  
+**Description** :  
+Le vétérinaire saisit les détails de la consultation (date, diagnostic, observations, traitements, recommandations) dans le dossier médical. Le système ajoute automatiquement ces informations à l’historique de l’animal.  
+**Scénario principal** :  
+
+1. L’utilisateur ouvre le dossier médical de l’animal.  
+2. Il sélectionne l’option *Ajouter une consultation*.  
+3. Le système affiche un formulaire de saisie.  
+4. L’utilisateur saisit les informations : date, diagnostic, observations, traitements, recommandations.  
+5. L’utilisateur valide la saisie.  
+6. Le système enregistre la consultation avec un horodatage et l’identifiant de l’utilisateur.  
+7. Le dossier médical est mis à jour avec la nouvelle consultation ajoutée à l’historique.  
+**Scénarios alternatifs** :  
+
+- *1a.* Aucun dossier sélectionné → Le système demande de choisir un dossier.  
+- *4a.* Informations incomplètes ou invalides → Le système affiche un message d’erreur et demande correction.  
+- *5a.* L’utilisateur annule l’opération → La consultation n’est pas enregistrée.  
+**Postconditions** :  
+
+- Le dossier médical contient la nouvelle consultation ajoutée à l’historique.  
+- Chaque ajout est horodaté et associé à l’utilisateur.  
+- Le suivi longitudinal de l’animal est enrichi.  
+**Règles métier** :  
+
+- Seuls les vétérinaires (ou personnel autorisé) peuvent ajouter une consultation.  
+- Les informations médicales doivent être précises et obligatoires (date, diagnostic au minimum).  
+- Les données doivent respecter la confidentialité médicale.  
+**Fréquence d’utilisation** : Fréquente (chaque nouvelle visite médicale génère une nouvelle consultation).
+
+## 6.5 Ajout d’une prescription {.allowframebreaks}
+
+**Nom du cas d’utilisation** : Ajout d’une prescription  
+**Acteurs principaux** : Vétérinaire  
+**Acteurs secondaires** : Assistant vétérinaire (en saisie supervisée), Système de gestion des dossiers  
+**Préconditions** :  
+
+- L’utilisateur est authentifié.  
+- Le dossier médical de l’animal est ouvert.  
+- Une consultation récente est enregistrée ou en cours.  
+**Déclencheur** : Le vétérinaire décide de prescrire un traitement à l’animal.  
+**Description** :  
+Le vétérinaire saisit les détails de la prescription (médicament, dosage, durée, instructions). Le système enregistre la prescription et l’ajoute à l’historique médical de l’animal.  
+**Scénario principal** :  
+
+1. L’utilisateur ouvre le dossier médical de l’animal.  
+2. Il sélectionne l’option *Ajouter une prescription*.  
+3. Le système affiche un formulaire de saisie.  
+4. Le vétérinaire saisit : nom du médicament, dosage, durée, instructions d’administration.  
+5. L’utilisateur valide la saisie.  
+6. Le système enregistre la prescription avec un horodatage et l’identifiant de l’utilisateur.  
+7. La prescription apparaît dans l’historique médical du dossier.  
+**Scénarios alternatifs** :  
+
+- *1a.* Aucun dossier sélectionné → Le système demande de choisir un dossier.  
+- *4a.* Informations incomplètes ou invalides (ex. dosage manquant) → Le système affiche un message d’erreur et demande correction.  
+- *5a.* L’utilisateur annule l’opération → La prescription n’est pas enregistrée.  
+**Postconditions** :  
+
+- Le dossier médical contient la prescription ajoutée à l’historique.  
+- Chaque prescription est horodatée et liée au vétérinaire qui l’a créée.  
+- Les prescriptions sont archivées pour un suivi et une référence future.  
+**Règles métier** :  
+
+- Seuls les vétérinaires (ou personnel autorisé) peuvent prescrire un traitement.  
+- Les prescriptions doivent contenir au minimum le nom du médicament et le dosage.  
+- Les données doivent respecter les normes de confidentialité et de traçabilité médicale.  
+**Fréquence d’utilisation** : Fréquente (à chaque fois qu’un traitement est prescrit).
+
+## 6.6 Téléchargement d’un dossier médical {.allowframebreaks}
+
+**Nom du cas d’utilisation** : Téléchargement d’un dossier médical  
+**Acteurs principaux** : Vétérinaire, Assistant vétérinaire  
+**Acteurs secondaires** : Propriétaire (réception indirecte du document)  
+**Préconditions** :  
+
+- L’utilisateur est authentifié.  
+- Un dossier médical existe et est sélectionné.  
+- Le système dispose d’un module de génération de documents PDF.  
+**Déclencheur** : L’utilisateur souhaite obtenir une version complète du dossier médical pour impression, archivage ou transfert.  
+**Description** :  
+L’utilisateur demande au système de générer un PDF contenant les informations du dossier médical de l’animal (données administratives, consultations, prescriptions, historique médical).  
+**Scénario principal** :  
+
+1. L’utilisateur ouvre le dossier médical de l’animal.  
+2. Il sélectionne l’option *Télécharger le dossier médical*.  
+3. Le système génère automatiquement un document PDF contenant toutes les informations pertinentes.  
+4. Le système propose le téléchargement du document.  
+5. L’utilisateur enregistre ou imprime le fichier généré.  
+**Scénarios alternatifs** :  
+
+- *2a.* Aucun dossier sélectionné → Le système demande d’ouvrir un dossier avant de poursuivre.  
+- *3a.* Erreur de génération PDF (ex. problème de serveur) → Le système affiche un message d’erreur et propose de réessayer.  
+- *5a.* L’utilisateur annule l’enregistrement → Le téléchargement est interrompu, mais le dossier reste accessible dans l’application.  
+**Postconditions** :  
+
+- Le dossier médical est généré et disponible sous forme de fichier PDF.  
+- L’intégrité et la confidentialité des données sont garanties dans le document généré.  
+**Règles métier** :  
+
+- Le document PDF doit inclure : informations administratives, historique médical, consultations, prescriptions, examens.  
+- Les données doivent être complètes et à jour au moment de la génération.  
+- Le document doit être horodaté et identifier le vétérinaire ayant généré le fichier.  
+**Fréquence d’utilisation** : Occasionnelle (principalement lors des transferts, archivages ou remises de rapport).
+
+## 6.7 Recherche et filtrage des dossiers {.allowframebreaks}
+
+**Nom du cas d’utilisation** : Recherche et filtrage des dossiers médicaux  
+**Acteurs principaux** : Vétérinaire, Assistant vétérinaire  
+**Acteurs secondaires** : Aucun  
+**Préconditions** :  
+
+- L’utilisateur est authentifié.  
+- La base de données contient au moins un dossier médical.  
+- L’interface de recherche est accessible depuis le système.  
+**Déclencheur** : L’utilisateur souhaite retrouver rapidement un dossier médical ou un ensemble de dossiers correspondant à certains critères.  
+**Description** :  
+L’utilisateur utilise la fonction de recherche et applique éventuellement des filtres (espèce, âge, propriétaire, date de dernière consultation, etc.). Le système retourne la liste des dossiers correspondants.  
+**Scénario principal** :  
+
+1. L’utilisateur ouvre l’interface de recherche.  
+2. Il saisit un ou plusieurs critères de recherche (ex. nom de l’animal, identifiant, propriétaire).  
+3. Il applique éventuellement des filtres avancés (espèce, âge, date de dernière consultation, etc.).  
+4. Le système exécute la recherche dans la base de données.  
+5. Le système affiche la liste des dossiers correspondants.  
+6. L’utilisateur sélectionne un dossier dans les résultats pour consultation.  
+**Scénarios alternatifs** :  
+
+- *2a.* Aucun critère de recherche saisi → Le système affiche tous les dossiers existants (vue globale).  
+- *4a.* Aucun résultat trouvé → Le système affiche un message *"Aucun dossier ne correspond aux critères"*.  
+- *5a.* Problème technique (ex. base de données inaccessible) → Le système affiche un message d’erreur et propose de réessayer.  
+**Postconditions** :  
+
+- Une liste de dossiers filtrés est affichée.  
+- L’utilisateur peut accéder directement à un dossier sélectionné.  
+**Règles métier** :  
+
+- Les critères de recherche doivent être flexibles (recherche par identifiant unique, nom complet ou partiel, etc.).  
+- Les filtres doivent pouvoir être combinés (ex. espèce + date de dernière consultation).  
+- Les résultats doivent être présentés sous une forme claire et triable (par date, nom, propriétaire).  
+**Fréquence d’utilisation** : Très fréquente (utilisée quotidiennement pour retrouver rapidement des dossiers).
+
+## 6.8 Affichage global des dossiers {.allowframebreaks}
+
+**Nom du cas d’utilisation** : Affichage global des dossiers médicaux  
+**Acteurs principaux** : Vétérinaire, Assistant vétérinaire  
+**Acteurs secondaires** : Responsable administratif (le cas échéant)  
+**Préconditions** :  
+
+- L’utilisateur est authentifié.  
+- La base de données contient plusieurs dossiers médicaux.  
+- L’interface de gestion est accessible.  
+**Déclencheur** : L’utilisateur souhaite obtenir une vue consolidée de tous les dossiers pour analyse, planification ou suivi.  
+**Description** :  
+L’utilisateur demande au système d’afficher la liste complète des dossiers enregistrés. Le système présente les dossiers sous une forme consolidée, avec possibilité de tri et de navigation.  
+**Scénario principal** :  
+
+1. L’utilisateur accède à la section *Affichage global*.  
+2. Le système interroge la base de données et récupère l’ensemble des dossiers médicaux.  
+3. Le système affiche la liste de tous les dossiers sous forme de tableau ou tableau de bord.  
+4. L’utilisateur peut trier les résultats (par espèce, âge, propriétaire, date de dernière consultation, etc.).  
+5. L’utilisateur peut sélectionne un dossier dans la liste pour en consulter le détail.  
+**Scénarios alternatifs** :  
+
+- *2a.* Aucun dossier n’existe dans le système → Le système affiche un message *"Aucun dossier disponible"*.  
+- *3a.* Problème technique (ex. échec de connexion à la base de données) → Le système affiche un message d’erreur et propose de réessayer.  
+**Postconditions** :  
+
+- L’utilisateur dispose d’une vue complète des dossiers disponibles.  
+- Les dossiers sont présentés de manière claire, permettant une gestion et une planification efficaces.  
+**Règles métier** :  
+
+- L’affichage global doit être limité aux utilisateurs autorisés.  
+- Les informations affichées doivent respecter les règles de confidentialité (pas de divulgation au-delà des besoins opérationnels).  
+- Les dossiers doivent pouvoir être triés et filtrés pour améliorer la lisibilité.  
+**Fréquence d’utilisation** : Fréquente (utilisée régulièrement pour la planification, le suivi et les analyses globales).
 
 # 7.0 LE SOMMAIRE DES IMPACTS
 

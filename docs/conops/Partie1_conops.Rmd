@@ -1,3 +1,10 @@
+# HISTORIQUE DES VERSIONS
+
+| Version |  Date            | Auteur(s)          | Description                                                   |
+|---------|------------------|--------------------|---------------------------------------------------------------|
+| V1.0    | 07/10/2025       | Groupe 05          | Version initiale du CONOPS                                   |
+| V2.0    | 07/10/2025       | Groupe 05          | Ajout des cas d'utilisation détaillés a la section 6.0       |
+
 # PRÉFACE  
 Le présent document expose le **Concept of Operations (CONOPS)** relatif au projet de développement d’une application dédiée à la gestion des dossiers médicaux vétérinaires.  
 
