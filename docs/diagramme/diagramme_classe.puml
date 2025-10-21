@@ -1,0 +1,55 @@
+@startuml
+
+class Animal {
+    - idAnimal : int
+    - nom : string
+    - espece : string
+    - dateNaissance : date
+    - proprietaire : string
+    - sexe : Sexe
+    - dossierMedical : DossierMedical
+}
+
+class DossierMedical {
+    - idDossier : int
+    - dateCreation : date
+    - historiqueConsultations : List<Consultation>
+    - prescriptions : List<Prescription>
+    + ajouterConsultation(c : Consultation)
+    + ajouterPrescription(p : Prescription)
+    + consulterHistorique()
+    + telechargerDossier() : PDF
+}
+
+class Consultation {
+    - idConsultation : int
+    - dateConsultation : date
+    - diagnostic : string
+    - commentaires : string
+}
+
+class Prescription {
+    - idPrescription : int
+    - medicament : string
+    - dose : string
+    - duree : string
+    - instructions : string
+}
+
+class Veterinaire {
+    + ajouterDossierMedical(a : Animal) : DossierMedical
+    + consulterDossierMedical(a : Animal) : DossierMedical
+    + prescrireTraitement(a : Animal, p : Prescription)
+}
+enum Sexe {
+    MALE
+    FEMELLE
+}
+
+Animal "1" -- "1" DossierMedical
+DossierMedical "1" *-- "0..*" Consultation
+DossierMedical "1" *-- "0..*" Prescription
+Prescription "1" -- "1" Consultation
+DossierMedical --> Veterinaire : géré par
+
+@enduml
