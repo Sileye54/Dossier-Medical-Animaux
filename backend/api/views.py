@@ -1,7 +1,6 @@
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
-# stockage temporaire en mémoire
 dossiers = []
 consultations = []
 
@@ -9,14 +8,12 @@ consultations = []
 @api_view(['POST'])
 def creer_dossier(request):
 	data = request.data
-	# Expected fields: nom, espece, dateNaissance, proprietaire, sexe
 	nom = data.get("nom")
 	espece = data.get("espece")
 	dateNaissance = data.get("dateNaissance")
 	proprietaire = data.get("proprietaire")
 	sexe = data.get("sexe")
 
-	# Minimal validation
 	if not nom or not espece or not proprietaire or not sexe:
 		return Response({"error": "Champs manquants: nom, espece, proprietaire et sexe sont requis."}, status=400)
 
@@ -43,7 +40,6 @@ def ajouter_consultation(request):
 		"note": data.get("note")
 	}
 	consultations.append(consultation)
-	# link to dossier if exists
 	try:
 		did = int(consultation['dossier_id'])
 		for d in dossiers:
