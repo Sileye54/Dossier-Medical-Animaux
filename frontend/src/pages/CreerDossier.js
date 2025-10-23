@@ -3,13 +3,14 @@ import React, { useState } from "react";
 function CreerDossier() {
   const [form, setForm] = useState({
     nom: "",
-    prenom: "",
-    age: "",
-    maladie: ""
+    espece: "",
+    dateNaissance: "",
+    proprietaire: "",
+    sexe: "MALE"
   });
 
   const handleChange = (e) => {
-    setForm({...form, [e.target.name]: e.target.value });
+    setForm({ ...form, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = async (e) => {
@@ -21,8 +22,12 @@ function CreerDossier() {
         body: JSON.stringify(form)
       });
       const data = await res.json();
-      alert(data.message);
-      setForm({ nom: "", prenom: "", age: "", maladie: "" });
+      if (res.ok) {
+        alert(data.message || "Dossier créé");
+        setForm({ nom: "", espece: "", dateNaissance: "", proprietaire: "", sexe: "MALE" });
+      } else {
+        alert(data.error || "Erreur lors de la création du dossier");
+      }
     } catch (err) {
       console.error(err);
       alert("Erreur lors de la création du dossier");
@@ -34,9 +39,16 @@ function CreerDossier() {
       <h2>Créer un dossier médical</h2>
       <form onSubmit={handleSubmit} className="form">
         <input name="nom" placeholder="Nom" value={form.nom} onChange={handleChange} required />
-        <input name="prenom" placeholder="Prénom" value={form.prenom} onChange={handleChange} required />
-        <input name="age" type="number" placeholder="Âge" value={form.age} onChange={handleChange} required />
-        <input name="maladie" placeholder="Maladie" value={form.maladie} onChange={handleChange} required />
+        <input name="espece" placeholder="Espèce" value={form.espece} onChange={handleChange} required />
+        <input name="dateNaissance" type="date" placeholder="Date de naissance" value={form.dateNaissance} onChange={handleChange} required />
+        <input name="proprietaire" placeholder="Propriétaire" value={form.proprietaire} onChange={handleChange} required />
+        <label>
+          Sexe:
+          <select name="sexe" value={form.sexe} onChange={handleChange}>
+            <option value="MALE">Mâle</option>
+            <option value="FEMELLE">Femelle</option>
+          </select>
+        </label>
         <button type="submit">Créer</button>
       </form>
     </div>
