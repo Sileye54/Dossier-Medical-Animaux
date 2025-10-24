@@ -38,10 +38,14 @@ function CreerDossier() {
     <div className="container">
       <h2>Créer un dossier médical</h2>
       <form onSubmit={handleSubmit} className="form">
-        <input name="nom" placeholder="Nom" value={form.nom} onChange={handleChange} required />
+        <input name="nom" placeholder="Nom de l'animal" value={form.nom} onChange={handleChange} required />
         <input name="espece" placeholder="Espèce" value={form.espece} onChange={handleChange} required />
-        <input name="dateNaissance" type="date" placeholder="Date de naissance" value={form.dateNaissance} onChange={handleChange} required />
-        <input name="proprietaire" placeholder="Propriétaire" value={form.proprietaire} onChange={handleChange} required />
+        <input name="age" placeholder="Âge" value={form.age} onChange={handleChange} required />
+        <input name="proprietaire" placeholder="Nom du propriétaire" value={form.proprietaire} onChange={handleChange} required />
+        <input name="numero_telephone" placeholder="Numéro de téléphone" value={form.numero_telephone} onChange={handleChange} required />
+        <input name="courriel" placeholder="Courriel" value={form.courriel} onChange={handleChange} required />
+
+
         <label>
           Sexe:
           <select name="sexe" value={form.sexe} onChange={handleChange}>

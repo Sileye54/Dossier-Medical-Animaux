@@ -10,8 +10,10 @@ def creer_dossier(request):
 	data = request.data
 	nom = data.get("nom")
 	espece = data.get("espece")
-	dateNaissance = data.get("dateNaissance")
+	age = data.get("age")
 	proprietaire = data.get("proprietaire")
+	numero_telephone = data.get("numero_telephone")
+	courriel = data.get("courriel")
 	sexe = data.get("sexe")
 
 	if not nom or not espece or not proprietaire or not sexe:
@@ -21,9 +23,11 @@ def creer_dossier(request):
 		"id": len(dossiers) + 1,
 		"nom": nom,
 		"espece": espece,
-		"dateNaissance": dateNaissance,
+		"age": age,
 		"proprietaire": proprietaire,
 		"sexe": sexe,
+		"numero_telephone": numero_telephone,
+		"courriel": courriel,
 		"consultations": []
 	}
 	dossiers.append(dossier)
