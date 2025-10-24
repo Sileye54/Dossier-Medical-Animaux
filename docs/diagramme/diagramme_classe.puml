@@ -5,7 +5,9 @@ class Animal {
     - nom : string
     - espece : string
     - dateNaissance : date
-    - proprietaire : string
+    - nomProprietaire : string
+    - numeroTelephone : string
+    - courriel : string
     - sexe : Sexe
     - dossierMedical : DossierMedical
 }
