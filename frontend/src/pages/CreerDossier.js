@@ -24,7 +24,7 @@ function CreerDossier() {
       const data = await res.json();
       if (res.ok) {
         alert(data.message || "Dossier créé");
-        setForm({ nom: "", espece: "", dateNaissance: "", proprietaire: "", sexe: "MALE" });
+        setForm({ nom: "", espece: "", age: "", proprietaire: "", sexe: "MALE", numero_telephone: "", courriel: "" });
       } else {
         alert(data.error || "Erreur lors de la création du dossier");
       }
