@@ -4,9 +4,11 @@ function CreerDossier() {
   const [form, setForm] = useState({
     nom: "",
     espece: "",
-    dateNaissance: "",
+    age: "",
+    sexe: "MALE",
     proprietaire: "",
-    sexe: "MALE"
+    numero_telephone: "",
+    courriel: ""
   });
 
   const handleChange = (e) => {
@@ -24,7 +26,7 @@ function CreerDossier() {
       const data = await res.json();
       if (res.ok) {
         alert(data.message || "Dossier créé");
-        setForm({ nom: "", espece: "", age: "", proprietaire: "", sexe: "MALE", numero_telephone: "", courriel: "" });
+        setForm({ nom: "", espece: "", age: "", sexe: "MALE", proprietaire: "", numero_telephone: "", courriel: "" });
       } else {
         alert(data.error || "Erreur lors de la création du dossier");
       }
@@ -48,7 +50,7 @@ function CreerDossier() {
 
         <label>
           Sexe:
-          <select name="sexe" value={form.sexe} onChange={handleChange}>
+          <select name="sexe" value={form.sexe} onChange={handleChange} required>
             <option value="MALE">Mâle</option>
             <option value="FEMELLE">Femelle</option>
           </select>
