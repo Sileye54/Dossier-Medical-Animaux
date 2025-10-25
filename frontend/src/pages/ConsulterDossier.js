@@ -50,9 +50,12 @@ function ConsulterDossier() {
           <h3>Dossier #{dossier.id}</h3>
           <p><strong>Nom:</strong> {dossier.nom}</p>
           <p><strong>Espèce:</strong> {dossier.espece}</p>
-          <p><strong>Date de naissance:</strong> {dossier.dateNaissance || "-"}</p>
-          <p><strong>Propriétaire:</strong> {dossier.proprietaire}</p>
+          <p><strong>Age:</strong> {dossier.age || "-"}</p>
           <p><strong>Sexe:</strong> {dossier.sexe}</p>
+          <p><strong>Nom du propriétaire:</strong> {dossier.proprietaire}</p>
+          <p><strong>Numéro de téléphone:</strong> {dossier.numero_telephone || "-"}</p>
+          <p><strong>Courriel:</strong> {dossier.courriel || "-"}</p>
+          
 
           <h4>Consultations</h4>
           {dossier.consultations && dossier.consultations.length > 0 ? (
