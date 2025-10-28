@@ -5,7 +5,7 @@ from rest_framework.response import Response
 from rest_framework import status
 
 # Adapte ces imports à ton app
-from consulter_dossier.models import Patient, Consultation, Prescription
+from consulter_dossier.models import Patient, Consultation
 
 def _years_between(d1: date | None, d2: date | None) -> int | None:
     if not d1 or not d2:
