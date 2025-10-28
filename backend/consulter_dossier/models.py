@@ -13,17 +13,12 @@ class Proprietaire(models.Model):
 class Patient(models.Model):
     dossier_id = models.CharField(
         max_length=20, unique=True, blank=True,
-        help_text="Identifiant unique du dossier (ex. AN-000123). Laisser vide si non utilisé."
+        help_text="Identifiant unique du dossier (ex. AN-000123)."
     )
     nom = models.CharField(max_length=120)
-    espece = models.CharField(max_length=40, help_text="ex. chien, chat, lapin")
-    race = models.CharField(max_length=80, blank=True)
-    numero_puce = models.CharField(max_length=40, blank=True, help_text="Puce/Tatouage")
-    couleur_robe = models.CharField(max_length=60, blank=True)
+    espece = models.CharField(max_length=40)
     date_naissance = models.DateField(null=True, blank=True)
-    sexe = models.CharField(max_length=10, blank=True)  # ex. M/F
-    sterilise = models.BooleanField(default=False)
-    allergies = models.TextField(blank=True)
+    sexe = models.CharField(max_length=10, blank=True)
 
     proprietaire = models.ForeignKey(
         "Proprietaire", on_delete=models.PROTECT, related_name="patients"
