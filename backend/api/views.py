@@ -26,7 +26,7 @@ def consulter_dossier(request, ident: str):
         .prefetch_related(
             Prefetch(
                 "consultations",
-                queryset=Consultation.objects.all().prefetch_related("prescriptions"),
+                queryset=Consultation.objects.all()
             )
         )
     )

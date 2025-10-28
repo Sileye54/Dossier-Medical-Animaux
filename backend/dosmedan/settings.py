@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'corsheaders',
 
     # Local apps
+    'consulter_dossier',
     'api',
 ]
 
@@ -56,6 +57,8 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
+CORS_ALLOWED_ORIGINS = ["http://localhost:3000","http://127.0.0.1:3000"]
 
 ROOT_URLCONF = 'dosmedan.urls'
 
