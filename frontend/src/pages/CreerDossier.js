@@ -42,7 +42,7 @@ function CreerDossier() {
       <form onSubmit={handleSubmit} className="form">
         <input name="nom" placeholder="Nom de l'animal" value={form.nom} onChange={handleChange} required />
         <input name="espece" placeholder="Espèce" value={form.espece} onChange={handleChange} required />
-        <input name="age" placeholder="Âge" value={form.age} onChange={handleChange} required />
+        <input type="date" name="date_naissance" placeholder="Date de naissance" value={form.date_naissance} onChange={handleChange} required />
         <input name="proprietaire" placeholder="Nom du propriétaire" value={form.proprietaire} onChange={handleChange} required />
         <input name="numero_telephone" placeholder="Numéro de téléphone" value={form.numero_telephone} onChange={handleChange} required />
         <input name="courriel" placeholder="Courriel" value={form.courriel} onChange={handleChange} required />
