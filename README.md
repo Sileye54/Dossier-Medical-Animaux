@@ -34,13 +34,13 @@ source .venv/bin/activate
 pip install --upgrade pip
 ```
 
-4. Installer les dépendances Python
+3. Installer les dépendances Python
 
 ```bash
 pip install -r ../requirements.txt
 ```
 
-7. Lancer le serveur de développement Django (port 8000 par défaut)
+4. Lancer le serveur de développement Django (port 8000 par défaut)
 
 ```bash
 python manage.py runserver
