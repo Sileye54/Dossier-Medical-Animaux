@@ -1,23 +1,30 @@
 from rest_framework import serializers
-from .models import Owner, Animal
+from .models import Proprietaire, Patient, Consultation
 
-class OwnerInSerializer(serializers.ModelSerializer):
+class ProprietaireInSerializer(serializers.ModelSerializer):
     class Meta:
-        model  = Owner
-        fields = ["first_name", "last_name", "phone", "email"]
+        model = Proprietaire
+        fields = ["nom", "telephone", "courriel"]
 
-class AnimalInSerializer(serializers.ModelSerializer):
+class PatientInSerializer(serializers.ModelSerializer):
     class Meta:
-        model  = Animal
-        fields = ["name", "species", "birth_date"]
+        model = Patient
+        fields = ["nom", "espece", "date_naissance", "sexe"]
+
+class ConsultationInSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Consultation
+        fields = ["date", "motif", "diagnostic"]
 
 class DossierCreateSerializer(serializers.Serializer):
-    owner  = OwnerInSerializer()
-    animal = AnimalInSerializer()
+    proprietaire = ProprietaireInSerializer()
+    patient = PatientInSerializer()
 
     def create(self, validated_data):
-        owner_data  = validated_data["owner"]
-        animal_data = validated_data["animal"]
-        owner  = Owner.objects.create(**owner_data)
-        animal = Animal.objects.create(owner=owner, **animal_data)
-        return {"owner_id": owner.id, "animal_id": animal.id}
+        proprietaire_data = validated_data.pop("proprietaire")
+        patient_data = validated_data.pop("patient")
+        proprietaire = Proprietaire.objects.create(**proprietaire_data)
+        patient = Patient.objects.create(proprietaire=proprietaire, **patient_data)
+        return {
+            "patient_id": patient.id
+        }

@@ -4,7 +4,7 @@ function CreerDossier() {
   const [form, setForm] = useState({
     nom: "",
     espece: "",
-    age: "",
+    date_naissance: "",
     sexe: "MALE",
     proprietaire: "",
     numero_telephone: "",
@@ -18,15 +18,29 @@ function CreerDossier() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch("http://127.0.0.1:8000/api/creer_dossier/", {
+      const payload = {
+        proprietaire: {
+          nom: form.proprietaire,
+          telephone: form.numero_telephone,
+          courriel: form.courriel
+        },
+        patient: {
+          nom: form.nom,
+          espece: form.espece,
+          date_naissance: form.date_naissance,
+          sexe: form.sexe
+        }
+      };
+
+      const res = await fetch("http://127.0.0.1:8000/api/dossier/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form)
+        body: JSON.stringify(payload)
       });
       const data = await res.json();
       if (res.ok) {
-        alert(data.message || "Dossier créé");
-        setForm({ nom: "", espece: "", age: "", sexe: "MALE", proprietaire: "", numero_telephone: "", courriel: "" });
+        alert("Dossier créé — " + JSON.stringify(data));
+        setForm({ nom: "", espece: "", date_naissance: "", sexe: "MALE", proprietaire: "", numero_telephone: "", courriel: "" });
       } else {
         alert(data.error || "Erreur lors de la création du dossier");
       }

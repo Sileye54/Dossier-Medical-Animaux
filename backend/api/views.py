@@ -5,7 +5,7 @@ from rest_framework.response import Response
 from rest_framework import status
 
 # Adapte ces imports à ton app
-from consulter_dossier.models import Patient, Consultation
+from creer_dossier.models import Patient, Consultation
 
 def _years_between(d1: date | None, d2: date | None) -> int | None:
     if not d1 or not d2:
@@ -46,7 +46,6 @@ def consulter_dossier(request, ident: str):
 
     # Map EXACT aux champs attendus par ConsulterDossier.js
     today = date.today()
-    age = _years_between(patient.date_naissance, today)
 
     # On choisit un champ de texte court pour "note" :
     # -> ici "motif" si présent, sinon "diagnostic" (sans rien inventer de plus).
@@ -63,7 +62,7 @@ def consulter_dossier(request, ident: str):
         "id": patient.id,
         "nom": patient.nom,
         "espece": patient.espece,
-        "age": age,  # entier en années ou null
+        "age": _years_between(patient.date_naissance, today),
         "sexe": patient.sexe,
         "proprietaire": patient.proprietaire.nom if patient.proprietaire else "",
         "numero_telephone": getattr(patient.proprietaire, "telephone", ""),
