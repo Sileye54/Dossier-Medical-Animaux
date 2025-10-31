@@ -1,20 +1,55 @@
 from django.db import models
 
-class Owner(models.Model):
-    first_name = models.CharField(max_length=80)
-    last_name  = models.CharField(max_length=80)
-    phone      = models.CharField(max_length=40, blank=True)
-    email      = models.EmailField(blank=True)
+
+class Proprietaire(models.Model):
+    nom = models.CharField(max_length=120)
+    telephone = models.CharField(max_length=40, blank=True)
+    courriel = models.EmailField(blank=True)
 
     def __str__(self):
-        return f"{self.last_name}, {self.first_name}"
+        return self.nom
 
-class Animal(models.Model):
-    SPECIES = [("dog","Dog"),("cat","Cat"),("other","Other")]
-    name       = models.CharField(max_length=120)
-    species    = models.CharField(max_length=16, choices=SPECIES)
-    birth_date = models.DateField(null=True, blank=True)
-    owner      = models.ForeignKey(Owner, on_delete=models.CASCADE, related_name="animals")
+
+from django.db import models
+
+class Patient(models.Model):
+    dossier_id = models.CharField(
+        max_length=20, unique=True, blank=True,
+        help_text="Identifiant unique du dossier (ex. AN-000123)."
+    )
+    nom = models.CharField(max_length=120)
+    espece = models.CharField(max_length=40)
+    date_naissance = models.DateField(null=True, blank=True)
+    sexe = models.CharField(max_length=10, blank=True)
+    proprietaire = models.ForeignKey("Proprietaire", on_delete=models.PROTECT, related_name="patients")
+
+    class Meta:
+        indexes = [
+            models.Index(fields=["nom"]),
+            models.Index(fields=["dossier_id"]),
+        ]
+
+    def save(self, *args, **kwargs):
+        if not self.dossier_id:
+            self.dossier_id = f"{Patient.objects.count() + 1}"
+        super().save(*args, **kwargs)
 
     def __str__(self):
-        return f"{self.name} ({self.species})"
+        label = self.dossier_id or f"ID={self.pk}"
+        return f"{self.nom} ({label})"
+
+
+
+class Consultation(models.Model):
+    patient = models.ForeignKey(
+        Patient, on_delete=models.CASCADE, related_name="consultations"
+    )
+    date = models.DateField()
+    motif = models.CharField(max_length=200, blank=True)
+    diagnostic = models.TextField(blank=True)
+
+    class Meta:
+        ordering = ["-date"]  # plus récentes d’abord
+
+    def __str__(self):
+        return f"Consultation {self.date} - {self.patient}"
