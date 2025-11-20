@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Proprietaire, Patient, Consultation
+from .models import Proprietaire, Patient, Consultation, Prescription
 
 
 @admin.register(Proprietaire)
