@@ -25,3 +25,10 @@ class ConsultationAdmin(admin.ModelAdmin):
     list_display = ("patient", "date", "motif", "diagnostic")
     search_fields = ("patient__nom", "patient__dossier_id", "motif", "diagnostic")
     list_filter = ("date",)
+
+
+@admin.register(Prescription)
+class PrescriptionAdmin(admin.ModelAdmin):
+    list_display = ("consultation", "medicament", "posologie", "duree")
+    search_fields = ("consultation__patient__nom", "medicament")
+    list_filter = ("medicament",)
