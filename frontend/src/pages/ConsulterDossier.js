@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function ConsulterDossier() {
   const [query, setQuery] = useState("");
@@ -6,6 +7,8 @@ function ConsulterDossier() {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState(null);
+
+  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -24,10 +27,8 @@ function ConsulterDossier() {
         if (data.results && data.results.length === 1) {
           // Single match — fetch full dossier details
           const single = data.results[0];
-          const r2 = await fetch(`http://127.0.0.1:8000/api/dossier/${single.dossier_id || single.id}/`);
-          const full = await r2.json();
-          if (r2.ok) setDossier(full.dossier);
-          else setError(full.error || "Erreur lors de la récupération du dossier");
+          // redirect to dedicated dossier page
+          navigate(`/dossier/${single.dossier_id || single.id}`);
         } else {
           setResults(data.results || []);
         }
@@ -40,19 +41,9 @@ function ConsulterDossier() {
     }
   };
 
-  const loadFull = async (item) => {
-    setError(null);
-    setLoading(true);
-    try {
-      const r = await fetch(`http://127.0.0.1:8000/api/dossier/${item.dossier_id || item.id}/`);
-      const full = await r.json();
-      if (r.ok) setDossier(full.dossier);
-      else setError(full.error || "Erreur lors de la récupération du dossier");
-    } catch (err) {
-      setError("Erreur réseau");
-    } finally {
-      setLoading(false);
-    }
+  const loadFull = (item) => {
+    // navigate to the dedicated dossier page
+    navigate(`/dossier/${item.dossier_id || item.id}`);
   };
 
   return (
@@ -78,7 +69,7 @@ function ConsulterDossier() {
             {results.map((r) => (
               <li key={r.id} style={{ marginBottom: 6 }}>
                 <strong>{r.nom}</strong> — {r.espece} — propriétaire: {r.proprietaire} {r.dossier_id ? ` (ID: ${r.dossier_id})` : ''}
-                <button style={{ marginLeft: 8 }} onClick={() => loadFull(r)}>Voir</button>
+                <button className="btn" style={{ marginLeft: 8 }} onClick={() => loadFull(r)}>Voir</button>
               </li>
             ))}
           </ul>
@@ -89,8 +80,8 @@ function ConsulterDossier() {
         <div className="dossier">
           <h3>Dossier #{dossier.id}</h3>
           <div style={{ marginBottom: 10 }}>
-            <button onClick={() => window.location.href = `/ajouter/${dossier.id}`} style={{ marginRight: 8 }}>Ajouter une consultation</button>
-            <button onClick={() => window.location.href = `/modifier/${dossier.id}`}>Mettre à jour le dossier</button>
+            <button className="btn" onClick={() => navigate(`/ajouter/${dossier.id}`)} style={{ marginRight: 8 }}>Ajouter une consultation</button>
+            <button className="btn" onClick={() => navigate(`/modifier/${dossier.id}`)}>Mettre à jour le dossier</button>
           </div>
           <p><strong>Nom:</strong> {dossier.nom}</p>
           <p><strong>Espèce:</strong> {dossier.espece}</p>
