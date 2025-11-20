@@ -19,11 +19,6 @@ def _years_between(d1: date | None, d2: date | None) -> int | None:
 
 @api_view(["GET"])
 def consulter_dossier(request, ident: str):
-    """
-    Renvoie { dossier: {...} } pour satisfaire ConsulterDossier.js.
-    ident peut être le dossier_id (string affiché à l'utilisateur) ou l'id (PK).
-    """
-    # Précharger propriétaire et consultations (+ prescriptions au besoin)
     qs = (
         Patient.objects
         .select_related("proprietaire")
@@ -34,11 +29,7 @@ def consulter_dossier(request, ident: str):
             )
         )
     )
-
-    # 1) d'abord via dossier_id exact
     patient = qs.filter(dossier_id=ident).first()
-
-    # 2) sinon, si ident est un entier -> via PK
     if patient is None:
         try:
             patient = qs.get(pk=int(ident))
@@ -48,11 +39,8 @@ def consulter_dossier(request, ident: str):
     if patient is None:
         return Response({"error": "Dossier introuvable"}, status=status.HTTP_404_NOT_FOUND)
 
-    # Map EXACT aux champs attendus par ConsulterDossier.js
     today = date.today()
 
-    # On choisit un champ de texte court pour "note" :
-    # -> ici "motif" si présent, sinon "diagnostic" (sans rien inventer de plus).
     consultations_payload = []
     for c in patient.consultations.all():
         note = c.motif or c.diagnostic or ""
@@ -75,3 +63,46 @@ def consulter_dossier(request, ident: str):
     }
 
     return Response({"dossier": payload}, status=status.HTTP_200_OK)
+
+@api_view(["POST"])
+def ajouter_consultation(request):
+    ser = ConsultationInSerializer(data=request.data)
+    if not ser.is_valid():
+        return Response({"error": ser.errors}, status=status.HTTP_400_BAD_REQUEST)
+
+    consultation = ser.save()
+    return Response(
+        {
+            "message": "Consultation ajoutée",
+            "consultation": {
+                "id": consultation.id,
+                "dossier_id": consultation.patient.id,
+                "date": consultation.date.isoformat(),
+                "note": consultation.motif or consultation.diagnostic or "",
+            },
+        },
+        status=status.HTTP_201_CREATED,
+    )
+
+
+@api_view(["POST"])
+def ajouter_prescription(request):
+    ser = PrescriptionInSerializer(data=request.data)
+    if not ser.is_valid():
+        return Response({"error": ser.errors}, status=status.HTTP_400_BAD_REQUEST)
+
+    prescription = ser.save()
+    return Response(
+        {
+            "message": "Prescription ajoutée",
+            "prescription": {
+                "id": prescription.id,
+                "consultation_id": prescription.consultation_id,
+                "medicament": prescription.medicament,
+                "posologie": prescription.posologie,
+                "duree": prescription.duree,
+                "consignes": prescription.consignes,
+            },
+        },
+        status=status.HTTP_201_CREATED,
+    )
