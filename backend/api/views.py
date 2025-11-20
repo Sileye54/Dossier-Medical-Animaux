@@ -4,8 +4,12 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework import status
 
-# Adapte ces imports à ton app
+
 from creer_dossier.models import Patient, Consultation
+from creer_dossier.serializers import (
+    ConsultationInSerializer,
+    PrescriptionInSerializer,
+)
 
 def _years_between(d1: date | None, d2: date | None) -> int | None:
     if not d1 or not d2:
