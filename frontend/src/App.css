@@ -110,6 +110,19 @@ h1 {
   transform: translateY(-2px);
 }
 
+/* Generic button used across the app */
+.btn {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.btn:hover { transform: translateY(-2px); }
+
 .form {
   display: flex;
   flex-direction: column;
