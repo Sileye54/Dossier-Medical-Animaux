@@ -1,11 +1,11 @@
 from datetime import date
-from django.db.models import Prefetch
+from django.db.models import Prefetch, Q
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework import status
 
 
-from creer_dossier.models import Patient, Consultation
+from creer_dossier.models import Patient, Consultation, Prescription, Proprietaire
 from creer_dossier.serializers import (
     ConsultationInSerializer,
     PrescriptionInSerializer,
@@ -14,10 +14,24 @@ from creer_dossier.serializers import (
 def _years_between(d1: date | None, d2: date | None) -> int | None:
     if not d1 or not d2:
         return None
-    years = d2.year - d1.year - ((d2.month, d2.day) < (d1.month, d1.day))
+    try:
+        if isinstance(d1, str):
+            d1 = date.fromisoformat(d1)
+    except Exception:
+        return None
+    try:
+        if isinstance(d2, str):
+            d2 = date.fromisoformat(d2)
+    except Exception:
+        return None
+
+    try:
+        years = d2.year - d1.year - ((d2.month, d2.day) < (d1.month, d1.day))
+    except Exception:
+        return None
     return max(0, years)
 
-@api_view(["GET"])
+@api_view(["GET", "PUT", "PATCH"])
 def consulter_dossier(request, ident: str):
     qs = (
         Patient.objects
@@ -25,7 +39,7 @@ def consulter_dossier(request, ident: str):
         .prefetch_related(
             Prefetch(
                 "consultations",
-                queryset=Consultation.objects.all()
+                queryset=Consultation.objects.prefetch_related("prescriptions").all()
             )
         )
     )
@@ -39,15 +53,58 @@ def consulter_dossier(request, ident: str):
     if patient is None:
         return Response({"error": "Dossier introuvable"}, status=status.HTTP_404_NOT_FOUND)
 
+    if request.method in ("PUT", "PATCH"):
+        data = request.data
+        updated = False
+        for f in ("nom", "espece", "date_naissance", "sexe"):
+            if f in data:
+                setattr(patient, f, data.get(f))
+                updated = True
+
+        prop = data.get("proprietaire")
+        if isinstance(prop, dict):
+            owner = patient.proprietaire
+            if owner:
+                if "nom" in prop:
+                    owner.nom = prop.get("nom")
+                if "telephone" in prop:
+                    owner.telephone = prop.get("telephone")
+                if "courriel" in prop:
+                    owner.courriel = prop.get("courriel")
+                owner.save()
+            else:
+                owner = Proprietaire.objects.create(
+                    nom=prop.get("nom", ""),
+                    telephone=prop.get("telephone", ""),
+                    courriel=prop.get("courriel", ""),
+                )
+                patient.proprietaire = owner
+                updated = True
+
+        if updated:
+            patient.save()
+
+
     today = date.today()
 
     consultations_payload = []
     for c in patient.consultations.all():
         note = c.motif or c.diagnostic or ""
+        prescriptions = []
+        for pr in getattr(c, "prescriptions", []).all():
+            prescriptions.append({
+                "id": pr.id,
+                "medicament": pr.medicament,
+                "posologie": pr.posologie,
+                "duree": pr.duree,
+                "notes": getattr(pr, "notes", ""),
+            })
+
         consultations_payload.append({
             "id": c.id,
             "date": c.date.isoformat() if getattr(c, "date", None) else "",
             "note": note,
+            "prescriptions": prescriptions,
         })
 
     payload = {
@@ -64,48 +121,44 @@ def consulter_dossier(request, ident: str):
 
     return Response({"dossier": payload}, status=status.HTTP_200_OK)
 
+
+
 @api_view(["POST"])
-def ajouter_consultation(request):
-    ser = ConsultationInSerializer(data=request.data)
+def ajouter_consultation(request, ident: str):
+    """Create a consultation for the patient identified by 'ident' (dossier_id or pk).
+
+    Accepts JSON: { date, motif|diagnostic|note, prescriptions?: [ {medicament, posologie, duree, notes} ] }
+    """
+    payload = {
+        "dossier_id": ident,
+        "date": request.data.get("date"),
+        "note": request.data.get("motif") or request.data.get("diagnostic") or request.data.get("note", ""),
+    }
+    ser = ConsultationInSerializer(data=payload)
     if not ser.is_valid():
         return Response({"error": ser.errors}, status=status.HTTP_400_BAD_REQUEST)
 
     consultation = ser.save()
-    return Response(
-        {
-            "message": "Consultation ajoutée",
-            "consultation": {
-                "id": consultation.id,
-                "dossier_id": consultation.patient.id,
-                "date": consultation.date.isoformat(),
-                "note": consultation.motif or consultation.diagnostic or "",
-            },
-        },
-        status=status.HTTP_201_CREATED,
-    )
+
+    created_prescriptions = []
+    prescriptions = request.data.get("prescriptions") or []
+    for p in prescriptions:
+        consignes = p.get("consignes") if p.get("consignes") is not None else p.get("notes", "")
+        pres_payload = {
+            "consultation_id": consultation.id,
+            "medicament": p.get("medicament", ""),
+            "posologie": p.get("posologie", ""),
+            "duree": p.get("duree", ""),
+            "notes": consignes,
+        }
+        ps = PrescriptionInSerializer(data=pres_payload)
+        if ps.is_valid():
+            pr = ps.save()
+            created_prescriptions.append({"id": pr.id, "medicament": pr.medicament})
+
+    return Response({"consultation_id": consultation.id, "prescriptions": created_prescriptions}, status=status.HTTP_201_CREATED)
 
 
-@api_view(["POST"])
-def ajouter_prescription(request):
-    ser = PrescriptionInSerializer(data=request.data)
-    if not ser.is_valid():
-        return Response({"error": ser.errors}, status=status.HTTP_400_BAD_REQUEST)
-
-    prescription = ser.save()
-    return Response(
-        {
-            "message": "Prescription ajoutée",
-            "prescription": {
-                "id": prescription.id,
-                "consultation_id": prescription.consultation_id,
-                "medicament": prescription.medicament,
-                "posologie": prescription.posologie,
-                "duree": prescription.duree,
-                "consignes": prescription.consignes,
-            },
-        },
-        status=status.HTTP_201_CREATED,
-    )
 @api_view(["GET"])
 def search_dossiers(request):
     """Search patients by dossier_id, PK, patient.nom or proprietaire.nom.

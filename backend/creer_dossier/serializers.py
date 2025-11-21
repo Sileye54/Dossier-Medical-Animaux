@@ -40,7 +40,7 @@ class PrescriptionInSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Prescription
-        fields = ["consultation_id", "medicament", "posologie", "duree", "consignes"]
+        fields = ["consultation_id", "medicament", "posologie", "duree", "notes"]
 
     def create(self, validated_data):
         cid = validated_data.pop("consultation_id")
