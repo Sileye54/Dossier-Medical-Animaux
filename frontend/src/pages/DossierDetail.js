@@ -51,7 +51,19 @@ function DossierDetail() {
       {dossier.consultations && dossier.consultations.length > 0 ? (
         <ul>
           {dossier.consultations.map((c) => (
-            <li key={c.id}><strong>{c.date}</strong>: {c.note}</li>
+            <li key={c.id} style={{ marginBottom: 8 }}>
+              <div><strong>{c.date}</strong>: {c.note}</div>
+              {c.prescriptions && c.prescriptions.length > 0 && (
+                <div style={{ marginLeft: 12, marginTop: 6 }}>
+                  <strong>Prescriptions:</strong>
+                  <ul>
+                    {c.prescriptions.map((p) => (
+                      <li key={p.id}>{p.medicament} {p.posologie ? `— ${p.posologie}` : ''} {p.duree ? `(${p.duree})` : ''}{p.notes ? ` — ${p.notes}` : ''}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </li>
           ))}
         </ul>
       ) : (
