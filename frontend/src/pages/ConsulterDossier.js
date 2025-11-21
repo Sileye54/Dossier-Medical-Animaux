@@ -18,16 +18,13 @@ function ConsulterDossier() {
     if (!query) return setError("Veuillez saisir un terme de recherche (id, nom de l'animal ou nom du propriétaire).");
     setLoading(true);
     try {
-      // First try the search endpoint which can return multiple matches
       const res = await fetch(`http://127.0.0.1:8000/api/dossier/search/?q=${encodeURIComponent(query)}`);
       const data = await res.json();
       if (!res.ok) {
         setError(data.error || "Erreur lors de la recherche");
       } else {
         if (data.results && data.results.length === 1) {
-          // Single match — fetch full dossier details
           const single = data.results[0];
-          // redirect to dedicated dossier page
           navigate(`/dossier/${single.dossier_id || single.id}`);
         } else {
           setResults(data.results || []);
@@ -42,13 +39,15 @@ function ConsulterDossier() {
   };
 
   const loadFull = (item) => {
-    // navigate to the dedicated dossier page
     navigate(`/dossier/${item.dossier_id || item.id}`);
   };
 
   return (
     <div className="container">
       <h2>Consulter un dossier</h2>
+      <div style={{ marginBottom: 10 }}>
+        <button className="btn" onClick={() => navigate('/')}>Accueil</button>
+      </div>
       <form onSubmit={handleSubmit} className="form">
         <input
           name="query"
@@ -91,29 +90,6 @@ function ConsulterDossier() {
           <p><strong>Numéro de téléphone:</strong> {dossier.numero_telephone || "-"}</p>
           <p><strong>Courriel:</strong> {dossier.courriel || "-"}</p>
           
-
-          <h4>Consultations</h4>
-          {dossier.consultations && dossier.consultations.length > 0 ? (
-            <ul>
-              {dossier.consultations.map((c) => (
-                <li key={c.id} style={{ marginBottom: 8 }}>
-                  <div><strong>{c.date}</strong>: {c.note}</div>
-                  {c.prescriptions && c.prescriptions.length > 0 && (
-                    <div style={{ marginLeft: 12, marginTop: 6 }}>
-                      <strong>Prescriptions:</strong>
-                      <ul>
-                        {c.prescriptions.map((p) => (
-                          <li key={p.id}>{p.medicament} {p.posologie ? `— ${p.posologie}` : ''} {p.duree ? `(${p.duree})` : ''}{p.notes ? ` — ${p.notes}` : ''}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p>Aucune consultation enregistrée.</p>
-          )}
         </div>
       )}
     </div>

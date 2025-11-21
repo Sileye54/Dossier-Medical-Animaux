@@ -14,6 +14,9 @@ class PatientInSerializer(serializers.ModelSerializer):
 class ConsultationInSerializer(serializers.Serializer):
     dossier_id = serializers.CharField()
     date = serializers.DateField()
+    motif = serializers.CharField(required=False, allow_blank=True, default="")
+    diagnostic = serializers.CharField(required=False, allow_blank=True, default="")
+    # legacy support for older clients that sent a single `note` field
     note = serializers.CharField(required=False, allow_blank=True, default="")
 
     def create(self, validated_data):
@@ -26,12 +29,13 @@ class ConsultationInSerializer(serializers.Serializer):
         if patient is None:
             raise serializers.ValidationError("Dossier introuvable")
 
-        note = validated_data["note"]
+        motif = validated_data.get("motif") or validated_data.get("note", "")
+        diagnostic = validated_data.get("diagnostic") or ""
         consultation = Consultation.objects.create(
             patient=patient,
             date=validated_data["date"],
-            motif=note,
-            diagnostic="",  
+            motif=motif,
+            diagnostic=diagnostic,
         )
         return consultation
 

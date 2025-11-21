@@ -1,6 +1,8 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function CreerDossier() {
+  const navigate = useNavigate();
   const [form, setForm] = useState({
     nom: "",
     espece: "",
@@ -70,6 +72,7 @@ function CreerDossier() {
           </select>
         </label>
         <button type="submit">Créer</button>
+        <button className="btn" onClick={() => navigate('/')}>Accueil</button>
       </form>
     </div>
   );

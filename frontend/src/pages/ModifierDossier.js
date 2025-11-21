@@ -66,7 +66,6 @@ function ModifierDossier() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Erreur lors de la mise à jour");
-      // show success message and offer navigation buttons
       setSuccess(true);
     } catch (err) {
       setError(String(err));
@@ -78,6 +77,9 @@ function ModifierDossier() {
   return (
     <div className="container">
       <h2>Modifier le dossier</h2>
+      <div style={{ marginBottom: 10 }}>
+        <button className="btn" onClick={() => navigate('/')}>Accueil</button>
+      </div>
       {error && <p style={{ color: "red" }}>{error}</p>}
       {success && (
         <div style={{ marginBottom: 12 }}>

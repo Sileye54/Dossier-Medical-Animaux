@@ -15,7 +15,6 @@ function AjouterConsultation() {
     e.preventDefault();
     setError(null);
     try {
-      // include prescription if the user filled it and requested to add
       const payload = { ...form };
       if (showPrescription && prescription.medicament) {
         payload.prescriptions = [prescription];
@@ -28,7 +27,6 @@ function AjouterConsultation() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Erreur lors de la création");
-      // navigate to dossier detail so user sees the consultation + prescription
       navigate(`/dossier/${id}`);
     } catch (err) {
       setError(String(err));
@@ -42,6 +40,9 @@ function AjouterConsultation() {
   return (
     <div className="container">
       <h2>Ajouter une consultation</h2>
+      <div style={{ marginBottom: 10 }}>
+        <button className="btn" onClick={() => navigate('/')}>Accueil</button>
+      </div>
       {error && <p style={{ color: "red" }}>{error}</p>}
       <form onSubmit={handleSubmit} className="form">
         <input type="date" name="date" value={form.date} onChange={handleChange} />

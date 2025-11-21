@@ -103,6 +103,8 @@ def consulter_dossier(request, ident: str):
         consultations_payload.append({
             "id": c.id,
             "date": c.date.isoformat() if getattr(c, "date", None) else "",
+            "motif": getattr(c, "motif", ""),
+            "diagnostic": getattr(c, "diagnostic", ""),
             "note": note,
             "prescriptions": prescriptions,
         })
@@ -125,14 +127,13 @@ def consulter_dossier(request, ident: str):
 
 @api_view(["POST"])
 def ajouter_consultation(request, ident: str):
-    """Create a consultation for the patient identified by 'ident' (dossier_id or pk).
 
-    Accepts JSON: { date, motif|diagnostic|note, prescriptions?: [ {medicament, posologie, duree, notes} ] }
-    """
+    # pass both motif and diagnostic separately so they are stored in the right model fields
     payload = {
         "dossier_id": ident,
         "date": request.data.get("date"),
-        "note": request.data.get("motif") or request.data.get("diagnostic") or request.data.get("note", ""),
+        "motif": request.data.get("motif", ""),
+        "diagnostic": request.data.get("diagnostic", ""),
     }
     ser = ConsultationInSerializer(data=payload)
     if not ser.is_valid():
@@ -161,15 +162,7 @@ def ajouter_consultation(request, ident: str):
 
 @api_view(["GET"])
 def search_dossiers(request):
-    """Search patients by dossier_id, PK, patient.nom or proprietaire.nom.
 
-    Query params:
-      - q: search term (optional). If absent or empty, returns latest patients.
-      - limit: integer max results to return (default 50, max 200).
-      - offset: integer offset for pagination (default 0).
-
-    Response: { results: [...], total: N, limit, offset }
-    """
     q = request.GET.get("q", "")
     try:
         limit = int(request.GET.get("limit", 50))
