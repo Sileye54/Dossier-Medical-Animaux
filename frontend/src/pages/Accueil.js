@@ -8,7 +8,6 @@ function Accueil() {
     { title: "Créer un dossier médical", path: "/creer" },
     { title: "Consulter un dossier médical", path: "/consulter" },
     { title: "Afficher tous les dossiers médicaux", path: "/afficher" },
-    { title: "Ajouter une consultation", path: "/ajouter" },
   ];
 
   return (
