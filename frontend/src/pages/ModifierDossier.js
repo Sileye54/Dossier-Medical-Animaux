@@ -6,6 +6,7 @@ function ModifierDossier() {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [success, setSuccess] = useState(false);
   const [form, setForm] = useState({
     nom: "",
     espece: "",
@@ -65,8 +66,8 @@ function ModifierDossier() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Erreur lors de la mise à jour");
-      // go back to consult page
-      navigate(`/consulter`, { replace: true });
+      // show success message and offer navigation buttons
+      setSuccess(true);
     } catch (err) {
       setError(String(err));
     }
@@ -78,6 +79,15 @@ function ModifierDossier() {
     <div className="container">
       <h2>Modifier le dossier</h2>
       {error && <p style={{ color: "red" }}>{error}</p>}
+      {success && (
+        <div style={{ marginBottom: 12 }}>
+          <p style={{ color: 'green', fontWeight: 600 }}>Le dossier a été mis à jour avec succès.</p>
+          <div style={{ display: 'flex', gap: 8, justifyContent: 'center' }}>
+            <button className="btn" onClick={() => navigate('/')}>Accueil</button>
+            <button className="btn" onClick={() => navigate(`/dossier/${id}`)}>Voir le dossier</button>
+          </div>
+        </div>
+      )}
       <form onSubmit={handleSubmit} className="form">
         <input name="nom" placeholder="Nom de l'animal" value={form.nom} onChange={handleChange} required />
         <input name="espece" placeholder="Espèce" value={form.espece} onChange={handleChange} required />
