@@ -53,3 +53,15 @@ class Consultation(models.Model):
 
     def __str__(self):
         return f"Consultation {self.date} - {self.patient}"
+
+class Prescription(models.Model):
+    consultation = models.ForeignKey(
+        Consultation, on_delete=models.CASCADE, related_name="prescriptions"
+    )
+    medicament = models.CharField(max_length=120)
+    posologie = models.CharField(max_length=120, help_text="ex. 1 cp 2x/j pendant 7 jours")
+    duree = models.CharField(max_length=60, blank=True)       # ex. "7 jours"
+    notes = models.TextField(blank=True)                      # ex. "Donner après le repas"
+
+    def __str__(self):
+        return f"{self.medicament} ({self.consultation.patient})"

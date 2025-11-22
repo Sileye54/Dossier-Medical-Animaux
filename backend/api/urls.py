@@ -1,8 +1,10 @@
 from django.urls import path
 from . import views
-from .views import consulter_dossier
 
 urlpatterns = [
-   path("dossier/<str:ident>/", consulter_dossier, name="consulter_dossier"),
+   path("dossier/search/", views.search_dossiers, name="search_dossiers"),
+   path("dossier/<str:ident>/", views.consulter_dossier, name="consulter_dossier"),
+   path("dossier/<str:ident>/consultation/", views.ajouter_consultation, name="creer_consultation_pour_patient"),   
+
 ]
 
