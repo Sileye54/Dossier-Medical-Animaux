@@ -16,12 +16,13 @@ function CreerDossier() {
     numero_telephone: "",
     courriel: ""
   });
-  const [ownerMode, setOwnerMode] = useState("new"); // "new" | "existing"
+  const [ownerMode, setOwnerMode] = useState("new");
   const [ownerQuery, setOwnerQuery] = useState("");
   const [ownerResults, setOwnerResults] = useState([]);
   const [ownerLoading, setOwnerLoading] = useState(false);
   const [selectedOwner, setSelectedOwner] = useState(null);
   const [success, setSuccess] = useState(false);
+  const [newDossierId, setNewDossierId] = useState(null);
   const [error, setError] = useState(null);
 
   const handleChange = (e) => {
@@ -36,6 +37,12 @@ function CreerDossier() {
       numero_telephone: owner.telephone || "",
       courriel: owner.courriel || "",
     });
+  };
+
+  const handleSelectOwner = (event, owner) => {
+    if (event?.preventDefault) event.preventDefault();
+    if (event?.stopPropagation) event.stopPropagation();
+    selectOwner(owner);
   };
 
   useEffect(() => {
@@ -65,6 +72,7 @@ function CreerDossier() {
     e.preventDefault();
     setError(null);
     setSuccess(false);
+    setNewDossierId(null);
     if (ownerMode === "existing" && !selectedOwner) {
       setError("Sélectionnez un propriétaire existant ou choisissez l’option nouveau.");
       return;
@@ -93,12 +101,12 @@ function CreerDossier() {
       const data = await res.json();
       if (res.ok) {
         setSuccess(true);
+        setNewDossierId(data.patient_id || data.id || null);
         setForm({ nom: "", espece: "", date_naissance: "", sexe: "MALE", proprietaire: "", numero_telephone: "", courriel: "" });
         setOwnerMode("new");
         setOwnerQuery("");
         setOwnerResults([]);
         setSelectedOwner(null);
-        setTimeout(() => navigate("/consulter"), 2000);
       } else {
         setError(data.error || "Erreur lors de la création du dossier");
       }
@@ -124,7 +132,7 @@ function CreerDossier() {
 
             <Card className="shadow-lg border-0">
               <Card.Header style={{ background: "linear-gradient(135deg, #0f766e 0%, #0ea5e9 100%)", color: "white" }} className="border-0">
-                <Card.Title className="mb-0 d-flex align-items-center gap-2" style={{ fontSize: "1.5rem", fontWeight: "800" }}>
+                <Card.Title className="mb-0 d-flex align-items-center gap-2" style={{ fontSize: "1.5rem", fontWeight: "800", color: "white" }}>
                   <Plus size={28} />
                   Créer un Dossier Médical
                 </Card.Title>
@@ -132,8 +140,20 @@ function CreerDossier() {
 
               <Card.Body className="p-4">
                 {success && (
-                  <Alert variant="success" dismissible onClose={() => setSuccess(false)}>
-                    ✓ Dossier créé avec succès! Redirection vers la consultation...
+                  <Alert variant="success" dismissible onClose={() => { setSuccess(false); setNewDossierId(null); }}>
+                    <div className="d-flex flex-column gap-2">
+                      <div className="fw-bold">✓ Dossier créé avec succès !</div>
+                      <div className="d-flex flex-wrap gap-2">
+                        <Button variant="outline-primary" size="sm" onClick={() => navigate("/")}>
+                          Retour à l'accueil
+                        </Button>
+                        {newDossierId && (
+                          <Button variant="primary" size="sm" onClick={() => navigate(`/dossier/${newDossierId}`)}>
+                            Voir le dossier
+                          </Button>
+                        )}
+                      </div>
+                    </div>
                   </Alert>
                 )}
                 {error && (
@@ -210,6 +230,7 @@ function CreerDossier() {
                       <Button
                         variant={ownerMode === "new" ? "primary" : "outline-primary"}
                         size="sm"
+                        type="button"
                         onClick={() => {
                           setOwnerMode("new");
                           setSelectedOwner(null);
@@ -221,6 +242,7 @@ function CreerDossier() {
                       <Button
                         variant={ownerMode === "existing" ? "primary" : "outline-primary"}
                         size="sm"
+                        type="button"
                         onClick={() => {
                           setOwnerMode("existing");
                           setSelectedOwner(null);
@@ -235,17 +257,22 @@ function CreerDossier() {
                     <Card className="mb-3 border-0 shadow-sm">
                       <Card.Body className="p-3">
                         <Form.Group className="mb-2">
-                          <Form.Label className="fw-bold d-flex align-items-center gap-2">
-                            <Search size={16} /> Rechercher un propriétaire
-                          </Form.Label>
-                          <Form.Control
-                            type="text"
-                            placeholder="Nom, téléphone ou email..."
-                            value={ownerQuery}
-                            onChange={(e) => setOwnerQuery(e.target.value)}
-                          />
-                          <small className="text-muted">Tapez au moins 2 caractères pour lancer la recherche.</small>
-                        </Form.Group>
+                        <Form.Label className="fw-bold d-flex align-items-center gap-2">
+                          <Search size={16} /> Rechercher un propriétaire
+                        </Form.Label>
+                        <Form.Control
+                          type="text"
+                          placeholder="Nom, téléphone ou email..."
+                          value={ownerQuery}
+                          onChange={(e) => setOwnerQuery(e.target.value)}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter") {
+                              e.preventDefault();
+                            }
+                          }}
+                        />
+                        <small className="text-muted">Tapez au moins 2 caractères pour lancer la recherche.</small>
+                      </Form.Group>
 
                         {ownerLoading && (
                           <div className="d-flex align-items-center gap-2 text-muted mb-2">
@@ -259,7 +286,8 @@ function CreerDossier() {
                               key={o.id}
                               action
                               active={selectedOwner?.id === o.id}
-                              onClick={() => selectOwner(o)}
+                              onClick={(e) => handleSelectOwner(e, o)}
+                              onMouseDown={(e) => e.preventDefault()}
                               className="d-flex align-items-center justify-content-between"
                             >
                               <div>
@@ -279,47 +307,50 @@ function CreerDossier() {
                     </Card>
                   )}
 
-                  <Form.Group className="mb-3">
-                    <Form.Label className="fw-bold">Nom du propriétaire *</Form.Label>
-                    <Form.Control
-                      type="text"
-                      name="proprietaire"
-                      placeholder="Ex: Jean Dupont"
-                      value={form.proprietaire}
-                      onChange={handleChange}
-                      required
-                      disabled={ownerMode === "existing" && !!selectedOwner}
-                    />
-                  </Form.Group>
+                  {ownerMode === "new" && (
+                    <>
+                      <Form.Group className="mb-3">
+                        <Form.Label className="fw-bold">Nom du propriétaire *</Form.Label>
+                        <Form.Control
+                          type="text"
+                          name="proprietaire"
+                          placeholder="Ex: Jean Dupont"
+                          value={form.proprietaire}
+                          onChange={handleChange}
+                          required
+                        />
+                      </Form.Group>
 
-                  <Row>
-                    <Col md={6}>
-                      <Form.Group className="mb-3">
-                        <Form.Label className="fw-bold">Numéro de téléphone *</Form.Label>
-                        <Form.Control
-                          type="tel"
-                          name="numero_telephone"
-                          placeholder="Ex: 0123456789"
-                          value={form.numero_telephone}
-                          onChange={handleChange}
-                          required
-                        />
-                      </Form.Group>
-                    </Col>
-                    <Col md={6}>
-                      <Form.Group className="mb-3">
-                        <Form.Label className="fw-bold">Email *</Form.Label>
-                        <Form.Control
-                          type="email"
-                          name="courriel"
-                          placeholder="Ex: jean@example.com"
-                          value={form.courriel}
-                          onChange={handleChange}
-                          required
-                        />
-                      </Form.Group>
-                    </Col>
-                  </Row>
+                      <Row>
+                        <Col md={6}>
+                          <Form.Group className="mb-3">
+                            <Form.Label className="fw-bold">Numéro de téléphone *</Form.Label>
+                            <Form.Control
+                              type="tel"
+                              name="numero_telephone"
+                              placeholder="Ex: 0123456789"
+                              value={form.numero_telephone}
+                              onChange={handleChange}
+                              required
+                            />
+                          </Form.Group>
+                        </Col>
+                        <Col md={6}>
+                          <Form.Group className="mb-3">
+                            <Form.Label className="fw-bold">Email *</Form.Label>
+                            <Form.Control
+                              type="email"
+                              name="courriel"
+                              placeholder="Ex: jean@example.com"
+                              value={form.courriel}
+                              onChange={handleChange}
+                              required
+                            />
+                          </Form.Group>
+                        </Col>
+                      </Row>
+                    </>
+                  )}
 
                   <div className="d-flex gap-2 pt-3">
                     <Button 

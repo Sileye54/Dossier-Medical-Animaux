@@ -1,8 +1,9 @@
 from datetime import date
 from django.db.models import Prefetch, Q
-from rest_framework.decorators import api_view
+from rest_framework.decorators import api_view, permission_classes
 from rest_framework.response import Response
 from rest_framework import status
+from rest_framework.permissions import AllowAny
 
 
 from creer_dossier.models import Patient, Consultation, Prescription, Proprietaire
@@ -32,6 +33,7 @@ def _years_between(d1: date | None, d2: date | None) -> int | None:
     return max(0, years)
 
 @api_view(["GET", "PUT", "PATCH"])
+@permission_classes([AllowAny])
 def consulter_dossier(request, ident: str):
     qs = (
         Patient.objects
@@ -126,6 +128,7 @@ def consulter_dossier(request, ident: str):
 
 
 @api_view(["POST"])
+@permission_classes([AllowAny])
 def ajouter_consultation(request, ident: str):
 
     # pass both motif and diagnostic separately so they are stored in the right model fields
@@ -161,6 +164,7 @@ def ajouter_consultation(request, ident: str):
 
 
 @api_view(["GET"])
+@permission_classes([AllowAny])
 def search_dossiers(request):
 
     q = request.GET.get("q", "")
@@ -212,3 +216,35 @@ def search_dossiers(request):
 
     return Response({"results": results, "total": total, "limit": limit, "offset": offset}, status=status.HTTP_200_OK)
 
+
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def search_proprietaires(request):
+    q = request.GET.get("q", "").strip()
+    try:
+        limit = int(request.GET.get("limit", 20))
+    except Exception:
+        limit = 20
+
+    limit = max(1, min(limit, 100))
+
+    qs = Proprietaire.objects.all()
+    if q:
+        qs = qs.filter(
+            Q(nom__icontains=q)
+            | Q(telephone__icontains=q)
+            | Q(courriel__icontains=q)
+        )
+
+    owners = qs.order_by("nom")[:limit]
+    payload = []
+    for o in owners:
+        payload.append(
+            {
+                "id": o.id,
+                "nom": o.nom,
+                "telephone": o.telephone,
+                "courriel": o.courriel,
+            }
+        )
+    return Response({"results": payload}, status=status.HTTP_200_OK)

@@ -1,4 +1,5 @@
 from rest_framework import serializers
+from django.db.models import Q
 from .models import Proprietaire, Patient, Consultation, Prescription
 
 class ProprietaireInSerializer(serializers.ModelSerializer):
@@ -16,7 +17,6 @@ class ConsultationInSerializer(serializers.Serializer):
     date = serializers.DateField()
     motif = serializers.CharField(required=False, allow_blank=True, default="")
     diagnostic = serializers.CharField(required=False, allow_blank=True, default="")
-    # legacy support for older clients that sent a single `note` field
     note = serializers.CharField(required=False, allow_blank=True, default="")
 
     def create(self, validated_data):
@@ -53,14 +53,54 @@ class PrescriptionInSerializer(serializers.ModelSerializer):
 
 
 class DossierCreateSerializer(serializers.Serializer):
+    proprietaire_id = serializers.IntegerField(required=False)
     proprietaire = ProprietaireInSerializer()
     patient = PatientInSerializer()
 
     def create(self, validated_data):
         proprietaire_data = validated_data.pop("proprietaire")
         patient_data = validated_data.pop("patient")
-        proprietaire = Proprietaire.objects.create(**proprietaire_data)
+        proprietaire_id = validated_data.pop("proprietaire_id", None)
+
+        proprietaire = None
+        if proprietaire_id:
+            proprietaire = Proprietaire.objects.filter(pk=proprietaire_id).first()
+
+        phone = (proprietaire_data.get("telephone") or "").strip()
+        courriel = (proprietaire_data.get("courriel") or "").strip().lower()
+        nom = (proprietaire_data.get("nom") or "").strip()
+
+        if not proprietaire:
+            filters = Q()
+            if phone:
+                filters |= Q(telephone__iexact=phone)
+            if courriel:
+                filters |= Q(courriel__iexact=courriel)
+            if not filters and nom:
+                filters = Q(nom__iexact=nom)
+
+            if filters:
+                proprietaire = Proprietaire.objects.filter(filters).first()
+
+        if proprietaire:
+            updated = False
+            if phone and not proprietaire.telephone:
+                proprietaire.telephone = phone
+                updated = True
+            if courriel and not proprietaire.courriel:
+                proprietaire.courriel = courriel
+                updated = True
+            if nom and proprietaire.nom != nom:
+                proprietaire.nom = nom
+                updated = True
+            if updated:
+                proprietaire.save()
+        else:
+            proprietaire = Proprietaire.objects.create(
+                nom=nom,
+                telephone=phone,
+                courriel=courriel,
+            )
+
         patient = Patient.objects.create(proprietaire=proprietaire, **patient_data)
-        return {
-            "patient_id": patient.id
-        }
+        return {"patient_id": patient.id}
