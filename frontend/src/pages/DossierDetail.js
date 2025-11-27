@@ -71,16 +71,13 @@ function DossierDetail() {
                 </Button>
 
                 {/* Header Card */}
-                <Card className="mb-4 shadow-lg border-0" style={{ background: "linear-gradient(135deg, #0f766e 0%, #0ea5e9 100%)", color: "white" }}>
+                <Card className="mb-4 shadow-lg border-0" style={{ background: "linear-gradient(135deg, #14b8a6 0%, #0ea5e9 100%)", color: "white" }}>
                     <Card.Body className="p-4">
                         <Row>
                             <Col md={8}>
                                 <h2 className="mb-2" style={{ fontSize: "2rem", fontWeight: "800" }}>
                                     🐾 {dossier.nom}
                                 </h2>
-                                <p className="mb-0" style={{ fontSize: "1.1rem", opacity: 0.9 }}>
-                                    {dossier.espece} — {dossier.age || "?"} ans — {dossier.sexe === "MALE" ? "♂" : "♀"}
-                                </p>
                             </Col>
                             <Col md={4} className="text-end d-flex gap-2 justify-content-end align-items-start">
                                 <Button 
@@ -135,11 +132,15 @@ function DossierDetail() {
                             <Card.Header style={{ background: "#f3f4f6", borderBottom: "2px solid #e5e7eb" }} className="border-0">
                                 <Card.Title className="mb-0 d-flex align-items-center gap-2">
                                     <Stethoscope size={20} color="#10b981" />
-                                    <span style={{ fontWeight: "700", color: "#1f2937" }}>Informations Médicales</span>
+                                    <span style={{ fontWeight: "700", color: "#1f2937" }}>Informations de l'animal</span>
                                 </Card.Title>
                             </Card.Header>
                             <Card.Body>
                                 <Row>
+                                    <Col xs={6}>
+                                        <small style={{ color: "#6b7280" }}>Nom</small>
+                                        <p className="mb-0 fw-bold">{dossier.nom}</p>
+                                    </Col>
                                     <Col xs={6}>
                                         <small style={{ color: "#6b7280" }}>Espèce</small>
                                         <p className="mb-0 fw-bold">{dossier.espece}</p>
@@ -147,6 +148,10 @@ function DossierDetail() {
                                     <Col xs={6}>
                                         <small style={{ color: "#6b7280" }}>Âge</small>
                                         <p className="mb-0 fw-bold">{dossier.age || "?"} ans</p>
+                                    </Col>
+                                    <Col xs={6}>
+                                        <small style={{ color: "#6b7280" }}>Sexe</small>
+                                        <p className="mb-0 fw-bold">{dossier.sexe}</p>
                                     </Col>
                                 </Row>
                             </Card.Body>
@@ -170,7 +175,7 @@ function DossierDetail() {
                                             <Col md={8}>
                                                 <div className="mb-2">
                                                     <Badge bg="info" className="me-2">
-                                                        📅 {c.date}
+                                                        Date: {c.date}
                                                     </Badge>
                                                 </div>
 
@@ -195,7 +200,7 @@ function DossierDetail() {
                                                 {c.prescriptions && c.prescriptions.length > 0 && (
                                                     <div>
                                                         <strong style={{ color: "#1f2937" }} className="d-block mb-2">
-                                                            💊 Prescriptions
+                                                            Prescriptions
                                                         </strong>
                                                         <div className="ps-3">
                                                             {c.prescriptions.map((p) => (

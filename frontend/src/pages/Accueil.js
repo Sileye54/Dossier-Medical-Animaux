@@ -20,7 +20,7 @@ function Accueil() {
       title: "Consulter un dossier",
       text: "Recherche instantanée par ID, animal ou propriétaire pour accéder à l’historique.",
       onClick: () => navigate("/consulter"),
-      accent: "linear-gradient(135deg, #38bdf8, #0f3d52)",
+      accent: "linear-gradient(135deg, #38bdf8, #14b8a6)",
     },
     {
       icon: <FileText size={22} />,
@@ -46,15 +46,9 @@ function Accueil() {
         <Container>
           <Row className="align-items-center g-4">
             <Col lg={7}>
-              <Badge bg="light" text="dark" className="hero-badge">
-                Clinique vétérinaire · Dossiers simplifiés
-              </Badge>
               <h1 className="display-5 fw-bold text-white mt-3 mb-3">
                 Organisez vos dossiers animaux en toute sérénité.
               </h1>
-              <p className="lead text-white-50 mb-4">
-                Création rapide, recherche instantanée, suivi clair. Une interface épurée pour toute l’équipe.
-              </p>
             </Col>
           </Row>
 
@@ -115,12 +109,10 @@ function Accueil() {
       <footer className="accueil-footer">
         <Container className="d-flex flex-column flex-md-row align-items-center justify-content-between">
           <div>
-            <div className="fw-bold text-dark">VetClinic</div>
+            <div className="fw-bold text-dark">Dosmedan</div>
             <small className="text-muted">Gestion moderne des dossiers médicaux vétérinaires.</small>
           </div>
           <div className="d-flex align-items-center gap-3">
-            <small className="text-muted mb-0">Assistance 7j/7</small>
-            <span className="text-success fw-bold">+1 (514) 555-2310</span>
           </div>
         </Container>
       </footer>

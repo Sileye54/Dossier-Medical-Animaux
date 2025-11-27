@@ -79,7 +79,7 @@ function ConsulterDossier() {
         {/* Search Card */}
         <Card className="mb-5 shadow-lg border-0">
           <Card.Header style={{ background: "linear-gradient(135deg, #0f766e 0%, #0ea5e9 100%)", color: "white" }} className="border-0">
-            <Card.Title className="mb-0 d-flex align-items-center gap-2" style={{ fontSize: "1.5rem" }}>
+            <Card.Title className="mb-0 d-flex align-items-center gap-2" style={{ fontSize: "1.5rem", color: "white" }}>
               <Search size={28} />
               Rechercher un dossier
             </Card.Title>
@@ -89,14 +89,7 @@ function ConsulterDossier() {
               <Form.Group className="mb-3">
                 <div className="d-flex align-items-center justify-content-between">
                   <Form.Label className="fw-bold mb-0">Recherche</Form.Label>
-                  {query.trim() && (
-                    <small className="text-muted d-flex align-items-center gap-1">
-                      <Spinner animation="grow" size="sm" role="status" style={{ width: "0.8rem", height: "0.8rem" }}>
-                        <span className="visually-hidden">Loading...</span>
-                      </Spinner>
-                      Mise à jour en direct
-                    </small>
-                  )}
+    
                 </div>
                 <Form.Control
                   type="text"
