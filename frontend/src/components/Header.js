@@ -1,7 +1,7 @@
 import React from "react";
 import { Navbar, Nav, Container, Button } from "react-bootstrap";
 import { useNavigate, useLocation } from "react-router-dom";
-import { LogOut, PawPrint } from "lucide-react";
+import { LogOut, PawPrint, Shield } from "lucide-react";
 import "bootstrap/dist/css/bootstrap.min.css";
 
 function Header() {
@@ -17,8 +17,7 @@ function Header() {
             <span className="brand-icon d-inline-flex align-items-center justify-content-center">
               <PawPrint size={20} />
             </span>
-            <div className="fw-bold">VetClinic</div>
-            <small className="text-info-emphasis ms-1">Dashboard</small>
+            <div className="fw-bold">Dosmedan</div>
           </Navbar.Brand>
 
           <Navbar.Toggle aria-controls="basic-navbar-nav" />
@@ -34,19 +33,25 @@ function Header() {
                 onClick={() => navigate("/creer")}
                 className={`nav-pill ${isActive("/creer") ? "active" : ""}`}
               >
-                Créer dossier
+                Créer un dossier
               </Nav.Link>
               <Nav.Link
                 onClick={() => navigate("/consulter")}
                 className={`nav-pill ${isActive("/consulter") ? "active" : ""}`}
               >
-                Consulter
+                Consulter un dossier
               </Nav.Link>
               <Nav.Link
                 onClick={() => navigate("/afficher")}
                 className={`nav-pill ${isActive("/afficher") ? "active" : ""}`}
               >
                 Tous les dossiers
+              </Nav.Link>
+              <Nav.Link
+                onClick={() => navigate("/admin-utilisateurs")}
+                className={`nav-pill ${isActive("/admin-utilisateurs") ? "active" : ""}`}
+              >
+                Admin utilisateurs
               </Nav.Link>
             </Nav>
 
