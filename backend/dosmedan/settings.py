@@ -44,7 +44,8 @@ INSTALLED_APPS = [
     # Local apps
     'consulter_dossier',
     'api',
-    'creer_dossier'
+    'creer_dossier',
+    'comptes',
 ]
 
 MIDDLEWARE = [
