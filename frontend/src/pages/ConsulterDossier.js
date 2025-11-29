@@ -1,29 +1,29 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Container, Row, Col, Card, Button, Form, Alert, Spinner, Badge } from "react-bootstrap";
+import { Search, ChevronLeft, Plus, Edit3, Mail, Phone, Users } from "lucide-react";
+import Header from "../components/Header";
+import "bootstrap/dist/css/bootstrap.min.css";
 
 function ConsulterDossier() {
   const [query, setQuery] = useState("");
-  const [dossier, setDossier] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState(null);
 
   const navigate = useNavigate();
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setError(null);
-    setDossier(null);
-    setResults(null);
-    if (!query) return setError("Veuillez saisir un terme de recherche (id, nom de l'animal ou nom du propriétaire).");
+  const fetchResults = async (term, { autoOpen } = { autoOpen: false }) => {
     setLoading(true);
+    setError(null);
+    setResults(null);
     try {
-      const res = await fetch(`http://127.0.0.1:8000/api/dossier/search/?q=${encodeURIComponent(query)}`);
+      const res = await fetch(`http://127.0.0.1:8000/api/dossier/search/?q=${encodeURIComponent(term)}&limit=30`);
       const data = await res.json();
       if (!res.ok) {
         setError(data.error || "Erreur lors de la recherche");
       } else {
-        if (data.results && data.results.length === 1) {
+        if (autoOpen && data.results && data.results.length === 1) {
           const single = data.results[0];
           navigate(`/dossier/${single.dossier_id || single.id}`);
         } else {
@@ -32,67 +32,157 @@ function ConsulterDossier() {
       }
     } catch (err) {
       console.error(err);
-      setError("Erreur réseau");
+      setError("Erreur réseau: impossible de contacter le serveur");
     } finally {
       setLoading(false);
     }
   };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!query.trim()) {
+      setError("Veuillez saisir un terme de recherche (ID, nom de l'animal ou nom du propriétaire).");
+      return;
+    }
+    fetchResults(query.trim(), { autoOpen: true });
+  };
+
+  useEffect(() => {
+    const term = query.trim();
+    if (!term) {
+      setResults(null);
+      setLoading(false);
+      return;
+    }
+    const timer = setTimeout(() => {
+      fetchResults(term, { autoOpen: false });
+    }, 350);
+    return () => clearTimeout(timer);
+  }, [query]);
 
   const loadFull = (item) => {
     navigate(`/dossier/${item.dossier_id || item.id}`);
   };
 
   return (
-    <div className="container">
-      <h2>Consulter un dossier</h2>
-      <div style={{ marginBottom: 10 }}>
-        <button className="btn" onClick={() => navigate('/')}>Accueil</button>
-      </div>
-      <form onSubmit={handleSubmit} className="form">
-        <input
-          name="query"
-          placeholder="Rechercher par ID, nom de l'animal ou nom du propriétaire"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
-        <button type="submit">Rechercher</button>
-      </form>
+    <>
+      <Header />
+      <Container className="py-4">
+        <Button 
+          variant="link" 
+          onClick={() => navigate("/")}
+          className="mb-4 text-decoration-none"
+        >
+          <ChevronLeft size={20} /> Retour à l'accueil
+        </Button>
 
-      {loading && <p>Chargement...</p>}
-      {error && <p style={{ color: "red" }}>{error}</p>}
+        {/* Search Card */}
+        <Card className="mb-5 shadow-lg border-0">
+          <Card.Header style={{ background: "linear-gradient(135deg, #0f766e 0%, #0ea5e9 100%)", color: "white" }} className="border-0">
+            <Card.Title className="mb-0 d-flex align-items-center gap-2" style={{ fontSize: "1.5rem", color: "white" }}>
+              <Search size={28} />
+              Rechercher un dossier
+            </Card.Title>
+          </Card.Header>
+          <Card.Body className="p-4">
+            <Form onSubmit={handleSubmit}>
+              <Form.Group className="mb-3">
+                <div className="d-flex align-items-center justify-content-between">
+                  <Form.Label className="fw-bold mb-0">Recherche</Form.Label>
+    
+                </div>
+                <Form.Control
+                  type="text"
+                  placeholder="ID, nom de l'animal ou nom du propriétaire..."
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  size="lg"
+                  className="border-2"
+                />
+              </Form.Group>
+              <Button 
+                type="submit" 
+                variant="primary" 
+                size="lg"
+                disabled={loading}
+                className="w-100 fw-bold"
+              >
+                {loading ? (
+                  <>
+                    <Spinner animation="border" size="sm" className="me-2" />
+                    Recherche en cours...
+                  </>
+                ) : (
+                  <>
+                    <Search size={20} className="me-2" />
+                    Rechercher
+                  </>
+                )}
+              </Button>
+            </Form>
+          </Card.Body>
+        </Card>
 
-      {results && results.length > 0 && (
-        <div>
-          <h4>Résultats ({results.length})</h4>
-          <ul>
-            {results.map((r) => (
-              <li key={r.id} style={{ marginBottom: 6 }}>
-                <strong>{r.nom}</strong> — {r.espece} — propriétaire: {r.proprietaire} {r.dossier_id ? ` (ID: ${r.dossier_id})` : ''}
-                <button className="btn" style={{ marginLeft: 8 }} onClick={() => loadFull(r)}>Voir</button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+        {/* Error Alert */}
+        {error && (
+          <Alert variant="danger" dismissible onClose={() => setError(null)}>
+            {error}
+          </Alert>
+        )}
 
-      {dossier && (
-        <div className="dossier">
-          <h3>Dossier #{dossier.id}</h3>
-          <div style={{ marginBottom: 10 }}>
-            <button className="btn" onClick={() => navigate(`/ajouter/${dossier.id}`)} style={{ marginRight: 8 }}>Ajouter une consultation</button>
-            <button className="btn" onClick={() => navigate(`/modifier/${dossier.id}`)}>Mettre à jour le dossier</button>
+        {/* Results */}
+        {results && results.length > 0 && (
+          <div>
+            <h4 className="mb-3 fw-bold">
+              Résultats <Badge bg="info">{results.length}</Badge>
+            </h4>
+            <Row className="g-3">
+              {results.map((r) => (
+                <Col md={6} lg={4} key={r.id}>
+                  <Card className="h-100 shadow-sm border-0 hover-shadow" style={{ transition: "all 0.3s ease" }}>
+                    <Card.Body>
+                      <div className="mb-2 d-flex align-items-start justify-content-between">
+                        <h5 className="card-title mb-0">🐾 {r.nom}</h5>
+                        <Badge bg="secondary">{r.espece}</Badge>
+                      </div>
+                      <p className="text-muted mb-2" style={{ fontSize: "0.9rem" }}>
+                        {r.dossier_id ? `ID: ${r.dossier_id}` : `ID: ${r.id}`}
+                      </p>
+                      <hr />
+                      <div className="mb-2 d-flex align-items-center gap-2">
+                        <Users size={16} color="#666" />
+                        <small style={{ color: "#666" }}>
+                          <strong>Propriétaire:</strong> {r.proprietaire}
+                        </small>
+                      </div>
+                      <div className="d-flex gap-2 mt-3">
+                        <Button 
+                          variant="primary" 
+                          size="sm"
+                          onClick={() => loadFull(r)}
+                          className="flex-grow-1"
+                        >
+                          Voir détails
+                        </Button>
+                      </div>
+                    </Card.Body>
+                  </Card>
+                </Col>
+              ))}
+            </Row>
           </div>
-          <p><strong>Nom:</strong> {dossier.nom}</p>
-          <p><strong>Espèce:</strong> {dossier.espece}</p>
-          <p><strong>Age:</strong> {dossier.age || "-"}</p>
-          <p><strong>Sexe:</strong> {dossier.sexe}</p>
-          <p><strong>Nom du propriétaire:</strong> {dossier.proprietaire}</p>
-          <p><strong>Numéro de téléphone:</strong> {dossier.numero_telephone || "-"}</p>
-          <p><strong>Courriel:</strong> {dossier.courriel || "-"}</p>
-          
-        </div>
-      )}
-    </div>
+        )}
+
+        {/* No Results */}
+        {results && results.length === 0 && !loading && (
+          <Alert variant="info" className="text-center py-5">
+            <p className="mb-0" style={{ color: "#666", fontSize: "1.1rem" }}>
+              Aucun dossier ne correspond à votre recherche.
+            </p>
+          </Alert>
+        )}
+      </Container>
+    </>
   );
 }
 

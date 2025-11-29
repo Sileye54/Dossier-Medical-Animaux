@@ -1,15 +1,20 @@
 from datetime import date
 from django.db.models import Prefetch, Q
-from rest_framework.decorators import api_view
+from django.contrib.auth import get_user_model 
+
+from rest_framework.decorators import api_view, permission_classes  
 from rest_framework.response import Response
 from rest_framework import status
-
+from rest_framework.permissions import IsAdminUser  
 
 from creer_dossier.models import Patient, Consultation, Prescription, Proprietaire
 from creer_dossier.serializers import (
     ConsultationInSerializer,
     PrescriptionInSerializer,
 )
+
+User = get_user_model()
+
 
 def _years_between(d1: date | None, d2: date | None) -> int | None:
     if not d1 or not d2:
@@ -30,6 +35,7 @@ def _years_between(d1: date | None, d2: date | None) -> int | None:
     except Exception:
         return None
     return max(0, years)
+
 
 @api_view(["GET", "PUT", "PATCH"])
 def consulter_dossier(request, ident: str):
@@ -84,7 +90,6 @@ def consulter_dossier(request, ident: str):
         if updated:
             patient.save()
 
-
     today = date.today()
 
     consultations_payload = []
@@ -122,7 +127,6 @@ def consulter_dossier(request, ident: str):
     }
 
     return Response({"dossier": payload}, status=status.HTTP_200_OK)
-
 
 
 @api_view(["POST"])
@@ -212,3 +216,87 @@ def search_dossiers(request):
 
     return Response({"results": results, "total": total, "limit": limit, "offset": offset}, status=status.HTTP_200_OK)
 
+
+
+@api_view(["POST"])
+@permission_classes([IsAdminUser])
+def admin_create_user(request):
+    """
+    Créer un utilisateur (admin uniquement).
+    URL : POST /api/admin/users/
+    Corps attendu (JSON) :
+    {
+      "username": "string",
+      "email": "string",
+      "password": "string",
+      "is_staff": true/false,
+      "is_superuser": true/false,
+      "is_active": true/false
+    }
+    """
+    data = request.data or {}
+    username = data.get("username")
+    email = data.get("email", "")
+    password = data.get("password")
+    is_staff = bool(data.get("is_staff", False))
+    is_superuser = bool(data.get("is_superuser", False))
+    is_active = bool(data.get("is_active", True))
+
+    if not username or not password:
+        return Response(
+            {"detail": "Les champs 'username' et 'password' sont obligatoires."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    if User.objects.filter(username=username).exists():
+        return Response(
+            {"detail": "Un utilisateur avec ce username existe déjà."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    user = User.objects.create_user(
+        username=username,
+        email=email,
+        password=password,
+    )
+    user.is_staff = is_staff
+    user.is_superuser = is_superuser
+    user.is_active = is_active
+    user.save()
+
+    return Response(
+        {
+            "id": user.id,
+            "username": user.username,
+            "email": user.email,
+            "is_staff": user.is_staff,
+            "is_superuser": user.is_superuser,
+            "is_active": user.is_active,
+        },
+        status=status.HTTP_201_CREATED,
+    )
+
+
+@api_view(["DELETE"])
+@permission_classes([IsAdminUser])
+def admin_delete_user(request, pk: int):
+    """
+    Supprimer un utilisateur (admin uniquement).
+    URL : DELETE /api/admin/users/<id>/
+    """
+    try:
+        user = User.objects.get(pk=pk)
+    except User.DoesNotExist:
+        return Response(
+            {"detail": "Utilisateur introuvable."},
+            status=status.HTTP_404_NOT_FOUND,
+        )
+
+    if user == request.user:
+        return Response(
+            {"detail": "Vous ne pouvez pas supprimer votre propre compte."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    user.delete()
+    return Response(status=status.HTTP_204_NO_CONTENT)
