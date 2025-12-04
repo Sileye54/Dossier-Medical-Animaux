@@ -4,32 +4,41 @@ import { useNavigate } from "react-router-dom";
 import { Plus, FileText, Eye, Stethoscope, ShieldCheck, PhoneCall, ClipboardList } from "lucide-react";
 import Header from "../components/Header";
 import "bootstrap/dist/css/bootstrap.min.css";
+import { useAuth } from "../context/AuthContext";
 
 function Accueil() {
   const navigate = useNavigate();
+  const { user, roleDetails, permissions } = useAuth();
   const actions = [
-    {
+    permissions.canCreateDossier && {
       icon: <Plus size={22} />,
       title: "Créer un dossier",
-      text: "Ajouter un nouveau patient en quelques clics et préparer sa première visite.",
+      text: "Ajouter un nouveau patient et préparer sa première visite.",
       onClick: () => navigate("/creer"),
       accent: "linear-gradient(135deg, #22d3ee, #34d399)",
     },
-    {
+    permissions.canConsult && {
       icon: <Eye size={22} />,
       title: "Consulter un dossier",
       text: "Recherche instantanée par ID, animal ou propriétaire pour accéder à l’historique.",
       onClick: () => navigate("/consulter"),
       accent: "linear-gradient(135deg, #38bdf8, #14b8a6)",
     },
-    {
+    permissions.canConsult && {
       icon: <FileText size={22} />,
       title: "Tous les dossiers",
       text: "Vue d’ensemble des patients pour suivre l’activité de la clinique.",
       onClick: () => navigate("/afficher"),
       accent: "linear-gradient(135deg, #14b8a6, #7dd3fc)",
     },
-  ];
+    permissions.canManageUsers && {
+      icon: <ShieldCheck size={22} />,
+      title: "Gérer les utilisateurs",
+      text: "Créer ou ajuster les comptes et rôles de la clinique.",
+      onClick: () => navigate("/admin-utilisateurs"),
+      accent: "linear-gradient(135deg, #13b491ff, #0ea5e9)",
+    },
+  ].filter(Boolean);
 
   const services = [
     { icon: <Stethoscope size={20} />, title: "Consultations", text: "Historique, diagnostics et prescriptions regroupés.", action: () => navigate("/consulter") },
@@ -49,32 +58,56 @@ function Accueil() {
               <h1 className="display-5 fw-bold text-white mt-3 mb-3">
                 Organisez vos dossiers animaux en toute sérénité.
               </h1>
+              <p className="text-white-50 mb-2">Connecté en tant que {user?.username || "membre"}</p>
+              <div className="d-flex flex-wrap gap-2 mb-3">
+                {(roleDetails && roleDetails.length > 0 ? roleDetails : [{ code: "ASSISTANT", nom: "Rôle par défaut" }]).map((role) => (
+                  <Badge key={role.code || role.nom} bg="light" text="dark" className="rounded-pill">
+                    {role.nom || role.code}
+                  </Badge>
+                ))}
+              </div>
             </Col>
           </Row>
 
-              <Row className="g-3">
-                {actions.map((card) => (
-                  <Col md={4} sm={6} key={card.title}>
-                    <Card
-                      className="h-100 action-tile text-white"
-                  onClick={card.onClick}
-                  role="button"
-                  style={{ background: card.accent }}
-                    >
-                      <Card.Body className="p-4">
-                        <div className="icon-circle bg-white text-dark mb-3" style={{ width: 42, height: 42 }}>
-                          {card.icon}
-                        </div>
-                        <h5 className="fw-bold mb-1">{card.title}</h5>
-                        <p className="mb-0 text-white-50">{card.text}</p>
-                        <Button variant="outline-light" size="sm" className="mt-3" onClick={card.onClick}>
-                          Accéder
+          {actions.length > 0 ? (
+            <Row className="g-3">
+              {actions.map((card) => (
+                <Col md={4} sm={6} key={card.title}>
+                  <Card
+                    className="h-100 action-tile text-white"
+                    onClick={card.onClick}
+                    role="button"
+                    style={{ background: card.accent }}
+                  >
+                    <Card.Body className="p-4">
+                      <div className="icon-circle bg-white text-dark mb-3" style={{ width: 42, height: 42 }}>
+                        {card.icon}
+                      </div>
+                      <h5 className="fw-bold mb-1">{card.title}</h5>
+                      <p className="mb-0 text-white-50">{card.text}</p>
+                      <Button variant="outline-light" size="sm" className="mt-3 me-2" onClick={card.onClick}>
+                        Accéder
+                      </Button>
+                      {card.title === "Consulter un dossier" && permissions.canAddConsultation && (
+                        <Button variant="light" size="sm" className="mt-3" onClick={() => navigate("/consulter")}>
+                          Ajouter une consultation
                         </Button>
-                      </Card.Body>
-                    </Card>
-                  </Col>
-                ))}
-              </Row>
+                      )}
+                    </Card.Body>
+                  </Card>
+                </Col>
+              ))}
+            </Row>
+          ) : (
+            <Card className="mt-3 shadow border-0">
+              <Card.Body className="p-4">
+                <h6 className="fw-bold mb-2">Aucune action disponible</h6>
+                <p className="mb-0 text-muted">
+                  Votre rôle actuel ne dispose pas encore d'actions associées. Contactez un administrateur pour obtenir des accès.
+                </p>
+              </Card.Body>
+            </Card>
+          )}
         </Container>
       </section>
 
@@ -124,6 +157,11 @@ function Accueil() {
                       linear-gradient(135deg, #0f172a 0%, #14b8a6 45%, #7dd3fc 100%);
           color: white;
           padding: 3.5rem 0 4rem;
+        }
+        .accueil-hero p,
+        .accueil-hero .text-muted,
+        .accueil-hero .text-white-50 {
+          color: #f8fafc !important;
         }
         .accueil-section {
           padding: 3rem 0;

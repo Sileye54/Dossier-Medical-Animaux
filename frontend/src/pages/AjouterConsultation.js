@@ -4,10 +4,12 @@ import { Container, Row, Col, Card, Button, Form, Alert, Spinner, Badge } from "
 import { Plus, ChevronLeft, Pill, Calendar, Stethoscope, ClipboardPlus, Clock3 } from "lucide-react";
 import Header from "../components/Header";
 import "bootstrap/dist/css/bootstrap.min.css";
+import { useAuth } from "../context/AuthContext";
 
 function AjouterConsultation() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { authFetch } = useAuth();
   const [form, setForm] = useState({ date: "", motif: "", diagnostic: "" });
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(false);
@@ -33,7 +35,7 @@ function AjouterConsultation() {
         payload.prescriptions = [prescription];
       }
 
-      const res = await fetch(`http://127.0.0.1:8000/api/dossier/${id}/consultation/`, {
+      const res = await authFetch(`http://127.0.0.1:8000/api/dossier/${id}/consultation/`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),

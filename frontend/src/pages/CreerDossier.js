@@ -4,9 +4,11 @@ import { Container, Form, Button, Card, Row, Col, Alert, ListGroup, Spinner } fr
 import { ChevronLeft, Plus, Search, CheckCircle2 } from "lucide-react";
 import Header from "../components/Header";
 import "bootstrap/dist/css/bootstrap.min.css";
+import { useAuth } from "../context/AuthContext";
 
 function CreerDossier() {
   const navigate = useNavigate();
+  const { authFetch } = useAuth();
   const [form, setForm] = useState({
     nom: "",
     espece: "",
@@ -56,7 +58,7 @@ function CreerDossier() {
     const timer = setTimeout(async () => {
       setOwnerLoading(true);
       try {
-        const res = await fetch(`http://127.0.0.1:8000/api/proprietaires/search/?q=${encodeURIComponent(term)}&limit=15`);
+        const res = await authFetch(`http://127.0.0.1:8000/api/proprietaires/search/?q=${encodeURIComponent(term)}&limit=15`);
         const data = await res.json();
         setOwnerResults(data.results || []);
       } catch (err) {
@@ -66,7 +68,7 @@ function CreerDossier() {
       }
     }, 250);
     return () => clearTimeout(timer);
-  }, [ownerQuery, ownerMode]);
+  }, [authFetch, ownerMode, ownerQuery]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -93,7 +95,7 @@ function CreerDossier() {
         }
       };
 
-      const res = await fetch("http://127.0.0.1:8000/api/dossier/", {
+      const res = await authFetch("http://127.0.0.1:8000/api/dossier/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)

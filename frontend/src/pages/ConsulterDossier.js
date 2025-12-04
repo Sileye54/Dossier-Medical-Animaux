@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Container, Row, Col, Card, Button, Form, Alert, Spinner, Badge } from "react-bootstrap";
-import { Search, ChevronLeft, Plus, Edit3, Mail, Phone, Users } from "lucide-react";
+import { Search, ChevronLeft, Users } from "lucide-react";
 import Header from "../components/Header";
 import "bootstrap/dist/css/bootstrap.min.css";
+import { useAuth } from "../context/AuthContext";
 
 function ConsulterDossier() {
   const [query, setQuery] = useState("");
@@ -12,13 +13,14 @@ function ConsulterDossier() {
   const [results, setResults] = useState(null);
 
   const navigate = useNavigate();
+  const { authFetch } = useAuth();
 
-  const fetchResults = async (term, { autoOpen } = { autoOpen: false }) => {
+  const fetchResults = useCallback(async (term, { autoOpen } = { autoOpen: false }) => {
     setLoading(true);
     setError(null);
     setResults(null);
     try {
-      const res = await fetch(`http://127.0.0.1:8000/api/dossier/search/?q=${encodeURIComponent(term)}&limit=30`);
+      const res = await authFetch(`http://127.0.0.1:8000/api/dossier/search/?q=${encodeURIComponent(term)}&limit=30`);
       const data = await res.json();
       if (!res.ok) {
         setError(data.error || "Erreur lors de la recherche");
@@ -31,12 +33,12 @@ function ConsulterDossier() {
         }
       }
     } catch (err) {
-      console.error(err);
-      setError("Erreur réseau: impossible de contacter le serveur");
+        console.error(err);
+        setError("Erreur réseau: impossible de contacter le serveur");
     } finally {
       setLoading(false);
     }
-  };
+  }, [authFetch, navigate]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -58,7 +60,7 @@ function ConsulterDossier() {
       fetchResults(term, { autoOpen: false });
     }, 350);
     return () => clearTimeout(timer);
-  }, [query]);
+  }, [fetchResults, query]);
 
   const loadFull = (item) => {
     navigate(`/dossier/${item.dossier_id || item.id}`);

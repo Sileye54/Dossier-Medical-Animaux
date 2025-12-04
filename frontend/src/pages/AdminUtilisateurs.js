@@ -1,30 +1,26 @@
-import React, { useMemo, useState } from "react";
-import { Container, Row, Col, Card, Form, Button, Badge, Table, Alert } from "react-bootstrap";
-import { Shield, UserPlus, Trash, Edit2, CheckCircle2, XCircle, RefreshCw } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { Container, Row, Col, Card, Form, Button, Badge, Table, Alert, Spinner } from "react-bootstrap";
+import { UserPlus, Trash, CheckCircle2, XCircle, RefreshCw } from "lucide-react";
 import Header from "../components/Header";
 import "bootstrap/dist/css/bootstrap.min.css";
+import { useAuth } from "../context/AuthContext";
 
 const roles = [
-  { value: "admin", label: "Administrateur" },
-  { value: "vet", label: "Vétérinaire" },
-  { value: "assistant", label: "Assistant vétérinaire" },
+  { value: "ADMIN", label: "Administrateur" },
+  { value: "VETO", label: "Vétérinaire" },
+  { value: "ASSISTANT", label: "Assistant vétérinaire" },
 ];
 
 function AdminUtilisateurs() {
-  const [users, setUsers] = useState([
-    { id: 1, nom: "Admin principal", email: "admin@dosmedan.com", role: "admin", username: "admin", mustChangePassword: false, tempPassword: "" },
-    { id: 2, nom: "Dr. Martin", email: "martin@dosmedan.com", role: "vet", username: "martin", mustChangePassword: true, tempPassword: "Temp123!" },
-    { id: 3, nom: "Assist. Lea", email: "lea@dosmedan.com", role: "assistant", username: "lea", mustChangePassword: true, tempPassword: "Temp456!" },
-  ]);
-  const [form, setForm] = useState({ id: null, nom: "", email: "", role: "vet", username: "" });
+  const { authFetch } = useAuth();
+  const [users, setUsers] = useState([]);
+  const [form, setForm] = useState({ nom: "", email: "", role: "VETO", username: "" });
   const [status, setStatus] = useState({ type: null, message: "" });
   const [generated, setGenerated] = useState(null);
-
-  const isEdit = useMemo(() => form.id !== null, [form.id]);
+  const [loading, setLoading] = useState(true);
 
   const resetForm = () => {
-    setForm({ id: null, nom: "", email: "", role: "vet", username: "" });
-    setGenerated(null);
+    setForm({ nom: "", email: "", role: "VETO", username: "" });
   };
 
   const generateUsername = (nom, email, existing) => {
@@ -51,66 +47,125 @@ function AdminUtilisateurs() {
     return pwd;
   };
 
-  const handleSubmit = (e) => {
+  const normalizeUser = (u) => {
+    const roleCode = (u.roles && u.roles[0]) ? u.roles[0] : "ASSISTANT";
+    return {
+      id: u.id,
+      nom: u.first_name || u.username,
+      email: u.email,
+      username: u.username,
+      role: roleCode,
+      mustChangePassword: Boolean(u.must_change_password || u.mustChangePassword),
+      tempPassword: u.temporary_password || "",
+    };
+  };
+
+  const loadUsers = async () => {
+    setLoading(true);
+    setStatus({ type: null, message: "" });
+    try {
+      const res = await authFetch("http://127.0.0.1:8000/api/admin/users/");
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || "Impossible de charger les utilisateurs");
+      setUsers((data.results || []).map(normalizeUser));
+    } catch (err) {
+      setStatus({ type: "danger", message: String(err.message || err) });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadUsers();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setStatus({ type: null, message: "" });
+    setGenerated(null);
     if (!form.nom.trim() || !form.email.trim()) {
       setStatus({ type: "danger", message: "Nom et email sont requis." });
       return;
     }
-    if (isEdit) {
-      setUsers((prev) => prev.map((u) => (u.id === form.id ? { ...u, ...form } : u)));
-      setStatus({ type: "success", message: "Utilisateur mis à jour (stocké côté frontend)." });
-      setGenerated(null);
-    } else {
-      const nextId = Math.max(...users.map((u) => u.id), 0) + 1;
-      const username = form.username || generateUsername(form.nom, form.email, users);
-      const tempPassword = generatePassword();
-      const newUser = {
-        ...form,
-        id: nextId,
-        username,
-        tempPassword,
-        mustChangePassword: true,
-      };
-      setUsers((prev) => [...prev, newUser]);
-      setStatus({ type: "success", message: "Utilisateur ajouté (stocké côté frontend)." });
-      setGenerated({ username, tempPassword });
-    }
-    resetForm();
-  };
-
-  const handleEdit = (user) => {
-    setForm({ ...user });
-    setStatus({ type: null, message: "" });
-    setGenerated(null);
-  };
-
-  const handleDelete = (id) => {
-    setUsers((prev) => prev.filter((u) => u.id !== id));
-    if (form.id === id) resetForm();
-    setStatus({ type: "success", message: "Utilisateur supprimé (stocké côté frontend)." });
-  };
-
-  const resetPassword = (id) => {
+    const username = form.username || generateUsername(form.nom, form.email, users);
     const tempPassword = generatePassword();
-    setUsers((prev) =>
-      prev.map((u) =>
-        u.id === id ? { ...u, tempPassword, mustChangePassword: true } : u
-      )
-    );
-    const u = users.find((x) => x.id === id);
-    setStatus({ type: "success", message: `Mot de passe réinitialisé pour ${u?.nom || "l'utilisateur"}.` });
-    setGenerated({ username: u?.username, tempPassword });
+    try {
+      const res = await authFetch("http://127.0.0.1:8000/api/admin/users/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username,
+          email: form.email,
+          password: tempPassword,
+          role: form.role,
+          must_change_password: true,
+          nom: form.nom,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || "Impossible de créer l'utilisateur");
+      setUsers((prev) => [...prev, normalizeUser(data)]);
+      setStatus({ type: "success", message: "Utilisateur créé et enregistré en base." });
+      setGenerated({ username, tempPassword });
+      resetForm();
+    } catch (err) {
+      setStatus({ type: "danger", message: String(err.message || err) });
+    }
   };
 
-  const markChanged = (id) => {
-    setUsers((prev) =>
-      prev.map((u) =>
-        u.id === id ? { ...u, mustChangePassword: false, tempPassword: "" } : u
-      )
-    );
-    setStatus({ type: "success", message: "Statut de changement de mot de passe mis à jour." });
-    setGenerated(null);
+  const handleDelete = async (id) => {
+    setStatus({ type: null, message: "" });
+    try {
+      const res = await authFetch(`http://127.0.0.1:8000/api/admin/users/${id}/`, { method: "DELETE" });
+      if (!res.ok) {
+        const data = await res.json();
+        throw new Error(data.detail || "Impossible de supprimer l'utilisateur");
+      }
+      setUsers((prev) => prev.filter((u) => u.id !== id));
+      setStatus({ type: "success", message: "Utilisateur supprimé." });
+    } catch (err) {
+      setStatus({ type: "danger", message: String(err.message || err) });
+    }
+  };
+
+  const resetPassword = async (id) => {
+    setStatus({ type: null, message: "" });
+    const tempPassword = generatePassword();
+    try {
+      const res = await authFetch(`http://127.0.0.1:8000/api/admin/users/${id}/`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: tempPassword, must_change_password: true }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || "Impossible de réinitialiser le mot de passe");
+      const normalized = normalizeUser({ ...data, temporary_password: tempPassword });
+      setUsers((prev) => prev.map((u) => (u.id === id ? normalized : u)));
+      const u = users.find((x) => x.id === id);
+      setStatus({ type: "success", message: `Mot de passe temporaire généré pour ${u?.username || "l'utilisateur"}.` });
+      setGenerated({ username: u?.username, tempPassword });
+    } catch (err) {
+      setStatus({ type: "danger", message: String(err.message || err) });
+    }
+  };
+
+  const markChanged = async (id) => {
+    setStatus({ type: null, message: "" });
+    try {
+      const res = await authFetch(`http://127.0.0.1:8000/api/admin/users/${id}/`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ must_change_password: false }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || "Impossible de mettre à jour le statut");
+      setUsers((prev) =>
+        prev.map((u) => (u.id === id ? normalizeUser(data) : u))
+      );
+      setStatus({ type: "success", message: "Statut de changement de mot de passe mis à jour." });
+    } catch (err) {
+      setStatus({ type: "danger", message: String(err.message || err) });
+    }
   };
 
   return (
@@ -141,8 +196,8 @@ function AdminUtilisateurs() {
               <Card.Body>
                 <div className="d-flex align-items-center gap-2 mb-3">
                   <UserPlus size={20} />
-                  <h5 className="mb-0">{isEdit ? "Modifier un compte" : "Ajouter un compte"}</h5>
-                  <Badge bg="info" className="ms-auto">{isEdit ? "Edition" : "Nouveau"}</Badge>
+                  <h5 className="mb-0">Ajouter un compte</h5>
+                  <Badge bg="info" className="ms-auto">Nouveau</Badge>
                 </div>
                 <Form onSubmit={handleSubmit}>
                   <Form.Group className="mb-3">
@@ -191,7 +246,7 @@ function AdminUtilisateurs() {
                   <div className="d-flex gap-2">
                     <Button type="submit" variant="primary" className="d-flex align-items-center gap-2">
                       <CheckCircle2 size={16} />
-                      {isEdit ? "Mettre à jour" : "Ajouter"}
+                      Ajouter
                     </Button>
                     <Button variant="outline-secondary" onClick={resetForm}>
                       Réinitialiser
@@ -209,6 +264,11 @@ function AdminUtilisateurs() {
                   <h5 className="mb-0">Comptes existants</h5>
                   <Badge bg="light" text="dark">{users.length} compte(s)</Badge>
                 </div>
+                {loading ? (
+                  <div className="text-center py-4">
+                    <Spinner animation="border" />
+                  </div>
+                ) : (
                 <Table hover responsive className="align-middle">
                   <thead>
                     <tr>
@@ -223,11 +283,11 @@ function AdminUtilisateurs() {
                   <tbody>
                     {users.map((u) => (
                       <tr key={u.id}>
-                        <td>{u.nom}</td>
+                        <td>{u.nom || "—"}</td>
                         <td>{u.email}</td>
                         <td>{u.username || "—"}</td>
                         <td>
-                          <Badge bg={u.role === "admin" ? "danger" : u.role === "vet" ? "primary" : "success"}>
+                          <Badge bg={u.role === "ADMIN" ? "danger" : u.role === "VETO" ? "primary" : "success"}>
                             {roles.find((r) => r.value === u.role)?.label || u.role}
                           </Badge>
                         </td>
@@ -240,9 +300,6 @@ function AdminUtilisateurs() {
                           )}
                         </td>
                         <td className="text-end">
-                          <Button variant="outline-primary" size="sm" className="me-2" onClick={() => handleEdit(u)}>
-                            <Edit2 size={14} />
-                          </Button>
                           <Button variant="outline-secondary" size="sm" className="me-2" onClick={() => resetPassword(u.id)}>
                             <RefreshCw size={14} />
                           </Button>
@@ -257,13 +314,14 @@ function AdminUtilisateurs() {
                     ))}
                     {users.length === 0 && (
                       <tr>
-                        <td colSpan={4} className="text-center text-muted py-4">
-                          Aucun compte. Ajoutez un utilisateur pour commencer.
+                        <td colSpan={6} className="text-center text-muted py-4">
+                          Aucun compte pour le moment.
                         </td>
                       </tr>
                     )}
                   </tbody>
                 </Table>
+                )}
               </Card.Body>
             </Card>
           </Col>

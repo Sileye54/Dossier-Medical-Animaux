@@ -1,13 +1,20 @@
 import React from "react";
 import { Navbar, Nav, Container, Button } from "react-bootstrap";
 import { useNavigate, useLocation } from "react-router-dom";
-import { LogOut, PawPrint, Shield } from "lucide-react";
+import { LogOut, PawPrint } from "lucide-react";
 import "bootstrap/dist/css/bootstrap.min.css";
+import { useAuth } from "../context/AuthContext";
 
 function Header() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const { permissions, logout, user } = useAuth();
   const isActive = (path) => pathname === path;
+
+  const handleLogout = () => {
+    logout();
+    navigate("/login");
+  };
 
   return (
     <>
@@ -29,38 +36,51 @@ function Header() {
               >
                 Accueil
               </Nav.Link>
-              <Nav.Link
-                onClick={() => navigate("/creer")}
-                className={`nav-pill ${isActive("/creer") ? "active" : ""}`}
-              >
-                Créer un dossier
-              </Nav.Link>
-              <Nav.Link
-                onClick={() => navigate("/consulter")}
-                className={`nav-pill ${isActive("/consulter") ? "active" : ""}`}
-              >
-                Consulter un dossier
-              </Nav.Link>
-              <Nav.Link
-                onClick={() => navigate("/afficher")}
-                className={`nav-pill ${isActive("/afficher") ? "active" : ""}`}
-              >
-                Tous les dossiers
-              </Nav.Link>
-              <Nav.Link
-                onClick={() => navigate("/admin-utilisateurs")}
-                className={`nav-pill ${isActive("/admin-utilisateurs") ? "active" : ""}`}
-              >
-                Admin utilisateurs
-              </Nav.Link>
+              {permissions.canCreateDossier && (
+                <Nav.Link
+                  onClick={() => navigate("/creer")}
+                  className={`nav-pill ${isActive("/creer") ? "active" : ""}`}
+                >
+                  Créer un dossier
+                </Nav.Link>
+              )}
+              {permissions.canConsult && (
+                <Nav.Link
+                  onClick={() => navigate("/consulter")}
+                  className={`nav-pill ${isActive("/consulter") ? "active" : ""}`}
+                >
+                  Consulter un dossier
+                </Nav.Link>
+              )}
+              {permissions.canConsult && (
+                <Nav.Link
+                  onClick={() => navigate("/afficher")}
+                  className={`nav-pill ${isActive("/afficher") ? "active" : ""}`}
+                >
+                  Tous les dossiers
+                </Nav.Link>
+              )}
+              {permissions.canManageUsers && (
+                <Nav.Link
+                  onClick={() => navigate("/admin-utilisateurs")}
+                  className={`nav-pill ${isActive("/admin-utilisateurs") ? "active" : ""}`}
+                >
+                  Admin utilisateurs
+                </Nav.Link>
+              )}
             </Nav>
 
             <Nav className="ms-auto align-items-center gap-2">
+              {user?.username && (
+                <span className="text-white-50 small me-2">
+                  {user.username}
+                </span>
+              )}
               <Button
                 variant="outline-light"
                 size="sm"
                 className="d-flex align-items-center gap-2"
-                onClick={() => navigate("/login")}
+                onClick={handleLogout}
               >
                 <LogOut size={16} />
                 Déconnexion

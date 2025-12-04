@@ -4,10 +4,12 @@ import { Container, Row, Col, Card, Button, Badge, Spinner, Alert } from "react-
 import { Edit2, Plus, ChevronLeft, Calendar, Users, Phone, Mail, Stethoscope } from "lucide-react";
 import Header from "../components/Header";
 import "bootstrap/dist/css/bootstrap.min.css";
+import { useAuth } from "../context/AuthContext";
 
 function DossierDetail() {
     const { id } = useParams();
     const navigate = useNavigate();
+    const { authFetch, permissions } = useAuth();
     const [dossier, setDossier] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -16,7 +18,7 @@ function DossierDetail() {
         async function load() {
             setError(null);
             try {
-                const res = await fetch(`http://127.0.0.1:8000/api/dossier/${id}/`);
+                const res = await authFetch(`http://127.0.0.1:8000/api/dossier/${id}/`);
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.error || "Erreur lors de la récupération du dossier");
                 setDossier(data.dossier);
@@ -27,7 +29,7 @@ function DossierDetail() {
             }
         }
         load();
-    }, [id]);
+    }, [authFetch, id]);
 
     if (loading) return (
         <>
@@ -80,24 +82,28 @@ function DossierDetail() {
                                 </h2>
                             </Col>
                             <Col md={4} className="text-end d-flex gap-2 justify-content-end align-items-start">
-                                <Button 
-                                    variant="light" 
-                                    size="sm"
-                                    onClick={() => navigate(`/ajouter/${dossier.id}`)}
-                                    className="fw-bold"
-                                >
-                                    <Plus size={18} className="me-1" />
-                                    Consultation
-                                </Button>
-                                <Button 
-                                    variant="outline-light" 
-                                    size="sm"
-                                    onClick={() => navigate(`/modifier/${dossier.id}`)}
-                                    className="fw-bold"
-                                >
-                                    <Edit2 size={18} className="me-1" />
-                                    Modifier
-                                </Button>
+                                {permissions.canAddConsultation && (
+                                    <Button 
+                                        variant="light" 
+                                        size="sm"
+                                        onClick={() => navigate(`/ajouter/${dossier.id}`)}
+                                        className="fw-bold"
+                                    >
+                                        <Plus size={18} className="me-1" />
+                                        Consultation
+                                    </Button>
+                                )}
+                                {permissions.canEditDossier && (
+                                    <Button 
+                                        variant="outline-light" 
+                                        size="sm"
+                                        onClick={() => navigate(`/modifier/${dossier.id}`)}
+                                        className="fw-bold"
+                                    >
+                                        <Edit2 size={18} className="me-1" />
+                                        Modifier
+                                    </Button>
+                                )}
                             </Col>
                         </Row>
                     </Card.Body>
@@ -227,14 +233,16 @@ function DossierDetail() {
                             <p className="mb-0" style={{ color: "#6b7280", fontSize: "1.1rem" }}>
                                 Aucune consultation enregistrée
                             </p>
-                            <Button 
-                                variant="primary" 
-                                size="sm"
-                                onClick={() => navigate(`/ajouter/${dossier.id}`)}
-                                className="mt-2"
-                            >
-                                Ajouter une consultation
-                            </Button>
+                            {permissions.canAddConsultation && (
+                                <Button 
+                                    variant="primary" 
+                                    size="sm"
+                                    onClick={() => navigate(`/ajouter/${dossier.id}`)}
+                                    className="mt-2"
+                                >
+                                    Ajouter une consultation
+                                </Button>
+                            )}
                         </Alert>
                     )}
                 </div>

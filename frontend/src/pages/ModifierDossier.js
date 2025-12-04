@@ -4,10 +4,12 @@ import { Container, Row, Col, Card, Button, Form, Alert, Spinner } from "react-b
 import { ChevronLeft, Save, CheckCircle2, AlertCircle } from "lucide-react";
 import Header from "../components/Header";
 import "bootstrap/dist/css/bootstrap.min.css";
+import { useAuth } from "../context/AuthContext";
 
 function ModifierDossier() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { authFetch } = useAuth();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(false);
@@ -23,7 +25,7 @@ function ModifierDossier() {
     async function load() {
       setError(null);
       try {
-        const res = await fetch(`http://127.0.0.1:8000/api/dossier/${id}/`);
+        const res = await authFetch(`http://127.0.0.1:8000/api/dossier/${id}/`);
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || "Erreur");
         const d = data.dossier;
@@ -41,7 +43,7 @@ function ModifierDossier() {
       }
     }
     load();
-  }, [id]);
+  }, [authFetch, id]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -63,7 +65,7 @@ function ModifierDossier() {
         sexe: form.sexe,
         proprietaire: form.proprietaire,
       };
-      const res = await fetch(`http://127.0.0.1:8000/api/dossier/${id}/`, {
+      const res = await authFetch(`http://127.0.0.1:8000/api/dossier/${id}/`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),

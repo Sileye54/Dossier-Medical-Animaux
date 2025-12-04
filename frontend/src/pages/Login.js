@@ -1,15 +1,23 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Container, Row, Col, Card, Form, Button, Alert, Spinner } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import { Lock, UserRound } from "lucide-react";
 import "bootstrap/dist/css/bootstrap.min.css";
+import { useAuth } from "../context/AuthContext";
 
 function Login() {
   const navigate = useNavigate();
+  const { refreshProfile, isAuthenticated } = useAuth();
   const [form, setForm] = useState({ username: "", password: "" });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(false);
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      navigate("/");
+    }
+  }, [isAuthenticated, navigate]);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -32,8 +40,15 @@ function Login() {
       }
       localStorage.setItem("access_token", data.access);
       localStorage.setItem("refresh_token", data.refresh);
+      const profile = await refreshProfile();
       setSuccess(true);
-      setTimeout(() => navigate("/"), 800);
+      setTimeout(() => {
+        if (profile?.mustChangePassword) {
+          navigate("/changer-mot-de-passe");
+        } else {
+          navigate("/");
+        }
+      }, 400);
     } catch (err) {
       setError(String(err.message || err));
     } finally {
@@ -96,19 +111,11 @@ function Login() {
                     <Button
                       type="submit"
                       variant="primary"
-                      className="w-100 d-flex align-items-center justify-content-center gap-2"
+                    className="w-100 d-flex align-items-center justify-content-center gap-2"
                       disabled={loading}
                     >
                       {loading ? <Spinner animation="border" size="sm" /> : <Lock size={16} />}
                       Se connecter
-                    </Button>
-
-                    <Button
-                      variant="link"
-                      className="mt-3 w-100 text-decoration-none"
-                      onClick={() => navigate("/")}
-                    >
-                      Retour à l'accueil
                     </Button>
                   </Form>
                 </Card.Body>

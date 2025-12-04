@@ -4,18 +4,20 @@ import { Container, Row, Col, Card, Button, Spinner, Alert, Badge } from "react-
 import { Eye, ChevronLeft, Plus, Layers, Clock3, Stethoscope } from "lucide-react";
 import Header from "../components/Header";
 import "bootstrap/dist/css/bootstrap.min.css";
+import { useAuth } from "../context/AuthContext";
 
 function AfficherDossiers() {
   const navigate = useNavigate();
   const [dossiers, setDossiers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const { authFetch, permissions } = useAuth();
 
   useEffect(() => {
     async function load() {
       setError(null);
       try {
-        const res = await fetch("http://127.0.0.1:8000/api/dossier/");
+        const res = await authFetch("http://127.0.0.1:8000/api/dossier/");
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || "Erreur lors de la récupération des dossiers");
         setDossiers(data || []);
@@ -26,7 +28,7 @@ function AfficherDossiers() {
       }
     }
     load();
-  }, []);
+  }, [authFetch]);
 
   if (loading) return (
     <>
@@ -60,14 +62,16 @@ function AfficherDossiers() {
           >
             <ChevronLeft size={20} /> Retour à l'accueil
           </Button>
-          <Button 
-            variant="success"
-            onClick={() => navigate("/creer")}
-            className="d-flex align-items-center gap-2"
-          >
-            <Plus size={18} />
-            Nouveau dossier
-          </Button>
+          {permissions.canCreateDossier && (
+            <Button 
+              variant="success"
+              onClick={() => navigate("/creer")}
+              className="d-flex align-items-center gap-2"
+            >
+              <Plus size={18} />
+              Nouveau dossier
+            </Button>
+          )}
         </div>
 
         <Card className="shadow-lg border-0 mb-4">
@@ -136,14 +140,16 @@ function AfficherDossiers() {
             <p className="mb-3" style={{ color: "#666", fontSize: "1.1rem" }}>
               Aucun dossier médical enregistré
             </p>
-            <Button 
-              variant="primary"
-              onClick={() => navigate("/creer")}
-              className="d-flex align-items-center gap-2"
-            >
-              <Plus size={18} />
-              Créer le premier dossier
-            </Button>
+            {permissions.canCreateDossier && (
+              <Button 
+                variant="primary"
+                onClick={() => navigate("/creer")}
+                className="d-flex align-items-center gap-2"
+              >
+                <Plus size={18} />
+                Créer le premier dossier
+              </Button>
+            )}
           </Alert>
         )}
       </Container>
