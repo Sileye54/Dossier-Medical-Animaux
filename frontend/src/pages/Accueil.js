@@ -88,11 +88,6 @@ function Accueil() {
                       <Button variant="outline-light" size="sm" className="mt-3 me-2" onClick={card.onClick}>
                         Accéder
                       </Button>
-                      {card.title === "Consulter un dossier" && permissions.canAddConsultation && (
-                        <Button variant="light" size="sm" className="mt-3" onClick={() => navigate("/consulter")}>
-                          Ajouter une consultation
-                        </Button>
-                      )}
                     </Card.Body>
                   </Card>
                 </Col>

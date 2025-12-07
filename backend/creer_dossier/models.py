@@ -24,6 +24,8 @@ class TracableModel(models.Model):
     # Date et heure de création
     date_creation = models.DateTimeField(
         auto_now_add=True,
+        null=True,
+        blank=True,
         verbose_name="Date de création"
     )
     
@@ -40,6 +42,8 @@ class TracableModel(models.Model):
     # Date et heure de dernière modification
     date_modification = models.DateTimeField(
         auto_now=True,
+        null=True,
+        blank=True,
         verbose_name="Date de modification"
     )
     

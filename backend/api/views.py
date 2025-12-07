@@ -18,6 +18,26 @@ from creer_dossier.serializers import (
 User = get_user_model()
 
 
+DEFAULT_ROLE_DEFINITIONS = {
+    "ADMIN": {
+        "nom": "Administrateur",
+        "description": "Accès complet à l'application.",
+    },
+    "VETO": {
+        "nom": "Vétérinaire",
+        "description": "Gère les dossiers médicaux et consultations.",
+    },
+    "ASSISTANT": {
+        "nom": "Assistant vétérinaire",
+        "description": "Aide à la gestion des dossiers et rendez-vous.",
+    },
+    "RECEPTION": {
+        "nom": "Réceptionniste",
+        "description": "Gère l'accueil et la prise de rendez-vous.",
+    },
+}
+
+
 def _years_between(d1: date | None, d2: date | None) -> int | None:
     if not d1 or not d2:
         return None
@@ -44,10 +64,18 @@ def _get_or_create_profile(user: User) -> UserProfile:
     return profile
 
 
-def _role_code_from_payload(payload_role: str | None) -> str | None:
+def _role_code_from_payload(payload_role) -> str | None:
     if not payload_role:
         return None
-    normalized = payload_role.strip().upper()
+    if isinstance(payload_role, dict):
+        payload_role = (
+            payload_role.get("code")
+            or payload_role.get("value")
+            or payload_role.get("role")
+        )
+    if not payload_role:
+        return None
+    normalized = str(payload_role).strip().upper()
     mapping = {
         "ADMIN": "ADMIN",
         "ADM": "ADMIN",
@@ -61,8 +89,21 @@ def _role_code_from_payload(payload_role: str | None) -> str | None:
     return mapping.get(normalized, normalized)
 
 
+def _get_or_create_role_obj(role_code: str | None) -> Role | None:
+    if not role_code:
+        return None
+    defaults = DEFAULT_ROLE_DEFINITIONS.get(
+        role_code,
+        {"nom": role_code.title(), "description": ""},
+    )
+    role_obj, _ = Role.objects.get_or_create(
+        code=role_code,
+        defaults=defaults,
+    )
+    return role_obj
+
+
 def _serialize_user(user: User) -> dict:
-    profile = _get_or_create_profile(user)
     profile = _get_or_create_profile(user)
     roles_qs = getattr(user, "roles", Role.objects.none()).all()
     roles = [
@@ -391,7 +432,7 @@ def admin_users(request):
 
     # Rôle métier
     if role_code:
-        role_obj = Role.objects.filter(code=role_code).first()
+        role_obj = _get_or_create_role_obj(role_code)
         if role_obj:
             role_obj.users.add(user)
 
@@ -430,7 +471,7 @@ def admin_user_detail(request, pk: int):
     if new_password:
         user.set_password(new_password)
     if role_code:
-        role_obj = Role.objects.filter(code=role_code).first()
+        role_obj = _get_or_create_role_obj(role_code)
         if role_obj:
             role_obj.users.add(user)
     profile = _get_or_create_profile(user)
