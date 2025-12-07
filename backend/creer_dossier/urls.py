@@ -1,6 +1,27 @@
-from django.urls import path
-from .views import CreateDossierView
+from django.urls import path, include 
+from rest_framework.routers import DefaultRouter 
+from .views import (  
+    CreateDossierView,
+    PatientViewSet,         # ← AJOUTER
+    ProprietaireViewSet,    # ← AJOUTER
+    ConsultationViewSet,    # ← AJOUTER
+    PrescriptionViewSet,    # ← AJOUTER
+)
+
+# ============================================================================
+# AJOUTER CE BLOC COMPLET ICI (Configuration du routeur)
+# ============================================================================
+# Configuration du routeur pour les ViewSets
+router = DefaultRouter()
+router.register(r'patients', PatientViewSet, basename='patient')
+router.register(r'proprietaires', ProprietaireViewSet, basename='proprietaire')
+router.register(r'consultations', ConsultationViewSet, basename='consultation')
+router.register(r'prescriptions', PrescriptionViewSet, basename='prescription')
+# ============================================================================
+
 
 urlpatterns = [
     path("dossier/", CreateDossierView.as_view(), name="creer-dossier"),
+    
+    path('', include(router.urls)),
 ]
