@@ -23,6 +23,7 @@ function AfficherDossiers() {
   });
   const [especesDisponibles, setEspecesDisponibles] = useState([]);
   const { authFetch, permissions } = useAuth();
+  const renderUser = (u) => (u?.full_name || u?.username || "—");
 
   // Fonction pour charger TOUS les dossiers
   const chargerTousLesDossiers = useCallback(async () => {

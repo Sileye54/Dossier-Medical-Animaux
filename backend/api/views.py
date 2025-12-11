@@ -64,6 +64,18 @@ def _get_or_create_profile(user: User) -> UserProfile:
     return profile
 
 
+def _user_brief(user: User | None) -> dict | None:
+    if not user:
+        return None
+    full_name = f"{user.first_name} {user.last_name}".strip()
+    return {
+        "id": user.id,
+        "username": user.username,
+        "full_name": full_name or user.username,
+        "email": user.email,
+    }
+
+
 def _role_code_from_payload(payload_role) -> str | None:
     if not payload_role:
         return None
@@ -144,11 +156,11 @@ def _generate_temp_password(length: int = 10) -> str:
 def consulter_dossier(request, ident: str):
     qs = (
         Patient.objects
-        .select_related("proprietaire")
+        .select_related("proprietaire", "cree_par")
         .prefetch_related(
             Prefetch(
                 "consultations",
-                queryset=Consultation.objects.prefetch_related("prescriptions").all()
+                queryset=Consultation.objects.select_related("cree_par").prefetch_related("prescriptions").all()
             )
         )
     )
@@ -214,6 +226,7 @@ def consulter_dossier(request, ident: str):
             "motif": getattr(c, "motif", ""),
             "diagnostic": getattr(c, "diagnostic", ""),
             "note": note,
+            "cree_par": _user_brief(getattr(c, "cree_par", None)),
             "prescriptions": prescriptions,
         })
 
@@ -226,6 +239,7 @@ def consulter_dossier(request, ident: str):
         "proprietaire": patient.proprietaire.nom if patient.proprietaire else "",
         "numero_telephone": getattr(patient.proprietaire, "telephone", ""),
         "courriel": getattr(patient.proprietaire, "courriel", ""),
+        "cree_par": _user_brief(getattr(patient, "cree_par", None)),
         "consultations": consultations_payload,
     }
 
@@ -241,7 +255,7 @@ def ajouter_consultation(request, ident: str):
         "motif": request.data.get("motif", ""),
         "diagnostic": request.data.get("diagnostic", ""),
     }
-    ser = ConsultationInSerializer(data=payload)
+    ser = ConsultationInSerializer(data=payload, context={"request": request})
     if not ser.is_valid():
         return Response({"error": ser.errors}, status=status.HTTP_400_BAD_REQUEST)
 
@@ -258,7 +272,7 @@ def ajouter_consultation(request, ident: str):
             "duree": p.get("duree", ""),
             "notes": consignes,
         }
-        ps = PrescriptionInSerializer(data=pres_payload)
+        ps = PrescriptionInSerializer(data=pres_payload, context={"request": request})
         if ps.is_valid():
             pr = ps.save()
             created_prescriptions.append({"id": pr.id, "medicament": pr.medicament})
@@ -282,7 +296,7 @@ def search_dossiers(request):
     limit = max(1, min(limit, 200))
     offset = max(0, offset)
 
-    qs = Patient.objects.select_related("proprietaire")
+    qs = Patient.objects.select_related("proprietaire", "cree_par")
 
     if q and q.strip():
         q = q.strip()
@@ -314,6 +328,7 @@ def search_dossiers(request):
             "proprietaire": p.proprietaire.nom if p.proprietaire else "",
             "numero_telephone": getattr(p.proprietaire, "telephone", ""),
             "courriel": getattr(p.proprietaire, "courriel", ""),
+            "cree_par": _user_brief(getattr(p, "cree_par", None)),
         })
 
     return Response({"results": results, "total": total, "limit": limit, "offset": offset}, status=status.HTTP_200_OK)
@@ -339,7 +354,7 @@ def list_dossiers(request):
 
     qs = (
         Patient.objects
-        .select_related("proprietaire")
+        .select_related("proprietaire", "cree_par")
         .order_by("-id")
     )
     total = qs.count()
@@ -358,6 +373,7 @@ def list_dossiers(request):
             "proprietaire": p.proprietaire.nom if p.proprietaire else "",
             "numero_telephone": getattr(p.proprietaire, "telephone", ""),
             "courriel": getattr(p.proprietaire, "courriel", ""),
+            "cree_par": _user_brief(getattr(p, "cree_par", None)),
         })
 
     return Response(

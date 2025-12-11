@@ -60,6 +60,8 @@ function DossierDetail() {
         </>
     );
 
+    const renderUser = (userObj) => (userObj?.full_name || userObj?.username || "—");
+
     return (
         <>
             <Header />
@@ -80,6 +82,11 @@ function DossierDetail() {
                                 <h2 className="mb-2" style={{ fontSize: "2rem", fontWeight: "800" }}>
                                     🐾 {dossier.nom}
                                 </h2>
+                                <div className="d-flex align-items-center gap-2">
+                                    <small className="opacity-75">
+                                        Créé par {renderUser(dossier.cree_par)}
+                                    </small>
+                                </div>
                             </Col>
                             <Col md={4} className="text-end d-flex gap-2 justify-content-end align-items-start">
                                 {permissions.canAddConsultation && (
@@ -183,6 +190,9 @@ function DossierDetail() {
                                                     <Badge bg="info" className="me-2">
                                                         Date: {c.date}
                                                     </Badge>
+                                                    <small className="text-muted">
+                                                        Créé par {renderUser(c.cree_par)}
+                                                    </small>
                                                 </div>
 
                                                 {(c.motif || c.note) && (
