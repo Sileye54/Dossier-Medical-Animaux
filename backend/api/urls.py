@@ -4,6 +4,7 @@ from . import views
 
 urlpatterns = [
    path("dossier/search/", views.search_dossiers, name="search_dossiers"),
+   path("dossiers/", views.list_dossiers, name="list_dossiers"),
    path("dossier/<str:ident>/", views.consulter_dossier, name="consulter_dossier"),
    path(
        "dossier/<str:ident>/consultation/",
@@ -11,7 +12,6 @@ urlpatterns = [
        name="creer_consultation_pour_patient",
    ),
    path("auth/me/", views.auth_me, name="auth_me"),
-   #path("proprietaires/search/", views.search_proprietaires, name="search_proprietaires"),
 
    path("auth/token/", TokenObtainPairView.as_view(), name="token_obtain_pair"),
    path("auth/token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),

@@ -235,7 +235,6 @@ def consulter_dossier(request, ident: str):
 @api_view(["POST"])
 def ajouter_consultation(request, ident: str):
 
-    # pass both motif and diagnostic separately so they are stored in the right model fields
     payload = {
         "dossier_id": ident,
         "date": request.data.get("date"),
@@ -318,6 +317,53 @@ def search_dossiers(request):
         })
 
     return Response({"results": results, "total": total, "limit": limit, "offset": offset}, status=status.HTTP_200_OK)
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def list_dossiers(request):
+    """
+    Retourne l'ensemble des dossiers patients (avec pagination légère).
+    """
+    try:
+        limit = int(request.GET.get("limit", 200))
+    except Exception:
+        limit = 200
+    try:
+        offset = int(request.GET.get("offset", 0))
+    except Exception:
+        offset = 0
+
+    limit = max(1, min(limit, 500))
+    offset = max(0, offset)
+
+    qs = (
+        Patient.objects
+        .select_related("proprietaire")
+        .order_by("-id")
+    )
+    total = qs.count()
+    matches = qs[offset:offset+limit]
+
+    today = date.today()
+    results = []
+    for p in matches:
+        results.append({
+            "id": p.id,
+            "dossier_id": p.dossier_id,
+            "nom": p.nom,
+            "espece": p.espece,
+            "age": _years_between(p.date_naissance, today),
+            "sexe": p.sexe,
+            "proprietaire": p.proprietaire.nom if p.proprietaire else "",
+            "numero_telephone": getattr(p.proprietaire, "telephone", ""),
+            "courriel": getattr(p.proprietaire, "courriel", ""),
+        })
+
+    return Response(
+        {"results": results, "total": total, "limit": limit, "offset": offset},
+        status=status.HTTP_200_OK,
+    )
 
 
 @api_view(["GET"])

@@ -17,10 +17,11 @@ function AfficherDossiers() {
     async function load() {
       setError(null);
       try {
-        const res = await authFetch("http://127.0.0.1:8000/api/dossier/");
+        const res = await authFetch("http://127.0.0.1:8000/api/dossiers/");
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || "Erreur lors de la récupération des dossiers");
-        setDossiers(data || []);
+        const list = Array.isArray(data) ? data : (data.results || []);
+        setDossiers(list);
       } catch (err) {
         setError(String(err));
       } finally {
@@ -86,10 +87,6 @@ function AfficherDossiers() {
               </div>
             </div>
             <div className="ms-auto d-flex gap-2 flex-wrap">
-              <Badge bg="info" className="rounded-pill px-3 py-2">
-                <Clock3 size={14} className="me-1" />
-                Mis à jour en direct
-              </Badge>
               <Badge bg="light" text="dark" className="rounded-pill px-3 py-2">
                 {dossiers.length} dossier(s)
               </Badge>
