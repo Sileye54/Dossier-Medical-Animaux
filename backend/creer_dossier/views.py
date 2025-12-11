@@ -12,6 +12,8 @@ from .serializers import (
     PrescriptionInSerializer,
 )
 from .models import Patient, Proprietaire, Consultation, Prescription
+import django_filters as df
+from django_filters import rest_framework as filters
 
 class CreateDossierView(APIView):
     permission_classes = [IsAuthenticated]
@@ -201,3 +203,214 @@ class PrescriptionViewSet(TracableViewMixin, ModelViewSet):
     def get_serializer_class(self):
         from .serializers import PrescriptionInSerializer
         return PrescriptionInSerializer
+
+# Dans creer_dossier/views.py, remplace la classe DossierFilter par :
+
+class DossierFilter(df.FilterSet):
+    """Filtres avancés pour les dossiers"""
+    nom = df.CharFilter(lookup_expr='icontains')
+    dossier_id = df.CharFilter(lookup_expr='icontains')
+    espece = df.CharFilter(lookup_expr='iexact')
+    sexe = df.CharFilter(lookup_expr='iexact')
+    date_naissance_min = df.DateFilter(field_name='date_naissance', lookup_expr='gte')
+    date_naissance_max = df.DateFilter(field_name='date_naissance', lookup_expr='lte')
+    proprietaire_nom = df.CharFilter(field_name='proprietaire__nom', lookup_expr='icontains')
+    proprietaire_telephone = df.CharFilter(field_name='proprietaire__telephone', lookup_expr='icontains')
+    
+    # Recherche combinée
+    recherche = df.CharFilter(method='filter_recherche')
+    
+    # Tri
+    ordering = filters.OrderingFilter(
+        fields=(
+            ('nom', 'nom'),
+            ('dossier_id', 'dossier_id'),
+            ('date_naissance', 'date_naissance'),
+            ('date_creation', 'date_creation'),
+        )
+    )
+    
+    def filter_recherche(self, queryset, name, value):
+        """Recherche globale dans plusieurs champs"""
+        from django.db.models import Q
+        return queryset.filter(
+            Q(nom__icontains=value) |
+            Q(dossier_id__icontains=value) |
+            Q(proprietaire__nom__icontains=value) |
+            Q(proprietaire__telephone__icontains=value)
+        ).distinct()
+    
+    class Meta:
+        model = Patient
+        fields = []
+
+
+class DossierAvanceViewSet(ModelViewSet):
+    """ViewSet pour la recherche avancée"""
+    queryset = Patient.objects.select_related(
+        'proprietaire',
+        'cree_par',
+        'modifie_par'
+    ).prefetch_related('consultations', 'consultations__prescriptions')
+    
+    permission_classes = [IsAuthenticated]
+    filter_backends = [filters.DjangoFilterBackend]
+    filterset_class = DossierFilter
+    
+    def get_serializer_class(self):
+        # Tu dois créer ce serializer ou utiliser un existant
+        from .serializers import PatientDetailSerializer
+        return PatientDetailSerializer
+    
+    @action(detail=False, methods=['get'])
+    def statistiques(self, request):
+        """Statistiques sur les dossiers"""
+        from django.db.models import Count
+        from django.utils import timezone
+        from datetime import timedelta
+        
+        total = self.queryset.count()
+        
+        # Par espèce
+        par_espece = self.queryset.values('espece').annotate(
+            count=Count('id')
+        ).order_by('-count')
+        
+        # Par sexe
+        par_sexe = self.queryset.values('sexe').annotate(
+            count=Count('id')
+        ).order_by('-count')
+        
+        # Nouveaux (dernier mois)
+        un_mois = timezone.now() - timedelta(days=30)
+        nouveaux = self.queryset.filter(
+            date_creation__gte=un_mois
+        ).count()
+        
+        return Response({
+            'total': total,
+            'par_espece': list(par_espece),
+            'par_sexe': list(par_sexe),
+            'nouveaux_dernier_mois': nouveaux,
+        })
+    
+# ============================================================================
+# AJOUTER CETTE FONCTION À LA FIN DU FICHIER views.py (avant les imports circulaires)
+# ============================================================================
+
+from rest_framework.decorators import api_view, permission_classes
+from django.db.models import Q
+
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def recherche_avancee(request):
+    """
+    Recherche avancée avec filtres multiples
+    GET /api/recherche-avancee/?nom=rex&espece=Chien&proprietaire_nom=Dupont
+    """
+    # Récupérer les paramètres de recherche
+    nom = request.query_params.get('nom', '')
+    dossier_id = request.query_params.get('dossier_id', '')
+    espece = request.query_params.get('espece', '')
+    sexe = request.query_params.get('sexe', '')
+    proprietaire_nom = request.query_params.get('proprietaire_nom', '')
+    proprietaire_telephone = request.query_params.get('proprietaire_telephone', '')
+    recherche = request.query_params.get('recherche', '')
+    date_naissance_min = request.query_params.get('date_naissance_min', '')
+    date_naissance_max = request.query_params.get('date_naissance_max', '')
+    
+    # Construire le queryset de base
+    queryset = Patient.objects.select_related(
+        'proprietaire',
+        'cree_par',
+        'modifie_par'
+    ).prefetch_related('consultations', 'consultations__prescriptions')
+    
+    # Appliquer les filtres individuels
+    if nom:
+        queryset = queryset.filter(nom__icontains=nom)
+    
+    if dossier_id:
+        queryset = queryset.filter(dossier_id__icontains=dossier_id)
+    
+    if espece:
+        queryset = queryset.filter(espece__iexact=espece)
+    
+    if sexe:
+        queryset = queryset.filter(sexe__iexact=sexe)
+    
+    if proprietaire_nom:
+        queryset = queryset.filter(proprietaire__nom__icontains=proprietaire_nom)
+    
+    if proprietaire_telephone:
+        queryset = queryset.filter(proprietaire__telephone__icontains=proprietaire_telephone)
+    
+    # Filtres par date
+    if date_naissance_min:
+        queryset = queryset.filter(date_naissance__gte=date_naissance_min)
+    
+    if date_naissance_max:
+        queryset = queryset.filter(date_naissance__lte=date_naissance_max)
+    
+    # Recherche globale (prioritaire si fournie)
+    if recherche:
+        queryset = queryset.filter(
+            Q(nom__icontains=recherche) |
+            Q(dossier_id__icontains=recherche) |
+            Q(proprietaire__nom__icontains=recherche) |
+            Q(proprietaire__telephone__icontains=recherche)
+        ).distinct()
+    
+    # Tri
+    ordering = request.query_params.get('ordering', '-date_creation')
+    if ordering:
+        queryset = queryset.order_by(ordering)
+    
+    # Pagination
+    try:
+        page = int(request.query_params.get('page', 1))
+        page_size = min(int(request.query_params.get('page_size', 20)), 100)  # Limite à 100 max
+    except ValueError:
+        page = 1
+        page_size = 20
+    
+    start = (page - 1) * page_size
+    end = start + page_size
+    
+    total = queryset.count()
+    patients = queryset[start:end]
+    
+    # Utiliser le serializer existant
+    from .serializers import PatientInSerializer
+    serializer = PatientInSerializer(patients, many=True)
+    
+    # Construire les URLs de pagination
+    base_url = request.build_absolute_uri('/api/recherche-avancee/')
+    query_dict = request.GET.copy()
+    
+    next_url = None
+    if end < total:
+        query_dict['page'] = str(page + 1)
+        next_url = f"{base_url}?{query_dict.urlencode()}"
+    
+    previous_url = None
+    if start > 0:
+        query_dict['page'] = str(page - 1)
+        previous_url = f"{base_url}?{query_dict.urlencode()}"
+    
+    return Response({
+        'results': serializer.data,
+        'count': total,
+        'page': page,
+        'page_size': page_size,
+        'next': next_url,
+        'previous': previous_url,
+        'filters_applied': {
+            'nom': nom,
+            'dossier_id': dossier_id,
+            'espece': espece,
+            'sexe': sexe,
+            'proprietaire_nom': proprietaire_nom,
+            'recherche': recherche,
+        }
+    })
