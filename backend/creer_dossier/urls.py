@@ -6,6 +6,7 @@ from .views import (
     ProprietaireViewSet,    # ← AJOUTER
     ConsultationViewSet,    # ← AJOUTER
     PrescriptionViewSet,    # ← AJOUTER
+    GenerateDossierPDFView,
     recherche_avancee,      # ← AJOUTER
 )
 
@@ -24,5 +25,14 @@ router.register(r'prescriptions', PrescriptionViewSet, basename='prescription')
 urlpatterns = [
     path("dossier/", CreateDossierView.as_view(), name="creer-dossier"),
     path('recherche-avancee/', recherche_avancee, name='recherche-avancee'),
+    path('dossiers/<str:identifier>/pdf/', 
+         GenerateDossierPDFView.as_view(), 
+         {'identifier_type': 'dossier'}, 
+         name='generate-dossier-pdf'),
+    
+    path('patients/<int:identifier>/pdf/', 
+         GenerateDossierPDFView.as_view(), 
+         {'identifier_type': 'patient'}, 
+         name='generate-patient-pdf'),
     path('', include(router.urls)),
 ]
