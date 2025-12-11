@@ -29,6 +29,17 @@ function Login() {
     setSuccess(false);
     setLoading(true);
     try {
+      const translateAuthError = (detail) => {
+        const msg = (detail || "").toString();
+        if (msg.includes("No active account found")) {
+          return "Aucun compte actif trouvé pour ces identifiants.";
+        }
+        if (msg.toLowerCase().includes("invalid")) {
+          return "Identifiants incorrects.";
+        }
+        return msg || "Identifiants incorrects.";
+      };
+
       const res = await fetch("http://127.0.0.1:8000/api/auth/token/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -36,7 +47,7 @@ function Login() {
       });
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.detail || "Identifiants incorrects");
+        throw new Error(translateAuthError(data.detail));
       }
       localStorage.setItem("access_token", data.access);
       localStorage.setItem("refresh_token", data.refresh);

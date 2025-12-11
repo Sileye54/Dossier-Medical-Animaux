@@ -12,8 +12,14 @@ from .serializers import (
     PrescriptionInSerializer,
 )
 from .models import Patient, Proprietaire, Consultation, Prescription
-import django_filters as df
-from django_filters import rest_framework as filters
+
+# django-filter est optionnel : on degrade proprement si non installé
+try:
+    import django_filters as df
+    from django_filters import rest_framework as filters
+except ImportError:  # pragma: no cover - fallback sans django-filter
+    df = None
+    filters = None
 
 class CreateDossierView(APIView):
     permission_classes = [IsAuthenticated]
@@ -206,43 +212,46 @@ class PrescriptionViewSet(TracableViewMixin, ModelViewSet):
 
 # Dans creer_dossier/views.py, remplace la classe DossierFilter par :
 
-class DossierFilter(df.FilterSet):
-    """Filtres avancés pour les dossiers"""
-    nom = df.CharFilter(lookup_expr='icontains')
-    dossier_id = df.CharFilter(lookup_expr='icontains')
-    espece = df.CharFilter(lookup_expr='iexact')
-    sexe = df.CharFilter(lookup_expr='iexact')
-    date_naissance_min = df.DateFilter(field_name='date_naissance', lookup_expr='gte')
-    date_naissance_max = df.DateFilter(field_name='date_naissance', lookup_expr='lte')
-    proprietaire_nom = df.CharFilter(field_name='proprietaire__nom', lookup_expr='icontains')
-    proprietaire_telephone = df.CharFilter(field_name='proprietaire__telephone', lookup_expr='icontains')
-    
-    # Recherche combinée
-    recherche = df.CharFilter(method='filter_recherche')
-    
-    # Tri
-    ordering = filters.OrderingFilter(
-        fields=(
-            ('nom', 'nom'),
-            ('dossier_id', 'dossier_id'),
-            ('date_naissance', 'date_naissance'),
-            ('date_creation', 'date_creation'),
+if df:
+    class DossierFilter(df.FilterSet):
+        """Filtres avancés pour les dossiers (requiert django-filter)."""
+        nom = df.CharFilter(lookup_expr='icontains')
+        dossier_id = df.CharFilter(lookup_expr='icontains')
+        espece = df.CharFilter(lookup_expr='iexact')
+        sexe = df.CharFilter(lookup_expr='iexact')
+        date_naissance_min = df.DateFilter(field_name='date_naissance', lookup_expr='gte')
+        date_naissance_max = df.DateFilter(field_name='date_naissance', lookup_expr='lte')
+        proprietaire_nom = df.CharFilter(field_name='proprietaire__nom', lookup_expr='icontains')
+        proprietaire_telephone = df.CharFilter(field_name='proprietaire__telephone', lookup_expr='icontains')
+        
+        # Recherche combinée
+        recherche = df.CharFilter(method='filter_recherche')
+        
+        # Tri
+        ordering = filters.OrderingFilter(
+            fields=(
+                ('nom', 'nom'),
+                ('dossier_id', 'dossier_id'),
+                ('date_naissance', 'date_naissance'),
+                ('date_creation', 'date_creation'),
+            )
         )
-    )
-    
-    def filter_recherche(self, queryset, name, value):
-        """Recherche globale dans plusieurs champs"""
-        from django.db.models import Q
-        return queryset.filter(
-            Q(nom__icontains=value) |
-            Q(dossier_id__icontains=value) |
-            Q(proprietaire__nom__icontains=value) |
-            Q(proprietaire__telephone__icontains=value)
-        ).distinct()
-    
-    class Meta:
-        model = Patient
-        fields = []
+        
+        def filter_recherche(self, queryset, name, value):
+            """Recherche globale dans plusieurs champs"""
+            from django.db.models import Q
+            return queryset.filter(
+                Q(nom__icontains=value) |
+                Q(dossier_id__icontains=value) |
+                Q(proprietaire__nom__icontains=value) |
+                Q(proprietaire__telephone__icontains=value)
+            ).distinct()
+        
+        class Meta:
+            model = Patient
+            fields = []
+else:
+    DossierFilter = None
 
 
 class DossierAvanceViewSet(ModelViewSet):
@@ -254,8 +263,54 @@ class DossierAvanceViewSet(ModelViewSet):
     ).prefetch_related('consultations', 'consultations__prescriptions')
     
     permission_classes = [IsAuthenticated]
-    filter_backends = [filters.DjangoFilterBackend]
+    filter_backends = [filters.DjangoFilterBackend] if filters else []
     filterset_class = DossierFilter
+    
+    def get_queryset(self):
+        """
+        Si django-filter n'est pas installé, applique quelques filtres simples
+        manuellement pour éviter l'erreur d'import.
+        """
+        qs = super().get_queryset()
+        if filters:
+            return qs
+
+        params = self.request.query_params
+        nom = params.get('nom', '').strip()
+        dossier_id = params.get('dossier_id', '').strip()
+        espece = params.get('espece', '').strip()
+        sexe = params.get('sexe', '').strip()
+        proprietaire_nom = params.get('proprietaire_nom', '').strip()
+        proprietaire_telephone = params.get('proprietaire_telephone', '').strip()
+        recherche = params.get('recherche', '').strip()
+        date_naissance_min = params.get('date_naissance_min', '').strip()
+        date_naissance_max = params.get('date_naissance_max', '').strip()
+
+        if nom:
+            qs = qs.filter(nom__icontains=nom)
+        if dossier_id:
+            qs = qs.filter(dossier_id__icontains=dossier_id)
+        if espece:
+            qs = qs.filter(espece__iexact=espece)
+        if sexe:
+            qs = qs.filter(sexe__iexact=sexe)
+        if proprietaire_nom:
+            qs = qs.filter(proprietaire__nom__icontains=proprietaire_nom)
+        if proprietaire_telephone:
+            qs = qs.filter(proprietaire__telephone__icontains=proprietaire_telephone)
+        if date_naissance_min:
+            qs = qs.filter(date_naissance__gte=date_naissance_min)
+        if date_naissance_max:
+            qs = qs.filter(date_naissance__lte=date_naissance_max)
+        if recherche:
+            from django.db.models import Q
+            qs = qs.filter(
+                Q(nom__icontains=recherche) |
+                Q(dossier_id__icontains=recherche) |
+                Q(proprietaire__nom__icontains=recherche) |
+                Q(proprietaire__telephone__icontains=recherche)
+            ).distinct()
+        return qs
     
     def get_serializer_class(self):
         # Tu dois créer ce serializer ou utiliser un existant
