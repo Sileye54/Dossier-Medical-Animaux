@@ -2,6 +2,8 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
+from django.http import HttpResponse
+from .pdf_generator import DossierPDFGenerator
 from rest_framework.viewsets import ModelViewSet
 from rest_framework.decorators import action
 from .serializers import (
