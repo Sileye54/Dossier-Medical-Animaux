@@ -2,14 +2,7 @@ from rest_framework import serializers
 from django.db.models import Q
 from .models import Proprietaire, Patient, Consultation, Prescription
 
-# ============================================================================
-# AJOUTER CES NOUVEAUX SERIALIZERS ICI (pour afficher la traçabilité)
-# ============================================================================
 class UtilisateurInfoSerializer(serializers.Serializer):
-    """
-    Serializer pour afficher les informations d'un utilisateur
-    dans les champs de traçabilité.
-    """
     id = serializers.IntegerField()
     username = serializers.CharField()
     first_name = serializers.CharField()
@@ -28,14 +21,10 @@ class UtilisateurInfoSerializer(serializers.Serializer):
 
 
 class TracabiliteSerializer(serializers.Serializer):
-    """
-    Serializer pour afficher les informations de traçabilité complètes.
-    """
     cree_par = UtilisateurInfoSerializer(read_only=True)
     date_creation = serializers.DateTimeField(read_only=True)
     modifie_par = UtilisateurInfoSerializer(read_only=True)
     date_modification = serializers.DateTimeField(read_only=True)
-# ============================================================================
 
 
 class ProprietaireInSerializer(serializers.ModelSerializer):
@@ -68,7 +57,6 @@ class ConsultationInSerializer(serializers.Serializer):
         motif = validated_data.get("motif") or validated_data.get("note", "")
         diagnostic = validated_data.get("diagnostic") or ""
         
-        # ← AJOUTER : Récupérer l'utilisateur du contexte
         user = self.context.get('request').user if self.context.get('request') else None
         
         consultation = Consultation.objects.create(
@@ -76,8 +64,8 @@ class ConsultationInSerializer(serializers.Serializer):
             date=validated_data["date"],
             motif=motif,
             diagnostic=diagnostic,
-            cree_par=user,      # ← AJOUTER
-            modifie_par=user    # ← AJOUTER
+            cree_par=user,      
+            modifie_par=user    
         )
         return consultation
 
@@ -92,13 +80,12 @@ class PrescriptionInSerializer(serializers.ModelSerializer):
         cid = validated_data.pop("consultation_id")
         consultation = Consultation.objects.get(pk=cid)
 
-        # ← AJOUTER : Récupérer l'utilisateur du contexte
         user = self.context.get('request').user if self.context.get('request') else None
         
         return Prescription.objects.create(
             consultation=consultation,
-            cree_par=user,      # ← AJOUTER
-            modifie_par=user,   # ← AJOUTER 
+            cree_par=user,      
+            modifie_par=user,   
             **validated_data)
 
 
@@ -112,7 +99,6 @@ class DossierCreateSerializer(serializers.Serializer):
         patient_data = validated_data.pop("patient")
         proprietaire_id = validated_data.pop("proprietaire_id", None)
 
-        # ← AJOUTER : Récupérer l'utilisateur du contexte
         user = self.context.get('request').user if self.context.get('request') else None
 
         proprietaire = None
@@ -147,39 +133,36 @@ class DossierCreateSerializer(serializers.Serializer):
                 proprietaire.nom = nom
                 updated = True
             if updated:
-                proprietaire.modifie_par = user  # ← AJOUTER
+                proprietaire.modifie_par = user  
                 proprietaire.save()
         else:
             proprietaire = Proprietaire.objects.create(
                 nom=nom,
                 telephone=phone,
                 courriel=courriel,
-                cree_par=user,      # ← AJOUTER
-                modifie_par=user    # ← AJOUTER
+                cree_par=user,      
+                modifie_par=user    
             )
 
         patient = Patient.objects.create(
             proprietaire=proprietaire,
-            cree_par=user,      # ← AJOUTER
-            modifie_par=user,   # ← AJOUTER 
+            cree_par=user,      
+            modifie_par=user,   
             **patient_data
         )
         
         return {
             "patient_id": patient.id,
             
-            "dossier_id": patient.dossier_id,      # ← AJOUTER
-            "proprietaire_id": proprietaire.id,    # ← AJOUTER
-            "cree_par": {                          # ← AJOUTER
+            "dossier_id": patient.dossier_id,      
+            "proprietaire_id": proprietaire.id,    
+            "cree_par": {                          
                 "id": user.id if user else None,
                 "username": user.username if user else None,
             }    
         }
 
 class DeleteResponseSerializer(serializers.Serializer):
-    """
-    Serializer pour les réponses de suppression.
-    """
     success = serializers.BooleanField()
     message = serializers.CharField()
     dossier_id = serializers.CharField(required=False)
