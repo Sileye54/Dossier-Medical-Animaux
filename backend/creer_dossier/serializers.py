@@ -175,3 +175,16 @@ class DossierCreateSerializer(serializers.Serializer):
                 "username": user.username if user else None,
             }    
         }
+
+class DeleteResponseSerializer(serializers.Serializer):
+    """
+    Serializer pour les réponses de suppression.
+    """
+    success = serializers.BooleanField()
+    message = serializers.CharField()
+    dossier_id = serializers.CharField(required=False)
+    patient_id = serializers.IntegerField(required=False)
+    supprime_par = serializers.DictField(required=False)
+    
+    class Meta:
+        fields = ['success', 'message', 'dossier_id', 'patient_id', 'supprime_par']
