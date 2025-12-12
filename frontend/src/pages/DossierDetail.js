@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { Container, Row, Col, Card, Button, Badge, Spinner, Alert } from "react-bootstrap";
+import { Container, Row, Col, Card, Button, Badge, Spinner, Alert, Modal } from "react-bootstrap";
 import { Edit2, Plus, ChevronLeft, Calendar, Users, Phone, Mail, Stethoscope } from "lucide-react";
 import Header from "../components/Header";
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -13,6 +13,8 @@ function DossierDetail() {
     const [dossier, setDossier] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [deleteLoading, setDeleteLoading] = useState(false);
+    const [showConfirm, setShowConfirm] = useState(false);
 
     useEffect(() => {
         async function load() {
@@ -59,6 +61,26 @@ function DossierDetail() {
             </Container>
         </>
     );
+
+    const confirmDelete = async () => {
+        setDeleteLoading(true);
+        setError(null);
+        try {
+            const res = await authFetch(`http://127.0.0.1:8000/api/patients/${dossier.id}/`, {
+                method: "DELETE",
+            });
+            if (!res.ok) {
+                const data = await res.json().catch(() => ({}));
+                throw new Error(data.detail || data.error || "Impossible de supprimer le dossier");
+            }
+            navigate("/afficher");
+        } catch (err) {
+            setError(String(err.message || err));
+        } finally {
+            setDeleteLoading(false);
+            setShowConfirm(false);
+        }
+    };
 
     const renderUser = (userObj) => (userObj?.full_name || userObj?.username || "—");
 
@@ -109,6 +131,17 @@ function DossierDetail() {
                                     >
                                         <Edit2 size={18} className="me-1" />
                                         Modifier
+                                    </Button>
+                                )}
+                                {permissions.canDeleteDossier && (
+                                    <Button 
+                                        variant="danger" 
+                                        size="sm"
+                                        onClick={() => setShowConfirm(true)}
+                                        disabled={deleteLoading}
+                                        className="fw-bold"
+                                    >
+                                        {deleteLoading ? "Suppression..." : "Supprimer"}
                                     </Button>
                                 )}
                             </Col>
@@ -257,6 +290,23 @@ function DossierDetail() {
                     )}
                 </div>
             </Container>
+
+            <Modal show={showConfirm} onHide={() => setShowConfirm(false)} centered>
+                <Modal.Header closeButton>
+                    <Modal.Title>Confirmer la suppression</Modal.Title>
+                </Modal.Header>
+                <Modal.Body>
+                    <p>Supprimer ce dossier supprimera aussi ses consultations et prescriptions. Cette action est définitive.</p>
+                </Modal.Body>
+                <Modal.Footer>
+                    <Button variant="secondary" onClick={() => setShowConfirm(false)}>
+                        Annuler
+                    </Button>
+                    <Button variant="danger" onClick={confirmDelete} disabled={deleteLoading}>
+                        {deleteLoading ? "Suppression..." : "Confirmer la suppression"}
+                    </Button>
+                </Modal.Footer>
+            </Modal>
         </>
     );
 }

@@ -99,6 +99,7 @@ export function AuthProvider({ children }) {
       canConsult: isAdmin || isVet || isAssistant,
       canAddConsultation: isAdmin || isVet,
       canAddPrescription: isAdmin || isVet,
+      canDeleteDossier: isAdmin || isVet,
     };
   }, [hasRole]);
 

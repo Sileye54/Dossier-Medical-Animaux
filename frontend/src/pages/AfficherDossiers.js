@@ -189,14 +189,16 @@ function AfficherDossiers() {
     </>
   );
 
-  if (error) return (
-    <>
-      <Header />
-      <Container className="py-5">
-        <Alert variant="danger">{error}</Alert>
-      </Container>
-    </>
-  );
+  if (error) {
+    return (
+      <>
+        <Header />
+        <Container className="py-5">
+          <Alert variant="danger">{error}</Alert>
+        </Container>
+      </>
+    );
+  }
 
   return (
     <>
