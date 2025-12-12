@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { Container, Row, Col, Card, Button, Badge, Spinner, Alert, Modal } from "react-bootstrap";
-import { Edit2, Plus, ChevronLeft, Calendar, Users, Phone, Mail, Stethoscope } from "lucide-react";
+import { Edit2, Plus, ChevronLeft, Calendar, Users, Phone, Mail, Stethoscope, FileDown } from "lucide-react";
 import Header from "../components/Header";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { useAuth } from "../context/AuthContext";
@@ -14,6 +14,7 @@ function DossierDetail() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [deleteLoading, setDeleteLoading] = useState(false);
+    const [downloadLoading, setDownloadLoading] = useState(false);
     const [showConfirm, setShowConfirm] = useState(false);
 
     useEffect(() => {
@@ -83,6 +84,33 @@ function DossierDetail() {
     };
 
     const renderUser = (userObj) => (userObj?.full_name || userObj?.username || "—");
+    const handleDownloadPdf = async () => {
+        if (!dossier?.id) return;
+        setDownloadLoading(true);
+        setError(null);
+        try {
+            const res = await authFetch(`http://127.0.0.1:8000/api/patients/${dossier.id}/pdf/`, {
+                method: "GET",
+            });
+            if (!res.ok) {
+                const data = await res.json().catch(() => ({}));
+                throw new Error(data.error || data.detail || "Impossible de générer le PDF");
+            }
+            const blob = await res.blob();
+            const url = window.URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = dossier.dossier_id ? `${dossier.dossier_id}.pdf` : `dossier_${dossier.id}.pdf`;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            window.URL.revokeObjectURL(url);
+        } catch (err) {
+            setError(String(err.message || err));
+        } finally {
+            setDownloadLoading(false);
+        }
+    };
 
     return (
         <>
@@ -111,6 +139,16 @@ function DossierDetail() {
                                 </div>
                             </Col>
                             <Col md={4} className="text-end d-flex gap-2 justify-content-end align-items-start">
+                                <Button 
+                                    variant="outline-light" 
+                                    size="sm"
+                                    onClick={handleDownloadPdf}
+                                    disabled={downloadLoading}
+                                    className="fw-bold"
+                                >
+                                    <FileDown size={18} className="me-1" />
+                                    {downloadLoading ? "Export..." : "PDF"}
+                                </Button>
                                 {permissions.canAddConsultation && (
                                     <Button 
                                         variant="light" 

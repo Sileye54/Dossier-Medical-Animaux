@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { Container, Row, Col, Card, Button, Spinner, Alert, Badge, Form, InputGroup } from "react-bootstrap";
-import { Eye, ChevronLeft, Plus, Layers, Filter, Search, Download, X } from "lucide-react";
+import { Eye, ChevronLeft, Plus, Layers, Filter, Search, X } from "lucide-react";
 import Header from "../components/Header";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { useAuth } from "../context/AuthContext";
@@ -23,10 +23,8 @@ function AfficherDossiers() {
   });
   const [especesDisponibles, setEspecesDisponibles] = useState([]);
   const { authFetch, permissions } = useAuth();
-  const renderUser = (u) => (u?.full_name || u?.username || "—");
 
-  // Fonction pour charger TOUS les dossiers
-  const chargerTousLesDossiers = useCallback(async () => {
+    const chargerTousLesDossiers = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
@@ -56,7 +54,6 @@ function AfficherDossiers() {
     chargerTousLesDossiers();
   }, [chargerTousLesDossiers]);
 
-  // Fonction pour appliquer les filtres
   const appliquerFiltres = useCallback((filtresActifs) => {
     if (!tousLesDossiers.length) return;
     
@@ -109,7 +106,6 @@ function AfficherDossiers() {
     setDossiers(resultatsFiltres);
   }, [tousLesDossiers]);
 
-  // Gérer le changement des filtres
   const handleFilterChange = (e) => {
     const { name, value } = e.target;
     const nouveauxFiltres = { ...filters, [name]: value };
@@ -123,7 +119,6 @@ function AfficherDossiers() {
     }
   };
 
-  // Appliquer les filtres avancés immédiatement
   const handleFilterSelectChange = (e, filterName) => {
     const { value } = e.target;
     const nouveauxFiltres = { ...filters, [filterName]: value };
@@ -131,7 +126,6 @@ function AfficherDossiers() {
     appliquerFiltres(nouveauxFiltres);
   };
 
-  // Réinitialiser les filtres
   const handleReset = () => {
     setFilters({
       recherche: '',
@@ -142,39 +136,10 @@ function AfficherDossiers() {
       proprietaire_nom: ''
     });
     setDossiers(tousLesDossiers);
-    setShowFilters(false); // Cache aussi les filtres
+    setShowFilters(false); 
   };
 
-  // Exporter en CSV
-  const exporterCSV = () => {
-    if (dossiers.length === 0) {
-      alert("Aucun dossier à exporter");
-      return;
-    }
-    
-    const headers = ['ID', 'Nom', 'Espèce', 'Sexe', 'Âge', 'Propriétaire', 'Téléphone', 'Email'];
-    const rows = dossiers.map(d => [
-      d.dossier_id || d.id,
-      d.nom,
-      d.espece,
-      d.sexe === 'MALE' ? 'Mâle' : d.sexe === 'FEMELLE' ? 'Femelle' : 'Inconnu',
-      d.age || '?',
-      d.proprietaire || 'N/A',
-      d.numero_telephone || 'N/A',
-      d.courriel || 'N/A'
-    ]);
-    
-    const csvContent = [
-      headers.join(','),
-      ...rows.map(row => row.join(','))
-    ].join('\n');
-    
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = `dossiers_veterinaires_${new Date().toISOString().split('T')[0]}.csv`;
-    link.click();
-  };
+  // Export CSV supprimé (remplacé par export PDF côté détail)
 
   const sexeOptions = ['MALE', 'FEMELLE', 'INCONNU'];
 
@@ -204,7 +169,6 @@ function AfficherDossiers() {
     <>
       <Header />
       <Container className="py-4">
-        {/* En-tête avec boutons */}
         <div className="d-flex justify-content-between align-items-center mb-4">
           <Button 
             variant="link" 
@@ -222,15 +186,6 @@ function AfficherDossiers() {
               <Filter size={18} className="me-2" />
               {showFilters ? 'Masquer filtres' : 'Filtres avancés'}
             </Button>
-            <Button
-              variant="outline-primary"
-              onClick={exporterCSV}
-              disabled={dossiers.length === 0}
-              className="d-flex align-items-center"
-            >
-              <Download size={18} className="me-2" />
-              Exporter
-            </Button>
             {permissions.canCreateDossier && (
               <Button 
                 variant="success"
@@ -243,31 +198,6 @@ function AfficherDossiers() {
             )}
           </div>
         </div>
-
-        {/* Carte titre */}
-        <Card className="shadow-lg border-0 mb-4">
-          <Card.Body className="d-flex flex-wrap align-items-center gap-3">
-            <div className="d-flex align-items-center gap-3">
-              <div className="icon-circle bg-primary-subtle">
-                <Layers color="#0f766e" size={20} />
-              </div>
-              <div>
-                <h2 className="mb-0 fw-bold">Recherche de dossiers</h2>
-                <small className="text-muted">
-                  {dossiers.length} dossier(s) trouvé(s) sur {tousLesDossiers.length} total
-                  {filters.recherche && ` pour "${filters.recherche}"`}
-                  {filters.espece && ` • Espèce: ${filters.espece}`}
-                  {filters.sexe && ` • Sexe: ${filters.sexe === 'MALE' ? 'Mâle' : 'Femelle'}`}
-                </small>
-              </div>
-            </div>
-            <div className="ms-auto d-flex gap-2 flex-wrap">
-              <Badge bg="light" text="dark" className="rounded-pill px-3 py-2">
-                {dossiers.length}/{tousLesDossiers.length} dossiers
-              </Badge>
-            </div>
-          </Card.Body>
-        </Card>
 
         {/* Barre de recherche principale - AMÉLIORÉE */}
         <Card className="mb-4 shadow-sm border-0">
@@ -418,7 +348,6 @@ function AfficherDossiers() {
           </Card.Body>
         </Card>
 
-        {/* Statistiques simplifiées - UNE SEULE CASE */}
         {dossiers.length > 0 && (
           <div className="mb-4">
             <Card className="border-0 shadow-sm bg-light">

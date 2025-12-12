@@ -587,6 +587,13 @@ class GenerateDossierPDFView(APIView):
     
     def get(self, request, identifier=None, identifier_type='dossier'):
         try:
+            from .pdf_generator import DossierPDFGenerator  # import tardif pour éviter l'échec si reportlab absent
+        except ImportError:
+            return Response(
+                {"error": "Génération PDF indisponible : dépendance 'reportlab' manquante."},
+                status=status.HTTP_503_SERVICE_UNAVAILABLE,
+            )
+        try:
             if identifier_type == 'dossier':
                 patient = Patient.objects.select_related('proprietaire').prefetch_related(
                     'consultations__prescriptions',

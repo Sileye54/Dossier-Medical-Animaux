@@ -1,5 +1,6 @@
 # --- Framework principal ---
 Django>=5.0,<6.0
+reportlab>=3.6.12
 
 # --- API REST ---
 djangorestframework>=3.15.0
