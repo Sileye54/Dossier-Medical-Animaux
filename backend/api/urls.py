@@ -4,6 +4,7 @@ from . import views
 
 urlpatterns = [
    path("dossier/search/", views.search_dossiers, name="search_dossiers"),
+   path("proprietaires/search/", views.search_proprietaires, name="search_proprietaires"),
    path("dossiers/", views.list_dossiers, name="list_dossiers"),
    path("dossier/<str:ident>/", views.consulter_dossier, name="consulter_dossier"),
    path(

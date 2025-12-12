@@ -384,6 +384,53 @@ def list_dossiers(request):
 
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
+def search_proprietaires(request):
+    """
+    Recherche de propriétaires (nom, téléphone, courriel).
+    """
+    q = request.GET.get("q", "") or ""
+    try:
+        limit = int(request.GET.get("limit", 20))
+    except Exception:
+        limit = 20
+    try:
+        offset = int(request.GET.get("offset", 0))
+    except Exception:
+        offset = 0
+    limit = max(1, min(limit, 100))
+    offset = max(0, offset)
+
+    qs = Proprietaire.objects.all()
+    if q.strip():
+        q = q.strip()
+        filters = (
+            Q(nom__icontains=q)
+            | Q(telephone__icontains=q)
+            | Q(courriel__icontains=q)
+        )
+        qs = qs.filter(filters)
+
+    total = qs.count()
+    matches = qs.order_by("nom")[offset : offset + limit]
+
+    results = [
+        {
+            "id": p.id,
+            "nom": p.nom,
+            "telephone": p.telephone,
+            "courriel": p.courriel,
+        }
+        for p in matches
+    ]
+
+    return Response(
+        {"results": results, "total": total, "limit": limit, "offset": offset},
+        status=status.HTTP_200_OK,
+    )
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
 def auth_me(request):
     """
     Retourne l'utilisateur authentifié et ses rôles applicatifs.
