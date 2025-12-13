@@ -1,5 +1,6 @@
 # --- Framework principal ---
 Django>=5.0,<6.0
+reportlab>=3.6.12
 
 # --- API REST ---
 djangorestframework>=3.15.0
@@ -20,4 +21,3 @@ django-storages>=1.14.2      # Si vous utilisez AWS S3, GCP ou Azure
 # --- Outils de développement ---
 pytest>=8.2.0                # Tests unitaires
 pytest-django>=4.8.0         # Intégration Django pour pytest
-

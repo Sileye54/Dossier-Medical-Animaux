@@ -1,7 +1,58 @@
 from django.db import models
+from django.conf import settings
 
 
-class Proprietaire(models.Model):
+# ============================================================================
+# AJOUTER CE BLOC COMPLET ICI (avant la classe Proprietaire)
+# ============================================================================
+class TracableModel(models.Model):
+    """
+    Modèle abstrait pour la traçabilité des actions.
+    Tous les modèles qui héritent de cette classe auront automatiquement
+    les champs de traçabilité.
+    """
+    # Utilisateur qui a créé l'enregistrement
+    cree_par = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="%(class)s_crees",
+        verbose_name="Créé par"
+    )
+    
+    # Date et heure de création
+    date_creation = models.DateTimeField(
+        auto_now_add=True,
+        null=True,
+        blank=True,
+        verbose_name="Date de création"
+    )
+    
+    # Utilisateur qui a modifié l'enregistrement en dernier
+    modifie_par = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="%(class)s_modifies",
+        verbose_name="Modifié par"
+    )
+    
+    # Date et heure de dernière modification
+    date_modification = models.DateTimeField(
+        auto_now=True,
+        null=True,
+        blank=True,
+        verbose_name="Date de modification"
+    )
+    
+    class Meta:
+        abstract = True  # Ce modèle ne créera pas de table en base
+# ============================================================================
+
+
+class Proprietaire(TracableModel):
     nom = models.CharField(max_length=120)
     telephone = models.CharField(max_length=40, blank=True)
     courriel = models.EmailField(blank=True)
@@ -10,9 +61,8 @@ class Proprietaire(models.Model):
         return self.nom
 
 
-from django.db import models
 
-class Patient(models.Model):
+class Patient(TracableModel):
     dossier_id = models.CharField(
         max_length=20, unique=True, blank=True,
         help_text="Identifiant unique du dossier (ex. AN-000123)."
@@ -30,9 +80,13 @@ class Patient(models.Model):
         ]
 
     def save(self, *args, **kwargs):
-        if not self.dossier_id:
-            self.dossier_id = f"{Patient.objects.count() + 1}"
+        creating = self.pk is None
         super().save(*args, **kwargs)
+
+        if creating and not self.dossier_id:
+            self.dossier_id = f"AN-{self.pk:06d}"
+            super().save(update_fields=["dossier_id"])
+
 
     def __str__(self):
         label = self.dossier_id or f"ID={self.pk}"
@@ -40,7 +94,7 @@ class Patient(models.Model):
 
 
 
-class Consultation(models.Model):
+class Consultation(TracableModel):
     patient = models.ForeignKey(
         Patient, on_delete=models.CASCADE, related_name="consultations"
     )
@@ -54,7 +108,7 @@ class Consultation(models.Model):
     def __str__(self):
         return f"Consultation {self.date} - {self.patient}"
 
-class Prescription(models.Model):
+class Prescription(TracableModel):
     consultation = models.ForeignKey(
         Consultation, on_delete=models.CASCADE, related_name="prescriptions"
     )
