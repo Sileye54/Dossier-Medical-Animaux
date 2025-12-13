@@ -41,10 +41,14 @@ def _path_is_public(path: str) -> bool:
     return False
 
 
+# CORRECTION dans comptes/middleware.py
 def _get_user_roles_codes(user):
-    if not user.is_authenticated:
+    if not user or not user.is_authenticated:
         return []
-    return list(user.roles.values_list("code", flat=True))
+    try:
+        return list(user.roles.values_list("code", flat=True))
+    except (ValueError, AttributeError):
+        return []  # Retourne liste vide en cas d'erreur
 
 
 class RolePermissionMiddleware:
