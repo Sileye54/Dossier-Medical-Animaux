@@ -303,9 +303,6 @@ function AdminUtilisateurs() {
                           <Button variant="outline-secondary" size="sm" className="me-2" onClick={() => resetPassword(u.id)}>
                             <RefreshCw size={14} />
                           </Button>
-                          <Button variant="outline-success" size="sm" className="me-2" onClick={() => markChanged(u.id)} disabled={!u.mustChangePassword}>
-                            <CheckCircle2 size={14} />
-                          </Button>
                           <Button variant="outline-danger" size="sm" onClick={() => handleDelete(u.id)}>
                             <Trash size={14} />
                           </Button>
